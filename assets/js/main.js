@@ -27,7 +27,7 @@ const phases=[
  {n:'03',lab:'Post-assessment',h:'The plan',d:'Use cases with KPIs and ROI, ranked with you, then built into a report you can revise until it is final.',li:['Ranked use cases with KPIs and ROI','Assessment report for the board','Phased 2 to 3 year roadmap'],
   core:{pct:100,big:'−25%',sm:'Top quick win'},L:[['Use cases','5','rank','plan'],['Quick wins','2','bolt','plan']],R:[['Roadmap','3 yrs','map','plan'],['Sources cited','56','link','plan']],lg:[['Sample · illustrative','']]}];
 const node=([l,v,i,s],k)=>`<div class="nd" data-s="${s}" style="--c:${S[s]};--d:${.35+k*.08}s"><span class="bx">${ic(i)}</span><span><small>${l}</small><b>${v}</b></span></div>`;
-$('#stage').innerHTML=`<nav class="stepper" aria-label="Phases">${phases.map((p,k)=>`<a href="#ph${k}" data-k="${k}"><span class="t"><i></i></span>${p.n} ${p.lab}</a>`).join('')}</nav>`+phases.map((p,k)=>{
+($('#stage')||{}).innerHTML=`<nav class="stepper" aria-label="Phases">${phases.map((p,k)=>`<a href="#ph${k}" data-k="${k}"><span class="t"><i></i></span>${p.n} ${p.lab}</a>`).join('')}</nav>`+phases.map((p,k)=>{
  const g=p.core.gate?`<circle class="gate" r="7" cx="${50+38*Math.cos((p.core.gate/100)*2*Math.PI)}" cy="${50+38*Math.sin((p.core.gate/100)*2*Math.PI)}"/>`:'';
  return `<article class="ph" id="ph${k}" aria-label="Phase ${k+1} of 3: ${p.lab}"><div class="txt"><div class="ph-num"><b>${p.n}</b><span><em>Phase ${k+1} of 3</em><strong>${p.lab}</strong></span></div><h3>${p.h}</h3><p class="d">${p.d}</p><ul>${p.li.map(x=>`<li>${x.replace('&','&amp;')}</li>`).join('')}</ul></div>
  <div class="hub" role="img" aria-label="${p.lab}: ${p.core.big} ${p.core.sm}. ${[...p.L,...p.R].map(x=>x[0]+' '+x[1]).join(', ')}"><svg class="lk"></svg><div class="col l">${p.L.map(node).join('')}</div><div class="core"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="38"/><circle class="ar" cx="50" cy="50" r="38" pathLength="100" data-pct="${p.core.pct}" style="stroke-linecap:${p.core.pct<100?'round':'butt'}"/>${g}</svg><div><b class="${p.core.big.length>3?'long':''}">${p.core.big}</b><small>${p.core.sm}</small></div></div><div class="col r">${p.R.map((x,j)=>node(x,j+p.L.length)).join('')}</div><div class="lg">${p.lg.map(([t,s])=>`<span>${s?`<i style="--c:${S[s]}"></i>`:''}${t}</span>`).join('')}</div></div></article>`}).join('');
@@ -47,7 +47,7 @@ const faqs=[['Is the Assessment Readiness Score a measure of how AI-ready we are
  ['How is this different from a consulting firm or an AI chatbot?','A consulting firm takes months and a large fee. A general AI chatbot only knows the web. Hypothesyz.ai reads the public record first, then adds what only your own leaders know.'],
  ['Where does our data go?','Interview notes and company data are used only for your assessment.'],
  ['Can we see a sample report first?','Yes. A sample board report shows the executive summary, recommendations, roadmap, team and every source cited.']];
-$('#acc').innerHTML=faqs.map(([q,a],k)=>`<div class="it"><h3><button type="button" aria-expanded="${k===0}" aria-controls="fa${k}" id="fq${k}">${q}<span class="pm">${ic('plus')}</span></button></h3><div class="pn" id="fa${k}" role="region" aria-labelledby="fq${k}"><div><p>${a}</p></div></div></div>`).join('').replaceAll('#plus','#pls');
+($('#acc')||{}).innerHTML=faqs.map(([q,a],k)=>`<div class="it"><h3><button type="button" aria-expanded="${k===0}" aria-controls="fa${k}" id="fq${k}">${q}<span class="pm">${ic('plus')}</span></button></h3><div class="pn" id="fa${k}" role="region" aria-labelledby="fq${k}"><div><p>${a}</p></div></div></div>`).join('').replaceAll('#plus','#pls');
 document.querySelector('defs').insertAdjacentHTML('beforeend','<symbol id="pls" viewBox="0 0 20 20"><path d="M10 4V16M4 10H16"/></symbol><symbol id="flag" viewBox="0 0 20 20"><path d="M4.5 17.5V3"/><path d="M4.5 3.5H14.5L12.5 7L14.5 10.5H4.5"/></symbol>');
 $$('#acc button').forEach((b,k)=>{const it=b.closest('.it');if(k===0)it.classList.add('open');b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);it.classList.toggle('open',o)})});
 
@@ -82,6 +82,7 @@ if(!reduce)setInterval(()=>{rot.classList.remove('pop');rot.classList.add('hide'
  setTimeout(()=>{rot.classList.remove('hide');void rot.offsetWidth;rot.classList.add('pop')},700)},3000);
 document.fonts&&document.fonts.ready.then(fit);
 
+if($('#how')){
 /* ---- hub links ---- */
 const drawHub=h=>{const svg=$('svg.lk',h),c=$('.core',h);if(getComputedStyle(svg).display==='none')return;const hb=h.getBoundingClientRect(),cb=c.getBoundingClientRect();const cx=cb.left+cb.width/2-hb.left,cy=cb.top+cb.height/2-hb.top,r=cb.width/2;
  svg.setAttribute('viewBox',`0 0 ${hb.width} ${hb.height}`);
@@ -109,6 +110,7 @@ addEventListener('scroll',onHow,{passive:true});
 steps.forEach((s,k)=>s.addEventListener('click',e=>{if(mode!=='sticky')return;e.preventDefault();const span=how.offsetHeight-innerHeight;scrollTo({top:how.offsetTop+span*(k/3+.02),behavior:reduce?'auto':'smooth'})}));
 if(reduce)hubs.forEach(goHub);
 
+}
 /* ---- evidence markers ---- */
 $$('.mk button').forEach(b=>{const c=$('#c'+b.dataset.c);const on=v=>{b.classList.toggle('hi',v);c.classList.toggle('hi',v)};b.addEventListener('mouseenter',()=>on(true));b.addEventListener('mouseleave',()=>on(false));b.addEventListener('focus',()=>on(true));b.addEventListener('blur',()=>on(false));b.addEventListener('click',()=>{c.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});on(true)})});
 
@@ -117,9 +119,9 @@ const plot=$('#plot');
 const drawPlot=()=>{const W=plot.clientWidth,H=220,base=176,x0=12,x1=W-12;const step=W<500?10:W<900?12:14,D=step-4,MAXN=W<500?9:8;
  const g=(v,m,s)=>Math.exp(-.5*((v-m)/s)**2),dens=v=>.55*g(v,3.35,.62)+.45*g(v,2.35,.48);const xAt=v=>x0+(v-1)/4*(x1-x0),you=3.1,YX=xAt(you);
  let mx=0;for(let x=x0;x<=x1;x+=2)mx=Math.max(mx,dens(1+(x-x0)/(x1-x0)*4));
- let h='';let col=0;for(let x=x0+step/2;x<=x1;x+=step,col++){const v=1+(x-x0)/(x1-x0)*4,n=Math.round(dens(v)/mx*MAXN),ah=x>YX;for(let i=0;i<n;i++)h+=`<circle class="d" cx="${x.toFixed(1)}" cy="${base-10-i*step}" r="${D/2}" fill="${ah?'#cfc5ff':'#778cb6'}" style="--o:${ah?.9:.55};--dl:${(col*.012+i*.03).toFixed(2)}s"/>`}
+ let h='';let col=0;for(let x=x0+step/2;x<=x1;x+=step,col++){const v=1+(x-x0)/(x1-x0)*4,n=Math.round(dens(v)/mx*MAXN),ah=x>YX;for(let i=0;i<n;i++)h+=`<circle class="d" cx="${x.toFixed(1)}" cy="${base-10-i*step}" r="${D/2}" fill="${ah?'#98e3d7':'#778cb6'}" style="--o:${ah?.9:.55};--dl:${(col*.012+i*.03).toFixed(2)}s"/>`}
  for(let l=1;l<=5;l++)h+=`<text x="${xAt(l)}" y="${base+28}" text-anchor="middle">${l}</text><rect x="${xAt(l)-1}" y="${base-2}" width="2" height="8" fill="#99aac9"/>`;
- h=`<rect x="0" y="${base}" width="${W}" height="2" fill="rgba(153,170,201,.5)"/>`+h+`<line x1="${YX}" y1="40" x2="${YX}" y2="${base}" stroke="#14ccba" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${YX}" cy="${base+1}" r="9" fill="#14ccba" stroke="#001866" stroke-width="3"/><g transform="translate(${YX},22)"><rect x="-30" y="-14" width="60" height="28" rx="14" fill="#14ccba"/><text x="0" y="5" text-anchor="middle" style="fill:#001866">You</text></g>${W>600?`<text x="${YX+44}" y="27" style="fill:#e8e3ff">→ Peers ahead</text>`:''}`;
+ h=`<rect x="0" y="${base}" width="${W}" height="2" fill="rgba(153,170,201,.5)"/>`+h+`<line x1="${YX}" y1="40" x2="${YX}" y2="${base}" stroke="#14ccba" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${YX}" cy="${base+1}" r="9" fill="#14ccba" stroke="#001866" stroke-width="3"/><g transform="translate(${YX},22)"><rect x="-30" y="-14" width="60" height="28" rx="14" fill="#14ccba"/><text x="0" y="5" text-anchor="middle" style="fill:#001866">You</text></g>${W>600?`<text x="${YX+44}" y="27" style="fill:#98e3d7">→ Peers ahead</text>`:''}`;
  plot.innerHTML=h};
 new ResizeObserver(drawPlot).observe(plot);
 }
