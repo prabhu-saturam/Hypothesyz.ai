@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hypothesyz.ai landing page</title>
+<title>Hypothesyz.ai landing page, hero version C (anime.js plus)</title>
 <meta name="claude:search" content="Responsive landing page prototype for Hypothesyz.ai, an AI readiness assessment tool for large enterprises. Scroll through a hero with a company-name search, the boardroom question, stakeholder assessment, the solution, recommendations, report, evidence, peer benchmark, pre-assessment and footer. Clean white, navy and teal SaaS styling with animated diagrams.">
 <link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="assets/css/hero-c.css">
+<link rel="stylesheet" href="assets/css/hero-c-anime.css">
+<link rel="stylesheet" href="assets/css/hero-c-anime-plus.css">
 </head>
 <body>
 <a href="#main" class="sr skip">Skip to content</a>
@@ -35,12 +38,13 @@
 
 <main id="main">
 <!-- ===================== HERO ===================== -->
-<section class="hero" id="top">
- <div class="wrap">
+<section class="hero hc" id="top">
+ <div class="wrap hc-grid">
+ <div class="hc-copy">
   <p class="tag rv">AI readiness assessment for large enterprises</p>
   <h1 class="h1 rv" style="--d:.08s">
    <span class="sr">Lead the AI journey with a disruption roadmap, a phased timeline, a defensible budget, ROI-ranked use cases, the right tech stack, vetted tools and a right-sized team.</span>
-   <span aria-hidden="true">Lead the AI Journey with</span>
+   <span aria-hidden="true">Lead the AI<br class="hc-br"> Journey with</span>
    <span class="rot" id="rot" aria-hidden="true">
     <span class="rotc">    <span class="on">A Disruption Roadmap</span><span>A Phased Timeline</span><span>A Defensible Budget</span><span>ROI-Ranked Use Cases</span><span>The Right Tech Stack</span><span>Vetted Tools</span><span>A Right-Sized Team</span></span>
    </span>
@@ -54,12 +58,30 @@
   </form>
   <p class="msg" role="status" aria-live="polite"></p>
   <div class="points rv" style="--d:.32s"><ul><li><img src="assets/img/hero/proof-check.svg" alt="" width="20" height="20">Public record first</li><li><img src="assets/img/hero/proof-check.svg" alt="" width="20" height="20">Every number sourced</li><li><img src="assets/img/hero/proof-check.svg" alt="" width="20" height="20">Days, not months</li></ul></div>
-  <div class="stats" data-play>
-   <div class="card stat rv" style="--d:.4s"><svg class="ring" viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15"/><circle class="ar" cx="18" cy="18" r="15" pathLength="100" data-pct="72"/><circle class="gt" cx="5.86" cy="9.18" r="3.1"/><circle class="gd" cx="5.86" cy="9.18" r="1.2"/></svg><div><b data-count="72" data-suf="%">72%</b><small>Readiness</small></div></div>
-   <span class="conn" style="--d:.8s" aria-hidden="true"></span>
-   <div class="card stat rv" style="--d:.55s"><span class="bdg"><svg class="i"><use href="#bolt"/></svg></span><div><b data-count="25" data-pre="−" data-suf="%">−25%</b><small>Quick win</small></div></div>
-   <span class="conn" style="--d:1s" aria-hidden="true"></span>
-   <div class="card stat rv" style="--d:.7s"><span class="av" aria-hidden="true"><span><svg class="i"><use href="#doc"/></svg></span><span><svg class="i"><use href="#mic"/></svg></span><span><svg class="i"><use href="#user"/></svg></span></span><div><b data-count="3">3</b><small>Sources</small></div></div>
+  </div>
+  <div class="hv" data-play role="img" aria-label="Illustrative sample: 72% readiness, a quick win that cuts exceptions 25%, and 3 sources behind the AI plan">
+   <div class="hv-in">
+   <div class="hv-g" aria-hidden="true"></div>
+   <div class="hv-ai" aria-hidden="true"><svg class="ai-spark" width="24" height="24" viewBox="0 0 37.9119 37.9143" fill="none" aria-hidden="true" focusable="false">
+<g>
+<path class="sp-big" d="M15.052 6.59157C15.5299 5.02151 16.0077 5.02151 16.4856 6.59157C19.4004 16.2474 21.5029 18.3199 31.2987 21.1931C32.8915 21.6642 32.8915 22.1352 31.2987 22.6062C21.5029 25.4794 19.4004 27.5519 16.4856 36.7367C16.0077 38.3068 15.5299 38.3068 15.052 36.7367C12.1372 27.5519 10.0347 25.4794 1.19461 22.6062C-0.398202 22.1352 -0.398202 21.6642 1.19461 21.1931C10.0347 18.3199 12.1372 16.2474 15.052 6.59157Z" fill="url(#aiSpG0)"/>
+<path class="sp-small" d="M30.3061 0.577783C30.5628 -0.192594 30.8196 -0.192594 31.0763 0.577783C32.3279 4.57411 33.3388 5.58523 37.3343 6.83709C38.1045 7.09389 38.1045 7.35068 37.3343 7.60747C33.3388 8.85933 32.3279 9.87045 31.0763 13.8668C30.8196 14.6372 30.5628 14.6372 30.3061 13.8668C29.0545 9.87045 28.0436 8.85933 24.0481 7.60747C23.2779 7.35068 23.2779 7.09389 24.0481 6.83709C28.0436 5.58523 29.0545 4.57411 30.3061 0.577783Z" fill="url(#aiSpG1)"/>
+</g>
+<defs>
+<linearGradient id="aiSpG0" x1="16.2466" y1="5.41402" x2="16.2466" y2="37.9143" gradientUnits="userSpaceOnUse">
+<stop stop-color="#001866"/>
+<stop offset="1" stop-color="#14CCBA"/>
+</linearGradient>
+<linearGradient id="aiSpG1" x1="30.6912" y1="0" x2="30.6912" y2="14.4446" gradientUnits="userSpaceOnUse">
+<stop stop-color="#001866"/>
+<stop offset="1" stop-color="#14CCBA"/>
+</linearGradient>
+</defs>
+</svg><span>AI Plan</span></div>
+   <div class="hv-c c1" aria-hidden="true"><img class="gauge" src="assets/img/hero-c/gauge.svg" alt="" width="72" height="72"><div><b data-count="72" data-suf="%">72%</b><small>Readiness</small></div></div>
+   <div class="hv-c c2" aria-hidden="true"><span class="bdg"><img src="assets/img/hero-c/bolt.svg" alt="" width="24" height="24"></span><div><b data-count="25" data-pre="−" data-suf="%">−25%</b><small>Quick win</small></div></div>
+   <div class="hv-c c3" aria-hidden="true"><span class="av"><span class="t"><img src="assets/img/hero-c/file.svg" alt="" width="24" height="24"></span><span class="n"><img src="assets/img/hero-c/mic.svg" alt="" width="24" height="24"></span><span class="t"><img src="assets/img/hero-c/user.svg" alt="" width="24" height="24"></span></span><div><b data-count="3">3</b><small>Sources</small></div></div>
+   </div>
   </div>
   <p class="snote rv" style="--d:.85s">* Illustrative sample · not real client data</p>
  </div>
@@ -75,25 +97,20 @@
    <a class="btn rv" style="--d:.18s" href="#assess">Rank The AI Pitches<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a>
   </div>
   <div class="bq rv" style="--d:.1s">
-   <div class="bq-card" data-play role="img" aria-label="Illustrative sample: 5 AI pitches ranked on value and feasibility; pitches 01 and 02 are quick wins; top pick 01, supply chain order exceptions, cuts exceptions by 25%">
-    <div class="bq-sum">
-     <div class="bq-st"><b data-count="5">5</b><span>AI pitches</span><span class="bq-bds" aria-hidden="true"><span class="bq-bd"><img src="assets/img/boardroom/truck.svg" width="20" height="20" alt=""></span><span class="bq-bd"><img src="assets/img/boardroom/store.svg" width="20" height="20" alt=""></span><span class="bq-bd"><img src="assets/img/boardroom/online.svg" width="20" height="20" alt=""></span><span class="bq-bd"><img src="assets/img/boardroom/finance.svg" width="20" height="20" alt=""></span><span class="bq-bd"><img src="assets/img/boardroom/hr.svg" width="20" height="20" alt=""></span></span></div>
-     <div class="bq-st"><b class="t" data-count="2">2</b><span>Quick wins</span></div>
-    </div>
-    <div class="bq-mx" aria-hidden="true">
-     <i class="bq-q"></i><i class="bq-g v"></i><i class="bq-g h"></i><i class="bq-ax"></i>
-     <span class="bq-pl v">Value ↑</span><span class="bq-pl f">Feasibility →</span>
-     <span class="bq-qw"><img src="assets/img/boardroom/bolt.svg" width="16" height="16" alt="">Quick wins</span>
-     <span class="bq-b hot" style="left:77.15%;top:30px;--d:.5s">01</span>
-     <span class="bq-b hot" style="left:66.56%;top:66px;--d:.6s">02</span>
-     <span class="bq-b" style="left:31.62%;top:43px;--d:.7s">03</span>
-     <span class="bq-b" style="left:59.93%;top:157px;--d:.8s">04</span>
-     <span class="bq-b" style="left:16.62%;top:170px;--d:.9s">05</span>
-    </div>
-    <div class="bq-top">
-     <span class="bq-tb"><img src="assets/img/boardroom/truck-dark.svg" width="20" height="20" alt=""></span>
-     <div class="bq-tt"><p>Top pick · 01</p><strong>Supply chain · Order exceptions</strong></div>
-     <div class="bq-tv"><b data-count="25" data-pre="−" data-suf="%">−25%</b><span>exceptions</span></div>
+   <div class="b2" data-play role="img" aria-label="Illustrative sample: 5 AI pitches filtered against your numbers; 2 are kept as quick wins and 3 are parked; the top pick cuts order exceptions by 25%">
+    <div class="b2-st" aria-hidden="true">
+     <img class="b2-ln k" src="assets/img/boardroom2/link-k1.svg" width="156" height="150" alt="" style="left:119px;top:79px"><img class="b2-ln k" src="assets/img/boardroom2/link-k2.svg" width="156" height="74" alt="" style="left:119px;top:155px">
+     <img class="b2-ln p" src="assets/img/boardroom2/link-p1.svg" width="156" height="6" alt="" style="left:119px;top:227px"><img class="b2-ln p" src="assets/img/boardroom2/link-p2.svg" width="156" height="82" alt="" style="left:119px;top:227px"><img class="b2-ln p" src="assets/img/boardroom2/link-p3.svg" width="156" height="158" alt="" style="left:119px;top:227px">
+     <span class="b2-p kept" style="top:52px;--d:0.15s"><img src="assets/img/boardroom2/truck.svg" width="20" height="20" alt=""></span>
+     <span class="b2-p kept" style="top:128px;--d:0.23s"><img src="assets/img/boardroom2/store.svg" width="20" height="20" alt=""></span>
+     <span class="b2-p park" style="top:204px;--d:0.31s"><img src="assets/img/boardroom2/online.svg" width="20" height="20" alt=""></span>
+     <span class="b2-p park" style="top:280px;--d:0.39s"><img src="assets/img/boardroom2/finance.svg" width="20" height="20" alt=""></span>
+     <span class="b2-p park" style="top:356px;--d:0.47s"><img src="assets/img/boardroom2/hr.svg" width="20" height="20" alt=""></span>
+     <span class="b2-halo"></span>
+     <span class="b2-f"><img src="assets/img/boardroom2/mark.svg" width="28" height="28" alt=""></span>
+     <img class="b2-ln o" src="assets/img/boardroom2/out1.svg" width="40" height="74" alt="" style="left:361px;top:155px"><img class="b2-ln o" src="assets/img/boardroom2/out2.svg" width="40" height="62" alt="" style="left:361px;top:227px">
+     <div class="b2-top"><span class="b2-bd"><img src="assets/img/boardroom2/truck-w.svg" width="20" height="20" alt=""></span><b data-count="25" data-pre="−" data-suf="%">−25%</b></div>
+     <div class="b2-qw"><span class="b2-bd"><img src="assets/img/boardroom2/store-b.svg" width="20" height="20" alt=""></span><b data-count="2">2</b><span>Quick wins</span></div>
     </div>
    </div>
   </div>
@@ -287,6 +304,8 @@
  </div>
 </footer>
 
+<script src="assets/js/vendor/anime.umd.min.js"></script>
+<script src="assets/js/hero-c-anime-plus-globe.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

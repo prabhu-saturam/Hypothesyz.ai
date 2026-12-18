@@ -1,0 +1,7 @@
+/* Hero version C, anime.js variant: the globe is drawn in code (no images) and anime.js drives every motion, so the CSS keyframes are switched off */
+.hv-g svg.g3d{position:absolute;left:0;top:0;width:520px;height:520px;display:block;overflow:visible}
+.hv.ax .hv-g,.hv.ax .hv-ai,.hv.ax .hv-c{animation:none}
+.hv.ax .hv-c{transition:none;translate:none}
+/* globe drawn bigger than the Figma frame (Prabhu, Dec 18) */
+.hv.ax .hv-g{--gs:1.1}
+@media (min-width:1024px){.hv.ax .hv-g{--gs:1.3}}

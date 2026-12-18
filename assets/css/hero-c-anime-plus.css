@@ -1,0 +1,21 @@
+/* Hero version C, anime.js plus: overlay that holds the card-to-globe link lines */
+.hv-ai .ai-spark{display:block;width:24px;height:24px;overflow:visible}
+.ai-spark path{transform-box:fill-box;transform-origin:50% 50%}
+/* site header: no white holder behind logo, nav and CTA at the top (Prabhu, Dec 18); the white bar after scrolling stays so text never runs under it */
+.hdr .wrap::before{display:none}
+.hdr .wrap{filter:none}
+.hdr .wrap>.pill,.hdr .wrap>.menu-btn{background:transparent;box-shadow:none}
+/* tablet + phone header (Prabhu, Dec 18): CTA sits right next to the burger, burger is a bordered circle */
+@media (max-width:1023px){.hdr .sp.t{display:none!important}.hdr .wrap>.cta{margin-right:12px}.hdr .wrap>.menu-btn,.hdr.stuck .wrap>.menu-btn{width:48px;height:48px;border:1px solid var(--navy-200);border-radius:50%;background:transparent;color:var(--navy-800)}.hdr .wrap>.menu-btn:hover{background:var(--navy-50)}}
+@media (max-width:600px){.hdr .wrap>.cta{margin-right:0}}
+.hv-links{position:absolute;left:0;top:0;width:648px;height:612px;overflow:visible;pointer-events:none;z-index:1}
+/* Get started: no globe behind the box (Prabhu, Dec 18) */
+.fcta .fglobe{display:none}
+.fcta{padding-bottom:clamp(72px,7.4vw,128px)}
+/* AI Plan pill: back-to-top style ring (6px navy-100) + one teal pulse every 6s (Prabhu, Dec 18) */
+.hv-ai{box-shadow:0 0 0 6px var(--navy-100)}
+.hv-ai::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 6px rgba(20,204,186,.35);pointer-events:none;opacity:0;animation:aiRing 6s ease-out 1.5s infinite}
+@keyframes aiRing{0%{transform:scale(1);opacity:.9}40%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hv-ai::before{animation:none}}
+/* Pre-assessment: bottom border like its top border (Prabhu, Dec 18) */
+.band.pre{border-bottom:1px solid var(--navy-100)}

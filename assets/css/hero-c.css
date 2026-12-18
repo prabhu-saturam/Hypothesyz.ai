@@ -68,3 +68,26 @@
 @media (max-width:700px){.hv{--s:.62}}
 @media (max-width:420px){.hv{--s:.57}}
 @media (max-width:1199px) and (min-width:1024px){.hc .h1{font-size:3.3vw}}
+/* hero C background (Figma 460:36636, updated Dec 18): centred radial glow, white blur at both top corners, fade to white at the bottom */
+.hero.hc{background:
+ linear-gradient(180deg,rgba(255,255,255,0) calc(100% - 276px),#fff 100%),
+ radial-gradient(650px 760px at 0 0,rgba(255,255,255,.85),rgba(255,255,255,0) 100%),
+ radial-gradient(650px 760px at 100% 0,rgba(255,255,255,.85),rgba(255,255,255,0) 100%),
+ radial-gradient(79.9% 79.9% at 50% 50%,#fff 4%,#fafbff 26%,#eaf3ff 47%,#e3e9fe 64.4%,#c6d0f4 78.4%,#fff 100%)}
+/* tag pill above the title (Figma 460:37500): teal-50 fill, 60% navy-200 border */
+.hc .tag{background:var(--teal-50);border:1px solid rgba(188,199,221,.6);color:var(--navy-800)}
+/* company name field (Figma 460:37629/37632): navy-200 border, soft navy shadow */
+.hc .search{border:1px solid var(--navy-200);box-shadow:0 8px 16px rgba(0,24,102,.08)}
+/* focus ring: teal border + soft teal ring, keeps the Figma drop shadow */
+.hc .search:focus-within{border-color:var(--teal-500);box-shadow:0 0 0 4px rgba(20,204,186,.18),0 8px 16px rgba(0,24,102,.08)}
+/* site header (Figma 460:37468): no white holder, logo 209x48 at grid left, links centred on the page,
+   CTA at grid right. Active item: navy-50 fill + 0 1 2 shadow before scroll, fill only after scroll. */
+.hdr .wrap::before{display:none}
+.hdr .wrap{filter:none}
+.hdr .wrap>.pill,.hdr .wrap>.menu-btn{background:transparent;box-shadow:none}
+.hdr:not(.stuck) .nav a[aria-current]{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+@media (min-width:1200px){.hdr .logo{width:209px;height:48px}}
+@media (min-width:1024px){
+ .hdr:not(.stuck) .wrap>.brand{height:80px}
+ .hdr .wrap>.nav{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+}

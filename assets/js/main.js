@@ -33,7 +33,7 @@ const node=([l,v,i,s],k)=>`<div class="nd" data-s="${s}" style="--c:${S[s]};--d:
  <div class="hub" role="img" aria-label="${p.lab}: ${p.core.big} ${p.core.sm}. ${[...p.L,...p.R].map(x=>x[0]+' '+x[1]).join(', ')}"><svg class="lk"></svg><div class="col l">${p.L.map(node).join('')}</div><div class="core"><svg viewBox="0 0 100 100"><circle class="tr" cx="50" cy="50" r="38"/><circle class="ar" cx="50" cy="50" r="38" pathLength="100" data-pct="${p.core.pct}" style="stroke-linecap:${p.core.pct<100?'round':'butt'}"/>${g}</svg><div><b class="${p.core.big.length>3?'long':''}">${p.core.big}</b><small>${p.core.sm}</small></div></div><div class="col r">${p.R.map((x,j)=>node(x,j+p.L.length)).join('')}</div><div class="lg">${p.lg.map(([t,s])=>`<span>${s?`<i style="--c:${S[s]}"></i>`:''}${t}</span>`).join('')}</div></div></article>`}).join('');
 
 const leaders=[['CEO','eye',30,'Vision',6],['LoB heads','chart',45,'P&L',8],['Directors','flow',45,'Processes',10],['Tech owners','db',40,'Systems & data',8]];
-$('#ldr').innerHTML=leaders.map(([r,i,m,t,q],k)=>`<div class="card lc rv" style="--d:${k*.08}s"><div class="tp"><span class="avt">${ic(i)}</span><span class="tr60" role="img" aria-label="${m} minutes"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="tr" cx="18" cy="18" r="15.9"/><circle class="ar" cx="18" cy="18" r="15.9" pathLength="100" data-pct="${Math.round(m/60*100)}"/></svg><span><b>${m}</b><small>min</small></span></span></div><h3>${r}</h3><span class="chip">${t.replace('&','&amp;')}</span><span class="qd"><span aria-hidden="true">${'<i></i>'.repeat(q)}</span>${q} questions</span></div>`).join('');
+$('#ldr').innerHTML=`<div class="card lp-card"><p class="lp-h">One interview per layer</p>`+leaders.map(([r,i,m,t,q],k)=>`<div class="lp lp${k+1} rv" style="--d:${.1+k*.1}s"><span class="avt">${ic(i)}</span><span class="lp-r"><b>${r}</b><span class="lp-t">${t.replace('&','&amp;')}</span></span><span class="lp-q"><span aria-hidden="true">${'<i></i>'.repeat(q)}</span>${q} questions</span></div>`).join('')+`</div><p class="lp-cap">Sample interview plan · illustrative</p>`;
 
 const ws=[['Board & strategy','flag',[1,1,1,1],'#001866'],['Lines of business','layers',[1,1,1,1],'#37548f'],['Tech & data','db',[1,1,1,0],'#bcc7dd'],['Use cases','sparkle',[1,1,1,1],'tealfade'],['People','users',[1,1,1,1],'dash']];
 const tf=['#14ccba','#69d8c8','#98e3d7','#c0eee6'];
@@ -136,3 +136,6 @@ else{const go=new IntersectionObserver(es=>{if(es[0].isIntersecting){g.classList
 
 /* final CTA globe: spin only while on screen */
 (()=>{const f=document.querySelector('.fcta');if(f)new IntersectionObserver(es=>f.classList.toggle('on',es[0].isIntersecting)).observe(f)})();
+
+/* boardroom diagram v2: scale the 636px Figma stage to the card's width */
+(()=>{const b=document.querySelector('.b2');if(!b)return;const st=b.querySelector('.b2-st');new ResizeObserver(()=>st.style.setProperty('--k',b.clientWidth/636)).observe(b)})();
