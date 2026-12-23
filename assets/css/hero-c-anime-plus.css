@@ -19,3 +19,75 @@
 @media (prefers-reduced-motion:reduce){.hv-ai::before{animation:none}}
 /* Pre-assessment: bottom border like its top border (Prabhu, Dec 18) */
 .band.pre{border-bottom:1px solid var(--navy-100)}
+/* Hero background animation (Prabhu, Dec 23): three large blue and teal glows travel across the hero. Transform only; hidden with reduced motion, which leaves the still background. */
+.hero.hc{isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 200px),transparent);mask-image:linear-gradient(#000 calc(100% - 200px),transparent)}
+.hbg i{position:absolute;display:block;will-change:transform}
+.hbg .g1,.hbg .g2,.hbg .g3{width:max(46vw,420px);aspect-ratio:1;border-radius:50%}
+.hbg .g1{left:-10%;top:-30%;background:radial-gradient(closest-side,rgba(105,216,200,.55),rgba(105,216,200,0));animation:hbg1 9s ease-in-out infinite alternate}
+.hbg .g2{right:-12%;top:-12%;background:radial-gradient(closest-side,rgba(150,186,242,.70),rgba(150,186,242,0));animation:hbg2 8s ease-in-out infinite alternate}
+.hbg .g3{left:30%;top:35%;background:radial-gradient(closest-side,rgba(150,186,242,.55),rgba(150,186,242,0));animation:hbg3 10s ease-in-out infinite alternate}
+@keyframes hbg1{to{transform:translate3d(48vw,10vh,0) scale(1.15)}}
+@keyframes hbg2{to{transform:translate3d(-38vw,16vh,0) scale(1.1)}}
+@keyframes hbg3{from{transform:translate3d(-26vw,0,0)}to{transform:translate3d(34vw,-12vh,0) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.hbg{display:none}}
+/* behind the globe the moving colour is kept subtle (Prabhu, Dec 23): a soft white veil between the background and the globe */
+.hv::before{content:"";position:absolute;z-index:-1;left:50%;top:49.7%;width:142%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.78) 0%,rgba(255,255,255,.74) 55%,rgba(255,255,255,.4) 78%,rgba(255,255,255,0) 100%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.hv::before{display:none}}
+
+/* ===== Design pass (Prabhu, Dec 23): shared by the anime plus and alternating pages ===== */
+
+/* 1. Same column gap and proportions in every 2-column section */
+@media (min-width:1024px){
+ #boardroom .split,#stakeholders .split,#solution .split,#report .split,#evidence .split{gap:clamp(48px,6.2vw,104px)}
+ /* diagram column is always the slightly wider one */
+ #boardroom .split,#stakeholders .split,#solution .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #report .split,#evidence .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+}
+
+/* 2. Hero: the teal glow is softer and travels around the globe instead of behind the menu */
+.hbg .g1{left:36%;top:12%;background:radial-gradient(closest-side,rgba(105,216,200,.44),rgba(105,216,200,0));animation-name:hbgTeal}
+@keyframes hbgTeal{from{transform:translate3d(-2vw,10vh,0)}to{transform:translate3d(36vw,-4vh,0) scale(1.15)}}
+
+/* 3. Rhythm: no divider lines between sections, white and pale blue take turns; only the footer has a top border (Prabhu, Dec 23) */
+main>.band{border-top:0!important;border-bottom:0!important;background:#fff}
+main>.band:nth-of-type(odd),.fcta{background:var(--navy-50)}
+.ft{border-top:1px solid var(--navy-200);background:linear-gradient(180deg,var(--navy-50) 0%,var(--navy-100) 100%)}
+#report .pg{border-color:var(--navy-200)}
+
+/* 4. Diagrams share one style: 24px panels, 16px tiles, one border, one shadow, one dark dotted surface */
+:root{--shadow:0 16px 32px rgba(0,24,102,.08)}
+.b2,.lp-card,.rep,.dist,.rad,.out,.st,.fcard.fbox{border-radius:24px}
+.lp,.wk,.cc,.cov,.pg{border-radius:16px}
+/* card borders are navy-50 (Prabhu, Dec 23) */
+.lp-card,.rad:not(.us),.out,.st:not(.next),.wk,.cc{border:1px solid var(--navy-50)}
+.b2,.lp-card,.rep,.dist,.rad,.out,.cc,.wk,.cov,.st:not(.next){box-shadow:var(--shadow)}
+
+/* 5. Footer: contact column always fits the email and the address on their own lines */
+@media (min-width:1024px){.ft .top{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr) max-content;gap:clamp(24px,2.8vw,48px)}}
+.ft .ct p{white-space:nowrap}
+.b2,.rep,.dist,.rad.us{border:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.14) 1px,transparent 1.2px) 0 0/10px 10px,radial-gradient(60% 60% at 50% 50%,#001866 0%,#000b3f 100%)}
+/* fit: diagrams fill their column, stakeholder labels keep clear of their pills, report labels keep clear of the heading */
+.b2{max-width:none}
+@media (min-width:1280px) and (max-width:1599px){.lp-q i{width:6px;height:6px}.lp-q>span{gap:3px}.lp{gap:12px}}
+@media (min-width:1240px) and (max-width:1439px){#report .rpt{transform:scale(.86)}}
+@media (min-width:1280px) and (max-width:1439px){.lp-q>span{display:none}}
+@media (min-width:1024px) and (max-width:1279px){.claim p{font-size:21px}.casc{--cell:46px}}
+/* Small laptops: the report diagram is wider than its column, so scale it to keep its labels off the heading */
+@media (min-width:1024px) and (max-width:1239px){#report .rpt{transform:scale(.76)}}
+/* Mouse-scroll cue at the bottom centre of the hero (Prabhu, Dec 23): the wheel travels down inside the mouse; a click goes to the next section. Still with reduced motion. */
+@media (max-width:1023px){.hero.hc{padding-bottom:104px}}
+.mscroll{position:absolute;left:50%;bottom:24px;translate:-50% 0;display:grid;place-items:center;width:48px;height:56px;border-radius:24px;z-index:2}
+.ms-m{position:relative;display:block;width:28px;height:46px;border:2px solid #8c8e93;border-radius:14px;background:rgba(255,255,255,.7);transition:border-color .2s}
+.mscroll:hover .ms-m{border-color:var(--n6)}
+/* grey; fades out once the visitor scrolls and back in at the top (class set in hero-c-anime-plus-globe.js) */
+.mscroll{transition:opacity .45s ease,visibility 0s}
+.mscroll.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
+.ms-m i{position:absolute;left:50%;top:7px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:#8c8e93;animation:msWheel 1.8s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes msWheel{0%{transform:translateY(-3px);opacity:0}20%{opacity:1}60%{opacity:1}85%,100%{transform:translateY(18px);opacity:0}}
+/* desktop: sits at the bottom of the first screen when the hero is taller than the window, so it is seen before scrolling */
+@media (min-width:1024px){.mscroll{bottom:auto;top:min(100% - 80px,max(100svh - 72px,600px))}}
+/* phone: company name box has the same 8px space on all sides of its button (Prabhu, Dec 23) */
+@media (max-width:767px){.hc .search{padding:8px}}
+/* phone: pre-assessment company name box grows with its button and matches the hero box (Prabhu, Dec 23) */
+@media (max-width:600px){.pre .search{height:auto;gap:10px;padding:8px}}

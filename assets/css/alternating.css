@@ -1,0 +1,10 @@
+/* Alternating version (Prabhu, Dec 23): only the 2-column sections swap sides, nothing else changes.
+   Order: hero (content left), boardroom (diagram left), stakeholders (content left),
+   solution (diagram left), report (content left), sourced & scored (diagram left).
+   Below 1024px the sections stack exactly as in the anime plus page. */
+@media (min-width:1024px){
+ #boardroom .split>.copy,#solution .split>.copy{order:2}
+ #boardroom .split,#solution .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ #report .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #report .split>.copy{order:-1}
+}

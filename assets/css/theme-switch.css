@@ -1,0 +1,21 @@
+/* Light / dark switch: icon button at the middle of the right edge, stays while scrolling (Prabhu, Dec 23) */
+.theme-sw{position:fixed;z-index:40;top:50%;right:max(4px,calc(min(6.95vw,120px)/2 - 22px));width:44px;height:44px;margin-top:-22px;padding:0;display:grid;place-items:center;border:1px solid var(--navy-200);border-radius:50%;background:#fff;color:var(--navy-800);box-shadow:0 8px 16px rgba(0,24,102,.12);cursor:pointer}
+.theme-sw:hover{background:var(--navy-50)}
+.theme-sw:active{transform:scale(.94)}
+.theme-sw:focus-visible{outline:none;border-radius:50%;box-shadow:var(--ring)}
+.theme-sw svg{grid-area:1/1;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.theme-sw .sun,[data-theme=dark] .theme-sw .moon{display:none}
+[data-theme=dark] .theme-sw .sun{display:block}
+[data-theme=dark] .theme-sw{background:var(--surface);color:var(--teal-300);box-shadow:0 8px 16px rgba(0,0,0,.45)}
+[data-theme=dark] .theme-sw:hover{background:var(--raised)}
+[data-theme=dark] .theme-sw:focus-visible{box-shadow:var(--ring)}
+/* phones: a slim tab on the screen edge, so it stays in the page margin and does not cover text */
+@media (max-width:767px){.theme-sw,.theme-sw:focus-visible{right:0;width:24px;height:56px;margin-top:-28px;border-right:0;border-radius:12px 0 0 12px}.theme-sw svg{width:16px;height:16px}}
+/* colours change together: element transitions are off for the moment of the switch, and the new theme is revealed
+   from left to right over the old one (Prabhu, Dec 23). Browsers without view transitions, and Reduce Motion, switch at once. */
+.theme-swap *,.theme-swap *::before,.theme-swap *::after{transition:none!important}
+::view-transition-image-pair(root){isolation:auto}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-old(root){animation:none;z-index:1}
+::view-transition-new(root){z-index:2;animation:themeReveal .8s cubic-bezier(.65,0,.35,1) both}
+@keyframes themeReveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}

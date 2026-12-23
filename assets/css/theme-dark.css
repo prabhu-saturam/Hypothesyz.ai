@@ -1,0 +1,143 @@
+/* Dark theme (Prabhu, Dec 23). Colours only: layout, text and animations come from the other stylesheets.
+   Everything is scoped to <html data-theme="dark">, which theme-switch.js sets and removes. Link this file last. */
+
+/* ===== Colours ===== */
+[data-theme=dark]{
+ color-scheme:dark;
+ --bg:#04060a;        /* page: near-black */
+ --bg-2:#090d15;      /* every other section */
+ --surface:#0f1522;   /* cards */
+ --raised:#1a2336;    /* icon tiles, tags, hover */
+ --line:#243049;      /* borders, tracks */
+ --line-2:#3b4b6c;    /* stronger borders */
+ --fill:#173a7c;      /* number circles and other solid navy shapes */
+ --soft:#cdd5e6;      /* icons and text that are navy in the light theme */
+ --tint:#0b2f38;      /* teal tint */
+ /* shared tokens, dark values */
+ --ink:#fff;--char:#eceef4;--n7:#c4c9d6;--n6:#9ca4b8;
+ --navy-50:var(--raised);--navy-100:var(--line);--navy-200:var(--line-2);
+ --teal-100:var(--tint);--teal-700:#5fdccd;--teal-800:#98e3d7;
+ --amber:#f0a93a;
+ --shadow:0 16px 32px rgba(0,0,0,.45);
+ --ring:0 0 0 3px var(--bg),0 0 0 6px var(--teal-500);
+ /* globe drawing, read by hero-c-anime-plus-globe-themed.js */
+ --globe-left:#14ccba;--globe-mid:#3f78c2;--globe-right:#86abdc;--globe-far:#2f4364;--globe-link:#14ccba;--globe-node:#04060a;
+}
+[data-theme=dark] body{background:var(--bg)}
+/* panels that are already dark in the light theme keep their own colours */
+[data-theme=dark] :is(.b2,.rep,.dist,.rad.us,.cov,.fcard,.lp){--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--teal-100:#e6f8f5;--teal-700:#07766b;--teal-800:#034f47}
+[data-theme=dark] :is(.b2,.rep,.dist,.rad.us){background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.12) 1px,transparent 1.2px) 0 0/10px 10px,radial-gradient(60% 60% at 50% 50%,#0a2150 0%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised),var(--shadow)}
+/* inside those panels: black tiles with a dark blue edge */
+[data-theme=dark] .b2-p.kept{background:var(--teal-300)}
+[data-theme=dark] .b2-p.park{background:#182640}
+[data-theme=dark] :is(.b2-f,.b2-top){background:#060a13}
+[data-theme=dark] .b2-top{border-color:#25407a}
+[data-theme=dark] .b2-qw{background:#0a2630;border-color:#1a5f68}
+[data-theme=dark] .b2-qw b{color:#fff}
+[data-theme=dark] .b2-qw>span:last-child{color:#c4c9d6}
+[data-theme=dark] .rep :is(.sk,.rh i){background:#233250}
+[data-theme=dark] .claim{background:#060a13}
+
+/* ===== Buttons and links: teal button, black text ===== */
+[data-theme=dark] .btn{background:var(--teal-500);border-color:var(--teal-500);color:var(--bg)}
+[data-theme=dark] :is(.btn,.fcta .btn.teal,.fcta .btn.white) .ar{background:var(--bg);color:#fff}
+[data-theme=dark] .fcta :is(.btn.teal,.btn.white){color:var(--bg)}
+[data-theme=dark] .btn:hover{background:var(--teal-400);border-color:var(--teal-400)}
+[data-theme=dark] .btn:active{background:var(--teal-300);border-color:var(--teal-300)}
+[data-theme=dark] .fcta .btn.white{background:#fff;border-color:#fff}
+[data-theme=dark] .fcta .btn.white:hover{background:#e1e6f0}
+[data-theme=dark] .tl:hover{color:#fff}
+[data-theme=dark] .skip:focus{background:var(--surface);color:#fff}
+
+/* ===== Header ===== */
+[data-theme=dark] .logo{fill:#fff}
+[data-theme=dark] .hdr.stuck{background:var(--bg-2);box-shadow:0 1px 0 var(--line)}
+[data-theme=dark] .nav a:hover{color:#fff}
+[data-theme=dark] .nav a[aria-current]{color:#fff}
+[data-theme=dark] .hdr:not(.stuck) .nav a[aria-current]{background:var(--raised)}
+[data-theme=dark] .hdr .wrap>.menu-btn{color:#fff}
+[data-theme=dark] .mnav{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 24px 60px rgba(0,0,0,.6)}
+[data-theme=dark] .mnav .btn{color:var(--bg)}
+[data-theme=dark] .mnav .btn:hover{background:var(--teal-400)}
+
+/* ===== Hero ===== */
+[data-theme=dark] .hero.hc{background:
+ linear-gradient(180deg,rgba(4,6,10,0) calc(100% - 276px),var(--bg) 100%),
+ radial-gradient(650px 760px at 0 0,rgba(4,6,10,.8),rgba(4,6,10,0) 100%),
+ radial-gradient(650px 760px at 100% 0,rgba(4,6,10,.8),rgba(4,6,10,0) 100%),
+ radial-gradient(79.9% 79.9% at 50% 50%,#05080e 4%,#060b15 47%,#08152e 72%,var(--bg) 100%)}
+[data-theme=dark] .hbg .g1{background:radial-gradient(closest-side,rgba(20,204,186,.17),rgba(20,204,186,0))}
+[data-theme=dark] .hbg .g2{background:radial-gradient(closest-side,rgba(20,78,170,.34),rgba(20,78,170,0))}
+[data-theme=dark] .hbg .g3{background:radial-gradient(closest-side,rgba(20,78,170,.26),rgba(20,78,170,0))}
+/* small screens: the glows cover more of the hero, so they are softer */
+@media (max-width:1023px){[data-theme=dark] .hbg{opacity:.7}}
+[data-theme=dark] .hv::before{background:radial-gradient(closest-side,rgba(4,6,10,.7) 0%,rgba(4,6,10,.62) 55%,rgba(4,6,10,.3) 78%,rgba(4,6,10,0) 100%)}
+[data-theme=dark] .hc .tag{background:var(--tint);border-color:rgba(105,216,200,.35);color:#c0eee6}
+[data-theme=dark] .search{background:var(--surface);box-shadow:0 8px 16px rgba(0,0,0,.35)}
+[data-theme=dark] .search:focus-within{box-shadow:0 0 0 4px rgba(20,204,186,.25),0 8px 16px rgba(0,0,0,.35)}
+[data-theme=dark] .hv-ai{background:radial-gradient(closest-side,rgba(15,21,34,.86),rgba(15,21,34,.97))}
+[data-theme=dark] .ai-spark :is(#aiSpG0,#aiSpG1) stop:first-child{stop-color:#fff}
+[data-theme=dark] .hv-c{background:rgba(15,21,34,.96);box-shadow:0 0 0 1px var(--raised),0 16px 32px rgba(0,0,0,.45)}
+[data-theme=dark] .hv-c .av span{box-shadow:0 0 0 3px var(--surface)}
+[data-theme=dark] .hv-c .av .t{background:#c0eee6}
+/* readiness ring: same drawing as hero-c/gauge.svg with a dark track */
+[data-theme=dark] .hv-c .gauge{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%23243049' stroke-width='4.16'/%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%2314CCBA' stroke-width='4.16' stroke-linecap='round' pathLength='100' stroke-dasharray='72 100' transform='rotate(-90 36 36)'/%3E%3Ccircle cx='21.94' cy='55.35' r='8' fill='%2314CCBA'/%3E%3Ccircle cx='21.94' cy='55.35' r='6' fill='%230f1522'/%3E%3Ccircle cx='21.94' cy='55.35' r='3' fill='%2314CCBA'/%3E%3C/svg%3E")}
+[data-theme=dark] .ms-m{background:rgba(4,6,10,.6)}
+
+/* ===== Sections and cards ===== */
+[data-theme=dark] main>.band{background:var(--bg)}
+[data-theme=dark] main>.band:nth-of-type(odd),[data-theme=dark] .fcta{background:var(--bg-2)}
+[data-theme=dark] :is(.card:not(.us):not(.next),.lp-card,.wk){background:var(--surface)}
+
+/* consulting gap */
+[data-theme=dark] .rad h3 span,[data-theme=dark] .rad:not(.us) .verdict{color:var(--soft)}
+[data-theme=dark] .rad:not(.us) [stroke="#e1e6f0"]{stroke:var(--line-2)}
+[data-theme=dark] .rad:not(.us) [stroke="#5670a2"]{stroke:#86abdc;fill:rgba(134,171,220,.2)}
+[data-theme=dark] .rad:not(.us) circle{fill:#86abdc;stroke:var(--surface)}
+
+/* stakeholders: four layers, navy to teal */
+[data-theme=dark] .lp-h{color:var(--char)}
+[data-theme=dark] .lp1{background:#173a7c}
+[data-theme=dark] .lp2{background:#122c5a}
+[data-theme=dark] .lp3{background:#0d4553;color:#fff}
+[data-theme=dark] .lp4{background:#0b2f3b;color:#fff}
+[data-theme=dark] :is(.lp1,.lp2) .avt{background:var(--teal-200);color:#034f47}
+[data-theme=dark] .lp-t{background:rgba(4,6,10,.5);color:#fff}
+[data-theme=dark] :is(.lp3,.lp4) .lp-q{color:#c0eee6}
+
+/* solution */
+[data-theme=dark] #solution .cap{color:var(--n6)!important}
+[data-theme=dark] .wk .avt{color:var(--soft)}
+[data-theme=dark] .trk[style*="#e1e6f0"]{--lc:var(--line-2)!important}
+[data-theme=dark] .trk i[style*="#001866"]{--c:#9dbce8!important}
+[data-theme=dark] .trk i[style*="#37548f"]{--c:#558bd0!important}
+[data-theme=dark] .trk i[style*="#bcc7dd"]{--c:#3f6ca8!important}
+[data-theme=dark] .trk span i:is(.off,.ds){background:var(--surface)}
+
+/* recommendations */
+[data-theme=dark] :is(.st .n,.cc .n,.min){background:var(--fill)}
+[data-theme=dark] .st.next :is(.n,.pen){background:transparent}
+[data-theme=dark] .ic4 span{color:var(--soft)}
+
+/* report */
+[data-theme=dark] .cov{background-color:#0a1a3e;background-image:radial-gradient(50% 50% at 50% 50%,rgba(52,110,200,.38),rgba(52,110,200,0) 100%),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.4px);box-shadow:inset 0 0 0 1px #25407a,var(--shadow)}
+[data-theme=dark] .chp{background:rgba(26,35,54,.82)}
+
+/* pre-assessment */
+[data-theme=dark] .pre form label{color:#fff}
+[data-theme=dark] .pre form .msg:not(:empty){background:var(--bg)}
+[data-theme=dark] .pre .search{box-shadow:0 16px 24px rgba(0,0,0,.45)}
+[data-theme=dark] :is(.out .tp>span,.chips span){color:var(--soft)}
+[data-theme=dark] .gb em{background:#fff}
+[data-theme=dark] .bars i:last-child{background:var(--teal-500)}
+[data-theme=dark] .dots i.q{background:var(--fill)}
+
+/* ===== Get started and footer ===== */
+[data-theme=dark] .fcard.fbox{background:radial-gradient(744px 246px at 50% 50%,#0e2c66 0%,#0a1b3e 45%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised)}
+[data-theme=dark] .ft{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);border-top-color:var(--line)}
+[data-theme=dark] .ft .btm{border-top-color:var(--line)}
+[data-theme=dark] .ft h3{color:#fff}
+[data-theme=dark] .soc a{background:var(--raised);color:#fff;box-shadow:none}
+[data-theme=dark] .soc a:hover{background:var(--teal-500);color:var(--navy-800)}
+[data-theme=dark] .totop{background:#0a1730}
+[data-theme=dark] .totop:hover{background:#12264c}

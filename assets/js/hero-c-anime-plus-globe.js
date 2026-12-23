@@ -53,10 +53,11 @@ if(hv){
  let P=[];
  /* 1: data dots, each walks 3 to 5 hops toward the front of the sphere, then slides into the centre */
  const flows=[];
+ /* new dots start invisible: they have no position until the next draw, and used to flash for one frame at the drawing's corner (mid hero) */
  const spawn=()=>{if(!P.length)return;const back=P.map((p,i)=>[p,i]).filter(([p])=>p[2]>-.1&&p[2]<.45);if(!back.length)return;
    let i=back[Math.floor(Math.random()*back.length)][1];const path=[i];const hops=3+Math.floor(Math.random()*3);
    for(let h=0;h<hops;h++){const nb=outer.adj[i].filter(j=>!path.includes(j)).sort((a,b)=>P[b][2]-P[a][2]);if(!nb.length)break;i=nb[0];path.push(i)}
-   const f={path,t:0,el:mk('circle',{r:2.6,fill:'#14ccba'},gFlow),tail:mk('circle',{r:5,fill:'#14ccba','fill-opacity':.18},gFlow)};flows.push(f);
+   const f={path,t:0,el:mk('circle',{r:2.6,fill:'#14ccba','fill-opacity':0},gFlow),tail:mk('circle',{r:5,fill:'#14ccba','fill-opacity':0},gFlow)};flows.push(f);
    A.animate(f,{t:path.length,duration:path.length*520,ease:'inOutSine',onComplete:()=>{f.el.remove();f.tail.remove();flows.splice(flows.indexOf(f),1)}})};
  const flowPos=f=>{const n=f.path.length,k=Math.min(Math.floor(f.t),n-1),u=f.t-k,a=P[f.path[k]],b=k+1<n?P[f.path[k+1]]:[260,260,1];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,n-f.t]};
  /* 2: card links, drawn in an overlay inside the scaled box so they share the cards' coordinates */
@@ -138,4 +139,12 @@ const globe=el=>{
 };
 
 const hvEl=$('.hv');if(hvEl){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){globe(hvEl);o.disconnect()}},{rootMargin:'0px 0px -12% 0px',threshold:.15});o.observe(hvEl)}
+
+/* mouse-scroll cue: fades out as soon as the page scrolls. Where it starts below the first screen (phones, tablets) it fades once it has been seen, a third of the way up the screen. */
+const cue=$('.mscroll');if(cue){
+ let at=24;
+ const place=()=>{const b=cue.getBoundingClientRect().bottom+scrollY;at=b<=innerHeight+80?24:b-innerHeight*.67};
+ const fade=()=>cue.classList.toggle('gone',scrollY>at);
+ addEventListener('scroll',fade,{passive:true});addEventListener('resize',()=>{place();fade()});addEventListener('load',()=>{place();fade()});place();fade();
+}
 })();
