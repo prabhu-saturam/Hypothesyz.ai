@@ -73,7 +73,8 @@ sects.forEach(s=>s&&spyIO.observe(s));
 $$('[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const v=$('input',f).value.trim();const m=f.querySelector('.msg')||f.nextElementSibling;m.textContent=v?`Thanks. This prototype isn't connected yet, so no assessment was started for “${v}”.`:'Enter a company name to start.'}));
 
 /* ---- hero rotating phrase ---- */
-const rot=$('#rot'),ph=$$('.rotc>span',rot);let ri=0;
+const rot=$('#rot');if(rot){   /* Hero-Section.html has its own headline, in hero-dots.js */
+const ph=$$('.rotc>span',rot);let ri=0;
 const fit=()=>{rot.style.setProperty('--pw',ph[ri].offsetWidth+'px')};fit();
 /* Figma timing: sparks fade out (.2s), phrase column slides up (.5s ease-in-out), sparks move to the new edges and pop back in */
 if(!reduce)setInterval(()=>{rot.classList.remove('pop');rot.classList.add('hide');
@@ -81,6 +82,7 @@ if(!reduce)setInterval(()=>{rot.classList.remove('pop');rot.classList.add('hide'
   setTimeout(()=>{a.classList.add('nt');a.classList.remove('gone');void a.offsetWidth;a.classList.remove('nt')},550)},200);
  setTimeout(()=>{rot.classList.remove('hide');void rot.offsetWidth;rot.classList.add('pop')},700)},3000);
 document.fonts&&document.fonts.ready.then(fit);
+}
 
 if($('#how')){
 /* ---- hub links ---- */

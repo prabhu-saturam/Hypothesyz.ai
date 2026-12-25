@@ -1,0 +1,91 @@
+/* Hero section with dots that form a diagram for each headline phrase (Hero-Section.html). Every class starts with hx-; link it last.
+   Desktop is the Figma frame, 1728 x 952, and --u is one Figma pixel: it shrinks with the window down to 1200px.
+   Wider screens keep the Figma size, so the hero stays on the page grid. Below 1200px the diagram moves under the text. */
+@font-face{font-family:"Plus Jakarta Sans";font-weight:200 800;font-display:swap;src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(../fonts/figtree-latin-wght-normal.woff2) format('woff2')}
+.hx{color-scheme:dark;--teal:#14ccba;--navy-200:#bcc7dd;--tag:#000;--card:rgba(2,4,45,.96);--card-line:#303636;--card-shadow:0 16px 32px rgba(0,0,0,.08);--badge:#20345c;--badge-line:#02042f;
+ --glow:radial-gradient(circle var(--gr,900px) at var(--gx,74.3%) var(--gy,49.2%),#141662 0%,#03113b 45%,#01030e 100%);
+ --ease:cubic-bezier(.45,0,.2,1);--u:.84px}
+@supports (width:calc(1px*tan(atan2(1px,1px)))){.hx{--u:calc(1px*min(1,tan(atan2(100vw,1728px))))}}
+/* dark theme: colours of the dark hero in Landing-Page-New-Hero.html (hero-flow.css, theme-dark.css) */
+html[data-theme=dark] .hx{--tag:#04060a;--card:rgba(15,21,34,.96);--card-line:#3b4b6c;--card-shadow:0 16px 32px rgba(0,0,0,.45);--badge:#243049;--badge-line:#0f1522;
+ --glow:linear-gradient(180deg,rgba(4,6,10,0) calc(100% - 240px),#04060a 100%),radial-gradient(circle var(--gr,900px) at var(--gx,74.3%) var(--gy,49.2%),#0a1a3e 0%,#08152e 26%,#090d15 62%,#04060a 100%)}
+html[data-theme=dark] .hx-gauge{content:url(../img/hero-dots/gauge-dark.svg)}
+.hx,.hx *{box-sizing:border-box;margin:0}
+.hx img{display:block;flex:none;max-width:none}
+
+.hx{position:relative;color:#fff;font:400 16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;isolation:isolate;overflow:hidden;min-height:100svh;display:grid;align-items:center;
+ background:var(--glow)}
+.hx-dots{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* ===== Copy ===== */
+.hx-btn{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 8px 0 24px;border:0;border-radius:99px;background:#000b3f;color:#fff;font:600 16px/24px Figtree,"Plus Jakarta Sans",sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s}
+.hx-btn:hover{background:#19377a}
+.hx-btn .hx-ar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff}
+.hx-btn .hx-ar img{transition:translate .2s}
+.hx-btn:hover .hx-ar img{translate:2px 0}
+.hx-stage{position:relative;width:calc(1728*var(--u));height:calc(952*var(--u));justify-self:center}
+.hx-copy{position:absolute;z-index:2;left:calc(120*var(--u));top:calc(220*var(--u))}
+.hx-tag{width:fit-content;padding:3px 12px;border:1px solid rgba(188,199,221,.2);border-radius:99px;background:var(--tag);color:#7f9f9c;font:400 14px/calc(20/14) Figtree,sans-serif}
+.hx h1{font-size:calc(72*var(--u));line-height:calc(88/72);font-weight:800;letter-spacing:calc(-1*var(--u))}
+.hx-line{display:block}
+/* the phrases sit in one column that slides up behind this window */
+.hx-rot{position:relative;display:block;height:calc(104em/72);margin-top:calc(8em/72);width:calc(800*var(--u));overflow:hidden;color:var(--teal)}
+.hx-rot>span{position:absolute;left:0;top:0;white-space:nowrap;translate:0 calc(118em/72);visibility:hidden}
+.hx-rot>.hx-on{translate:0 0;visibility:visible;transition:translate .5s ease-in-out}
+.hx-rot>.hx-gone{translate:0 calc(-118em/72);visibility:visible;transition:translate .5s ease-in-out}
+.hx-sub{margin-top:calc(48*var(--u));font-size:max(17px,calc(20*var(--u)));line-height:1.6;color:var(--navy-200)}
+.hx-search{display:flex;align-items:center;gap:8px;width:max(500px,calc(538*var(--u)));height:64px;margin-top:max(18px,calc(24*var(--u)));padding:0 7px 0 20px;border-radius:99px;background:#fff;box-shadow:0 8px 16px rgba(0,24,102,.08);transition:box-shadow .2s}
+.hx-search:focus-within{box-shadow:0 0 0 2px var(--teal),0 0 0 6px rgba(20,204,186,.3)}
+.hx-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:#18181a;font:600 16px/1.5 "Plus Jakarta Sans",sans-serif}
+.hx-search input::placeholder{color:#58595a;opacity:1}
+.hx-msg{max-width:538px;padding-left:20px;font-size:14px;line-height:20px;color:#fff}
+.hx-msg:not(:empty){margin-top:12px}
+.hx-points{display:flex;gap:8px 24px;margin-top:max(18px,calc(24*var(--u)));padding:0;list-style:none;font:400 14px/calc(20/14) Figtree,sans-serif;color:var(--navy-200)}
+.hx-points li{display:flex;gap:8px;white-space:nowrap}
+.hx-viz{position:absolute;inset:0;pointer-events:none}
+.hx-note{position:absolute;right:calc(132*var(--u));top:calc(780*var(--u));font-size:13px;line-height:calc(20/13);color:var(--navy-200)}
+/* entrance, timings from Figma */
+.hx-in{animation:hx-in .5s ease-out var(--d,0s) both}
+@keyframes hx-in{from{opacity:0;transform:translateY(16px)}}
+
+/* ===== Cards: hero-dots.js moves them to each diagram's Figma positions ===== */
+.hx-cards{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s ease .5s}
+.hx-cards.hx-show{opacity:1}
+.hx-cards>*{position:absolute;left:0;top:0;translate:-50% -50%;transform:translate(var(--x),var(--y)) scale(var(--s));white-space:nowrap;will-change:transform}
+.hx-cards.hx-move>*{transition:transform 1.3s var(--ease)}
+.hx-card{display:flex;align-items:center;gap:8px;padding:7px 23px 7px 7px;border:1px solid var(--card-line);border-radius:99px;background:var(--card);box-shadow:var(--card-shadow)}
+.hx-card b{display:block;margin-bottom:-4px;font-size:25px;line-height:1.5;font-weight:800;letter-spacing:-1px}
+.hx-card.hx-src b{margin-bottom:-6px}
+.hx-card small{display:block;font-size:14px;line-height:20px;color:#bcbcbc}
+.hx-card.hx-mid{text-align:center}
+.hx-bolt{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#98e3d7}
+.hx-av{display:flex}
+.hx-av span{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--badge-line);border-radius:50%;background:var(--badge)}
+.hx-av span+span{margin-left:-4px}
+.hx-plan{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px;border-radius:99px;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,.96));backdrop-filter:blur(5.4px);-webkit-backdrop-filter:blur(5.4px);color:#000;font-size:14px;line-height:21px;font-weight:600}
+
+/* ===== Tablet and phone ===== */
+@media (max-width:1199px){
+ .hx{align-items:start}
+ .hx-stage{width:100%;height:auto;padding:clamp(108px,15vw,140px) 20px 32px;display:flex;flex-direction:column;align-items:center}
+ .hx-copy{position:static;display:flex;flex-direction:column;align-items:center;width:100%;text-align:center}
+ .hx h1{width:100%;margin-top:14px;font-size:clamp(24px,7.7vw,64px);letter-spacing:-.5px}
+ .hx-line{text-wrap:balance}.hx-line br{display:none}
+ .hx-rot{width:100%;margin-top:0;height:1.36em}
+ .hx-rot>span{left:50%;margin-inline-end:-50%;transform:translateX(-50%)}
+ .hx-sub{margin-top:12px;font-size:clamp(16px,2.4vw,20px);text-wrap:balance}
+ .hx-search{width:min(100%,538px);margin-top:20px}
+ .hx-points{justify-content:center;flex-wrap:wrap}
+ .hx-viz{position:static;width:min(100vw,660px);aspect-ratio:700/680;margin:12px -20px 0}
+ .hx-note{position:static;margin-top:8px}
+}
+@media (max-width:560px){
+ .hx-search{flex-wrap:wrap;height:auto;padding:8px;border-radius:32px}
+ .hx-search>img{margin-left:12px}
+ .hx-search input{height:44px}
+ .hx-search .hx-btn{width:100%;justify-content:center;position:relative}
+ .hx-search .hx-btn .hx-ar{position:absolute;right:10px}
+ .hx-points{gap:8px 18px}
+}
+@media (prefers-reduced-motion:reduce){.hx-in{animation:none}.hx-cards,.hx-cards.hx-move>*,.hx-btn .hx-ar img{transition:none}}
