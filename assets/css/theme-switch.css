@@ -9,8 +9,16 @@
 [data-theme=dark] .theme-sw{background:var(--surface);color:var(--teal-300);box-shadow:0 8px 16px rgba(0,0,0,.45)}
 [data-theme=dark] .theme-sw:hover{background:var(--raised)}
 [data-theme=dark] .theme-sw:focus-visible{box-shadow:var(--ring)}
-/* phones: a slim tab on the screen edge, so it stays in the page margin and does not cover text */
-@media (max-width:767px){.theme-sw,.theme-sw:focus-visible{right:0;width:24px;height:56px;margin-top:-28px;border-right:0;border-radius:12px 0 0 12px}.theme-sw svg{width:16px;height:16px}}
+/* phones and tablets: in the header, next to the menu button and in the same style (Prabhu, Dec 24). theme-switch.js moves it there */
+@media (max-width:1023px){
+ .hdr .theme-sw{position:static;flex:none;width:48px;height:48px;margin:0 12px 0 0;border:1px solid var(--navy-200);background:transparent;color:var(--navy-800);box-shadow:none}
+ .hdr .theme-sw:hover{background:var(--navy-50)}
+ [data-theme=dark] .hdr .theme-sw{color:var(--teal-300)}
+ .hdr .theme-sw:focus-visible{box-shadow:var(--ring)}
+}
+@media (max-width:600px){.hdr .theme-sw{margin-left:auto}}
+/* large phones: make room for the switch, so the button next to it keeps its shape */
+@media (min-width:601px) and (max-width:767px){.hdr .wrap>.brand,.hdr.stuck .wrap>.brand{padding-right:8px}.hdr .wrap>.cta{padding-left:0;margin-right:8px}.hdr .theme-sw{margin-right:8px}.hdr .cta .ar{flex:none}}
 /* colours change together: element transitions are off for the moment of the switch, and the new theme is revealed
    from left to right over the old one (Prabhu, Dec 23). Browsers without view transitions, and Reduce Motion, switch at once. */
 .theme-swap *,.theme-swap *::before,.theme-swap *::after{transition:none!important}

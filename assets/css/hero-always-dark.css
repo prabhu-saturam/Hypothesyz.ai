@@ -1,0 +1,21 @@
+/* Hero of the two new-hero pages, dark in both themes. Link it after hero-flow.css.
+   Dark theme: the page's own near-black (hero-flow.css). Light theme: the exact Figma hero, blue (521:14374), at the end of this file (Prabhu, Dec 25).
+   The hero sits in a <section data-theme="dark"> and the header in a <div data-theme="dark">, so the dark rules reach them
+   whatever the page theme is; hero-always-dark.js hands the header back to the page theme below the hero. */
+section[data-theme=dark]{color:var(--char);background:var(--bg)}
+#hdrTheme[data-theme=dark]{color:var(--char)}
+/* the globe script reads its colours from the page root */
+:root,[data-theme=dark]{--globe-left:#14ccba;--globe-mid:#99aac9;--globe-right:#ffffff;--globe-far:#5670a2;--globe-link:#14ccba;--globe-node:#04060a}
+/* the switch shows the page theme, also while the header is dark */
+html:not([data-theme=dark]) .theme-sw .sun{display:none}
+html:not([data-theme=dark]) .theme-sw .moon{display:block}
+
+/* ===== Light theme: the Figma colours ===== */
+:root:not([data-theme=dark]){--globe-node:#02042d}
+html:not([data-theme=dark]) section[data-theme=dark]{background:#01030e}
+html:not([data-theme=dark]) .hero.hd{background:radial-gradient(circle var(--gr,900px) at var(--gx,74%) var(--gy,468px),#141662 0%,#03113b 45%,#01030e 100%)}
+html:not([data-theme=dark]) [data-theme=dark] .hdr:not(.stuck) .nav a[aria-current]{background:#1a1f37;box-shadow:inset 0 0 0 1px #2c3655,0 1px 2px rgba(0,0,0,.08)}
+html:not([data-theme=dark]) .hd .tag{background:#000}
+html:not([data-theme=dark]) .hd .hv-c{background:rgba(2,4,45,.96);box-shadow:inset 0 0 0 1px #303636,0 16px 32px rgba(0,0,0,.08)}
+html:not([data-theme=dark]) .hd .hv-c .av span{background:#20345c;box-shadow:inset 0 0 0 2px #02042f}
+html:not([data-theme=dark]) .hd .hv-c .gauge{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%232e3650' stroke-width='4.16'/%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%2314CCBA' stroke-width='4.16' stroke-linecap='round' pathLength='100' stroke-dasharray='72 100' transform='rotate(-90 36 36)'/%3E%3Ccircle cx='21' cy='54' r='9' fill='%2314CCBA'/%3E%3Ccircle cx='21' cy='54' r='7.6' fill='%23fff'/%3E%3Ccircle cx='21' cy='54' r='3' fill='%2314CCBA'/%3E%3C/svg%3E")}

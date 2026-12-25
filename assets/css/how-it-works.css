@@ -1,0 +1,114 @@
+/* How it works (Figma 501:770, 501:915, 501:1062; Prabhu, Dec 24).
+   The stage stays in place while the visitor scrolls: the dial turns 36 degrees per phase, the 100 dots move into the next picture.
+   All motion is drawn by how-it-works.js. Dark values are in theme-dark.css. */
+.hiw{
+ --hiw-bg:#fff;                                    /* section background, also the ring around the dial marker */
+ --hiw-rim:#e1e6f0;--hiw-face:#f3f5f9;--hiw-tick:#bcc7dd;--hiw-tick-major:#001866;
+ --hiw-no-on:#07766b;--hiw-no:#37548f;             /* active / other phase numbers */
+ --hiw-card-1:#f3f5f9;--hiw-card-2:#e6f8f5;--hiw-card-3:#001866;
+ --hiw-pub-1:#001866;--hiw-pub-2:#001866;--hiw-pub-3:#e1e6f0;     /* dots: public record */
+ --hiw-led-1:#ffffff;--hiw-led-2:#0da092;--hiw-led-3:#14ccba;     /* dots: gaps, then your leaders */
+ --hiw-led-line-1:#778cb6;--hiw-led-line-2:#0da092;--hiw-led-line-3:#14ccba;
+ --hiw-tile:#fff;--hiw-icon:#001866;--hiw-text:#001866;
+ --hiw-tile-3:#19377a;--hiw-bolt:#fff;--hiw-bolt-icon:#001866;
+ --hiw-stat:#fff;--hiw-stat-line:transparent;--hiw-stat-shadow:#0018661f;            /* number card */
+ --hiw-hub:#14ccba;--hiw-hub-icon:#001866;
+}
+main>.band.hiw{padding-block:0;overflow:clip}
+.hiw-h{justify-items:center;text-align:center}
+.hiw-pin{display:flex;flex-direction:column}
+.hiw-h,.hiw-stage{width:100%}
+.hiw.pinned :is(.hiw-h,.hiw-stage){translate:0 var(--down,0px)}      /* set in how-it-works.js, desktop only */
+.hiw-stage{position:relative}
+.hiw-copy{display:grid}
+.hiw-p{display:grid;gap:16px;align-content:start}
+.hiw-p h3{font-size:clamp(26px,2.1vw,36px);line-height:1.222;font-weight:700;letter-spacing:-.6px;color:var(--ink)}
+.hiw-p p:last-of-type{font-size:clamp(16px,1.05vw,18px);line-height:1.556;color:var(--n7);text-wrap:balance}
+.hiw-n{display:none}
+.hiw-viz .cap{margin-top:16px;line-height:20px}
+
+/* dial */
+.hiw-dial{position:absolute;pointer-events:none}
+.hiw-dial svg{position:absolute;width:calc(var(--R)*920/360);height:calc(var(--R)*920/360);max-width:none;transform:translate(-50%,-50%)}
+.hiw-rim{fill:none;stroke:var(--hiw-rim);stroke-width:2}
+.hiw-face{fill:var(--hiw-face)}
+.hiw-tk{fill:none;stroke:var(--hiw-tick);stroke-width:2}
+.hiw-tk.m{stroke:var(--hiw-tick-major)}
+.hiw-mk{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;display:grid;place-items:center;border-radius:50%;background:#001866;box-shadow:0 0 0 8px var(--hiw-bg)}
+.hiw-no{position:absolute;left:0;top:0;padding:4px 6px;border:0;background:none;font-size:clamp(28px,2.1vw,36px);line-height:1.222;font-weight:700;letter-spacing:-.6px;color:var(--hiw-no);cursor:pointer;pointer-events:auto;will-change:transform}
+
+/* picture card: how-it-works.js sets its size; --k is its width against the 732px Figma card */
+.hiw-card{position:relative;border-radius:24px;background:var(--hiw-card-1);color:var(--hiw-text)}
+.hiw-card>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.hiw-orbit{position:absolute;max-width:none}
+.hiw-ic{fill:none;stroke:var(--hiw-icon);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hiw-ic circle.bg{fill:var(--hiw-tile);stroke:none}
+.hiw-ic.k3{stroke:#fff}.hiw-ic.k3 circle.bg{fill:var(--hiw-tile-3)}
+.hiw-ic.mic{stroke:var(--hiw-hub-icon)}.hiw-ic.mic circle.bg{fill:var(--hiw-hub)}
+.hiw-ic.bolt{stroke:var(--hiw-bolt-icon)}.hiw-ic.bolt circle.bg{fill:var(--hiw-bolt)}
+/* number card: one white card on the left edge of the picture card; only its text changes per phase.
+   --sw is its width and --ov how far it hangs out, both set in how-it-works.js */
+.hiw-stat{position:absolute;left:calc(var(--ov,48px)*-1);top:50%;transform:translateY(-50%);display:grid;align-items:center;width:var(--sw,176px);height:clamp(136px,calc(160px*var(--k,1)),160px);padding:0 clamp(16px,calc(20px*var(--k,1)),20px);border-radius:16px;background:var(--hiw-stat);color:var(--hiw-text);box-shadow:0 0 0 1px var(--hiw-stat-line),0 24px 48px var(--hiw-stat-shadow)}
+.hiw-stat p{grid-area:1/1;display:grid;gap:4px;margin:0}
+.hiw-stat b{font-size:clamp(40px,calc(56px*var(--k,1)),56px);line-height:1.214;font-weight:800;letter-spacing:-1.2px}
+.hiw-stat span{font-size:clamp(14px,calc(16px*var(--k,1)),16px);line-height:1.5;font-weight:600;white-space:nowrap}
+.hiw-key{position:absolute;right:calc(40px*var(--k,1));bottom:calc(42px*var(--k,1));display:flex;gap:4px 20px;margin:0;padding:0;list-style:none;font-size:14px;line-height:20px;font-weight:600;white-space:nowrap}
+.hiw-key li{display:flex;align-items:center;gap:8px}
+.hiw-key i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px var(--l,var(--c))}
+.hiw-key.i1{--pub:var(--hiw-pub-1);--led:var(--hiw-led-1);--led-line:var(--hiw-led-line-1)}
+.hiw-key.i2{--pub:var(--hiw-pub-2);--led:var(--hiw-led-2);--led-line:var(--hiw-led-line-2)}
+.hiw-key.i3{--pub:var(--hiw-pub-3);--led:var(--hiw-led-3);--led-line:var(--hiw-led-line-3);color:#fff}
+.hiw-key .a{--c:var(--pub)}.hiw-key .b{--c:var(--led);--l:var(--led-line)}
+/* small card (.sm, phones): picture on top, number card and key below it */
+.hiw-card.sm .hiw-stat{left:-8px;top:auto;bottom:16px;transform:none;width:144px;height:100px;padding:0 14px}
+.hiw-card.sm .hiw-stat p{gap:0}
+.hiw-card.sm .hiw-stat b{font-size:34px;line-height:40px}
+.hiw-card.sm .hiw-stat span{font-size:14px;line-height:20px}
+.hiw-card.sm .hiw-key{flex-direction:column;right:20px;bottom:20px}
+
+/* ===== scroll mode: stage pinned below the site header ===== */
+.hiw.pinned .hiw-track{height:calc(var(--pin-h,100vh) + 360vh)}   /* about 1.2 screens of scroll for each card (Prabhu, Dec 24) */
+.hiw.pinned .hiw-pin{position:sticky;top:calc(var(--hh,0px)*-1);padding-bottom:20px}
+.hiw.pinned .hiw-stage{flex:1;min-height:0}
+.hiw.pinned .hiw-p{grid-area:1/1;will-change:opacity,transform}
+.hiw.pinned .hiw-viz{min-height:0}
+
+@media (min-width:1024px){
+ .hiw.pinned .hiw-pin{height:100vh;height:100svh;padding-top:calc(96px + clamp(12px,3.4vh,48px))}
+ .hiw-h{gap:clamp(12px,2.4vh,24px)}
+ .hiw.pinned .hiw-stage{margin-top:clamp(20px,5vh,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;--R:clamp(192px,18.75vw,324px)}
+ .hiw.pinned .hiw-copy{align-self:start;align-items:center;padding-left:max(var(--R)*.7,var(--R)*.2833 + 110px);padding-right:var(--ov,48px)}
+ /* dial at 90% of the Figma size (Prabhu, Dec 24). Its centre: 232px left of the page grid at 1728px wide, level with the card centre (--cy set in JS) */
+ .hiw.pinned .hiw-dial{left:calc(clamp(20px,6.95vw,120px) - var(--R)*.7167);top:var(--cy,50%);width:0;height:0}
+ /* large screens (Prabhu, Dec 25): only the right half shows, fading out towards the centre. The fade grows with the window from 1728px, where the centre is still off screen */
+ .hiw.pinned .hiw-dial svg{--fade:linear-gradient(90deg,transparent 50%,#000 calc(50% + clamp(0px,50vw - 864px,var(--R)*.6)));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+ .hiw.pinned .hiw-mk{left:var(--R);top:0}
+ .hiw.pinned .hiw-copy{height:calc(var(--cy,200px)*2)}
+}
+@media (max-width:1023px){
+ .hiw-h{gap:16px;padding-top:clamp(72px,10vw,96px)}
+ .hiw.pinned .hiw-pin{height:calc(100vh + var(--hh,0px));height:calc(100svh + var(--hh,0px))}
+ .hiw.pinned .hiw-gap{flex:none;height:72px}              /* room for the site header while pinned */
+ .hiw.pinned .hiw-stage{display:flex;flex-direction:column;gap:clamp(12px,2.4vh,28px);--R:clamp(214px,60vw,340px)}
+ /* the dial hangs from the top: marker at the bottom, phases turn from right to left */
+ .hiw.pinned .hiw-dial{position:relative;flex:none;height:calc(var(--R)*.19 + 76px);margin-inline:calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 calc(var(--R)*.19 - 12px));mask-image:linear-gradient(transparent,#000 calc(var(--R)*.19 - 12px))}
+ .hiw.pinned .hiw-dial svg{left:50%;top:calc(var(--R)*-.81 + 8px)}
+ .hiw.pinned .hiw-mk{left:50%;top:calc(var(--R)*.19 + 8px);width:40px;height:40px;margin:-20px 0 0 -20px;box-shadow:0 0 0 6px var(--hiw-bg)}
+ .hiw.pinned .hiw-mk img{width:20px;height:20px}
+ .hiw.pinned .hiw-copy{flex:none;text-align:center}
+ .hiw.pinned .hiw-p{gap:8px}
+ .hiw-p h3{font-size:clamp(23px,3.4vw,32px)}
+ .hiw-p h3 br{display:none}
+ .hiw.pinned .hiw-viz{flex:1}
+ .hiw.pinned .hiw-card{margin-inline:auto}
+ .hiw.pinned .hiw-viz .cap{margin-top:8px;text-align:center}
+}
+
+/* ===== stacked mode: Reduce Motion and very low windows. Three still pictures, no pinning ===== */
+.hiw.stacked{padding-block:clamp(72px,7.4vw,128px)!important}
+.hiw.stacked .hiw-h{padding-top:0}
+.hiw.stacked :is(.hiw-dial,.hiw-stage>.hiw-viz,.hiw-gap){display:none}
+.hiw.stacked .hiw-copy{gap:clamp(56px,6vw,96px);margin-top:clamp(40px,4vw,64px)}
+.hiw.stacked .hiw-n{display:block;font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.6px;color:var(--hiw-no-on)}
+.hiw.stacked .hiw-p .hiw-viz{margin-top:16px}
+@media (min-width:1024px){.hiw.stacked .hiw-p{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:96px;align-content:center}.hiw.stacked .hiw-p>:not(.hiw-viz){grid-column:1}.hiw.stacked .hiw-p .hiw-viz{grid-column:2;grid-row:1/span 6;margin:0}.hiw.stacked .hiw-p{grid-template-rows:1fr auto auto auto 1fr}.hiw.stacked .hiw-n{align-self:end}}

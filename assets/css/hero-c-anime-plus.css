@@ -7,7 +7,8 @@
 .hdr .wrap>.pill,.hdr .wrap>.menu-btn{background:transparent;box-shadow:none}
 /* tablet + phone header (Prabhu, Dec 18): CTA sits right next to the burger, burger is a bordered circle */
 @media (max-width:1023px){.hdr .sp.t{display:none!important}.hdr .wrap>.cta{margin-right:12px}.hdr .wrap>.menu-btn,.hdr.stuck .wrap>.menu-btn{width:48px;height:48px;border:1px solid var(--navy-200);border-radius:50%;background:transparent;color:var(--navy-800)}.hdr .wrap>.menu-btn:hover{background:var(--navy-50)}}
-@media (max-width:600px){.hdr .wrap>.cta{margin-right:0}}
+@media (max-width:600px){.hdr .wrap>.cta{margin-right:0}
+ .hdr .wrap>.brand,.hdr.stuck .wrap>.brand{padding-left:0}}   /* logo starts at the left edge of the page grid (Prabhu, Dec 24) */
 .hv-links{position:absolute;left:0;top:0;width:648px;height:612px;overflow:visible;pointer-events:none;z-index:1}
 /* Get started: no globe behind the box (Prabhu, Dec 18) */
 .fcta .fglobe{display:none}
@@ -39,9 +40,9 @@
 
 /* 1. Same column gap and proportions in every 2-column section */
 @media (min-width:1024px){
- #boardroom .split,#stakeholders .split,#solution .split,#report .split,#evidence .split{gap:clamp(48px,6.2vw,104px)}
+ #stakeholders .split,#solution .split,#report .split,#evidence .split{gap:clamp(48px,6.2vw,104px)}
  /* diagram column is always the slightly wider one */
- #boardroom .split,#stakeholders .split,#solution .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
+ #stakeholders .split,#solution .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
  #report .split,#evidence .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 }
 
@@ -52,6 +53,8 @@
 /* 3. Rhythm: no divider lines between sections, white and pale blue take turns; only the footer has a top border (Prabhu, Dec 23) */
 main>.band{border-top:0!important;border-bottom:0!important;background:#fff}
 main>.band:nth-of-type(odd),.fcta{background:var(--navy-50)}
+/* when the last section before Get started is pale blue, Get started turns white, so the turns continue whatever sections are added (Prabhu, Dec 24) */
+main:has(>.band:last-of-type:nth-of-type(odd))+.fcta{background:#fff}
 .ft{border-top:1px solid var(--navy-200);background:linear-gradient(180deg,var(--navy-50) 0%,var(--navy-100) 100%)}
 #report .pg{border-color:var(--navy-200)}
 
@@ -66,7 +69,7 @@ main>.band:nth-of-type(odd),.fcta{background:var(--navy-50)}
 /* 5. Footer: contact column always fits the email and the address on their own lines */
 @media (min-width:1024px){.ft .top{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,.9fr) minmax(0,1fr) max-content;gap:clamp(24px,2.8vw,48px)}}
 .ft .ct p{white-space:nowrap}
-.b2,.rep,.dist,.rad.us{border:0;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.14) 1px,transparent 1.2px) 0 0/10px 10px,radial-gradient(60% 60% at 50% 50%,#001866 0%,#000b3f 100%)}
+.b2,.rep,.dist,.rad.us{border:0;background:var(--dots),radial-gradient(60% 60% at 50% 50%,#001866 0%,#000b3f 100%)}
 /* fit: diagrams fill their column, stakeholder labels keep clear of their pills, report labels keep clear of the heading */
 .b2{max-width:none}
 @media (min-width:1280px) and (max-width:1599px){.lp-q i{width:6px;height:6px}.lp-q>span{gap:3px}.lp{gap:12px}}
@@ -91,3 +94,5 @@ main>.band:nth-of-type(odd),.fcta{background:var(--navy-50)}
 @media (max-width:767px){.hc .search{padding:8px}}
 /* phone: pre-assessment company name box grows with its button and matches the hero box (Prabhu, Dec 23) */
 @media (max-width:600px){.pre .search{height:auto;gap:10px;padding:8px}}
+/* pre-assessment text box: same focus ring as the hero one, around the whole box (Prabhu, Dec 24) */
+.pre .search:focus-within{border-color:var(--teal-500);box-shadow:0 0 0 4px rgba(20,204,186,.18),0 16px 24px rgba(0,24,102,.12)}

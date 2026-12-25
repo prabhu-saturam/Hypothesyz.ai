@@ -40,7 +40,8 @@
 }
 
 /* ===== BASE ===== */
-:root{color-scheme:light;--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--navy-300:#99aac9;--navy-400:#778cb6;--navy-500:#5670a2;--navy-600:#37548f;--navy-700:#19377a;--navy-800:#001866;--navy-900:#000b3f;--teal-50:#f8fdfc;--teal-100:#e6f8f5;--teal-200:#c0eee6;--teal-300:#98e3d7;--teal-400:#69d8c8;--teal-500:#14ccba;--teal-600:#0da092;--teal-700:#07766b;--teal-800:#034f47;--teal-900:#012b26;--ink:#000;--char:#18181a;--n7:#3f3f41;--n6:#58595a;--green:#139241;--amber:#db8a11;--red:#a11111;--shadow:0 16px 48px rgba(0,24,102,.10);--ease:cubic-bezier(.2,.7,.2,1);--ring:0 0 0 3px #fff,0 0 0 6px var(--teal-500)}
+/* --dots: the one dot pattern for every dark card (10px grid, covers the whole card). Dark theme value in theme-dark.css */
+:root{--dots:radial-gradient(circle at 50% 50%,rgba(255,255,255,.14) 1px,transparent 1.2px) 0 0/10px 10px;color-scheme:light;--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--navy-300:#99aac9;--navy-400:#778cb6;--navy-500:#5670a2;--navy-600:#37548f;--navy-700:#19377a;--navy-800:#001866;--navy-900:#000b3f;--teal-50:#f8fdfc;--teal-100:#e6f8f5;--teal-200:#c0eee6;--teal-300:#98e3d7;--teal-400:#69d8c8;--teal-500:#14ccba;--teal-600:#0da092;--teal-700:#07766b;--teal-800:#034f47;--teal-900:#012b26;--ink:#000;--char:#18181a;--n7:#3f3f41;--n6:#58595a;--green:#139241;--amber:#db8a11;--red:#a11111;--shadow:0 16px 48px rgba(0,24,102,.10);--ease:cubic-bezier(.2,.7,.2,1);--ring:0 0 0 3px #fff,0 0 0 6px var(--teal-500)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:#fff;color:var(--char);font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -433,7 +434,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .pg{background:transparent;border:1px solid var(--navy-100);transition:transform .9s var(--ease)}
 .pg.a{transform:translate(-48%,-45%) rotate(-7deg)}.pg.b{transform:translate(-55%,-50%) rotate(5deg)}
 .rpt:not(.in) .pg{transform:translate(-50%,-50%)}
-.cov{transform:translate(-50%,-50%);background-color:var(--navy-800);background-image:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.2),rgba(255,255,255,0) 100%),radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.4px);background-size:100% 100%,18px 18px;padding:28px;display:grid;align-content:space-between;box-shadow:0 24px 48px rgba(0,24,102,.08);color:#fff}
+.cov{transform:translate(-50%,-50%);background:var(--dots),radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.2),rgba(255,255,255,0) 100%) var(--navy-800);padding:28px;display:grid;align-content:space-between;box-shadow:0 24px 48px rgba(0,24,102,.08);color:#fff}
 .cov .bx{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);color:var(--teal-500);justify-self:center}
 .cov h3{font-size:36px;font-weight:700;line-height:44px;letter-spacing:-.6px;margin-bottom:12px}
 .cov .sk{height:6px;border-radius:3px;background:rgba(255,255,255,.2);width:200px;margin-top:8px}
@@ -646,9 +647,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @media (min-width:1024px){#boardroom .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}}
 #boardroom .copy{gap:32px}
 
-/* v044: Get started card = Figma 436:6278 (full grid width, card-sized radial, dots on the left 1240px) */
-.fcard.fbox{max-width:none;gap:48px;padding:clamp(48px,5vw,80px) clamp(24px,4vw,64px);background:radial-gradient(744px 246px at 50% 50%,#1b3177 0%,#0e215f 27.6%,#001147 55.3%,#000e3f 77.6%,#000b33 100%);overflow:hidden}
-.fcard.fbox::before{inset:0 auto 0 0;width:min(1240px,100%);border-radius:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.1) 1px,transparent 1.01px) 0 0/10px 10px}
+/* v044: Get started card = Figma 436:6278 (full grid width, card-sized radial, dots edge to edge) */
+.fcard.fbox{max-width:none;gap:48px;padding:clamp(48px,5vw,80px) clamp(24px,4vw,64px);background:var(--dots),radial-gradient(744px 246px at 50% 50%,#1b3177 0%,#0e215f 27.6%,#001147 55.3%,#000e3f 77.6%,#000b33 100%);overflow:hidden}
+.fcard.fbox::before{content:none}
 .fbox .fhd{gap:24px}
 /* v044: back-to-top = Figma 432:27258 (navy 56px circle, solid 6px navy-100 ring) */
 .totop,.totop:hover{box-shadow:0 0 0 6px var(--navy-100)}

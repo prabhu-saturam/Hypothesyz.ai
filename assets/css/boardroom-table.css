@@ -1,0 +1,140 @@
+/* The boardroom question (Figma 510:770, "The table"): centred copy above a board table seen from above.
+   Sizes are Figma pixels times --u, so the drawing scales with the page grid.
+   Three layouts, picked by the width of the drawing: desktop = Figma, tablet = same table with larger parts, phone = table turned upright. */
+#boardroom{
+ --bt-top:var(--navy-200);--bt-top-back:var(--navy-300);      /* line of business chairs */
+ --bt-seat:var(--navy-100);--bt-seat-back:var(--navy-200);    /* board chairs */
+ --bt-table:#000b3f;--bt-rim:#19377a;--bt-shadow:0 24px 48px rgba(0,24,102,.12);
+ --bt-pitch:#19377a;--bt-line:#5670a2;--bt-link:#5670a2;
+ --bt-plan:#fff;--bt-plan-edge:transparent;--bt-num:#001866;--bt-txt:#3f3f41;--bt-mark:#001866;
+ padding-block:clamp(72px,5.56vw,96px) clamp(64px,4.4vw,76px)}
+#boardroom .copy{justify-items:center;gap:24px;text-align:center}
+#boardroom .copy .h2{text-wrap:balance}
+#boardroom .copy .btn{justify-self:center;margin-top:0}
+.bt{container-type:inline-size;margin-top:clamp(36px,2.8vw,48px)}
+.bt-st{--u:calc(100cqw/1488);position:relative;height:calc(480*var(--u));margin-inline:auto}
+.bt-st>*{position:absolute}
+.bt-c{border-radius:calc(28*var(--u));background:var(--bt-seat)}
+.bt-c::before{content:"";position:absolute;border-radius:calc(8*var(--u));background:var(--bt-seat-back)}
+.bt-c.t{background:var(--bt-top)}
+.bt-c.t::before{background:var(--bt-top-back)}
+.bt-c:is(.t,.b){left:calc((184 + 252*var(--i))*var(--u));width:calc(112*var(--u));height:calc(88*var(--u))}
+.bt-c.t{top:calc(8*var(--u))}
+.bt-c.b{top:calc(384*var(--u))}
+.bt-c:is(.t,.b)::before{left:calc(-8*var(--u));right:calc(-8*var(--u));height:calc(16*var(--u))}
+.bt-c.t::before{top:calc(-8*var(--u))}
+.bt-c.b::before{bottom:calc(-8*var(--u))}
+.bt-c:is(.l,.r){top:calc(184*var(--u));width:calc(88*var(--u));height:calc(112*var(--u))}
+.bt-c.l{left:calc(72*var(--u))}
+.bt-c.r{left:calc(1328*var(--u))}
+.bt-c:is(.l,.r)::before{top:calc(-8*var(--u));bottom:calc(-8*var(--u));width:calc(16*var(--u))}
+.bt-c.l::before{left:calc(-8*var(--u))}
+.bt-c.r::before{right:calc(-8*var(--u))}
+.bt-t{left:calc(126*var(--u));top:calc(64*var(--u));width:calc(1236*var(--u));height:calc(352*var(--u));border-radius:calc(120*var(--u));background:var(--bt-table);box-shadow:var(--bt-shadow)}
+.bt-t::before{content:"";position:absolute;inset:calc(12*var(--u));border:max(1px,calc(2*var(--u))) solid var(--bt-rim);border-radius:calc(108*var(--u))}
+.bt-ln{display:block;max-width:none;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u))}
+.bt-alt{display:none;inset:0;width:100%;height:100%;fill:none;stroke-linecap:round;overflow:visible}
+.bt-alt path{stroke:var(--bt-link);stroke-width:1.5;stroke-dasharray:5 6}
+.bt-alt path.k{stroke:var(--teal-500);stroke-width:3;stroke-dasharray:none}
+.bt-p{left:calc((196 + 252*var(--i))*var(--u));top:calc(96*var(--u));width:calc(88*var(--u));height:calc(104*var(--u));border-radius:calc(16*var(--u));background:var(--bt-pitch)}
+.bt-p.k{background:var(--teal-500);--bt-line:#001866}
+.bt-p img{position:absolute;left:calc(26*var(--u));top:calc(20*var(--u));width:calc(36*var(--u));height:calc(36*var(--u))}
+.bt-p::before,.bt-p::after{content:"";position:absolute;left:calc(24*var(--u));height:calc(4*var(--u));border-radius:calc(2*var(--u));background:var(--bt-line)}
+.bt-p::before{top:calc(72*var(--u));width:calc(40*var(--u))}
+.bt-p::after{top:calc(82*var(--u));width:calc(24*var(--u))}
+.bt-plan{left:calc(378*var(--u));top:calc(280*var(--u));width:calc(732*var(--u));height:calc(96*var(--u));padding-inline:calc(32*var(--u));display:flex;align-items:center;justify-content:space-between;border-radius:calc(24*var(--u));background:var(--bt-plan);box-shadow:inset 0 0 0 1px var(--bt-plan-edge);color:var(--bt-num);white-space:nowrap}
+.bt-g{display:flex;align-items:center;gap:calc(12*var(--u))}
+.bt-ic{flex:none;display:grid;place-items:center;width:calc(48*var(--u));height:calc(48*var(--u));border-radius:50%;background:var(--teal-500)}
+.bt-ic.m{background:var(--bt-mark)}
+.bt-ic img{width:50%;height:50%}
+.bt-g strong{font-size:max(15px,calc(24*var(--u)));line-height:1.334;font-weight:700;letter-spacing:-.2px}
+.bt-g b{font-size:max(22px,calc(36*var(--u)));line-height:1.222;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
+.bt-g small{font-size:max(12px,calc(14*var(--u)));line-height:1.43;font-weight:600;color:var(--bt-txt)}
+#boardroom .cap{margin-top:12px;font-size:14px;line-height:20px;text-align:center}
+
+/* small laptops: the plan card is a little wider, because its text stops shrinking */
+@container (max-width:1180px){.bt-plan{left:calc(334*var(--u));width:calc(820*var(--u));padding-inline:calc(28*var(--u))}}
+
+/* tablet: same table, larger parts (760 x 400) */
+@container (max-width:880px){
+ .bt-st{--u:calc(100cqw/760);height:calc(400*var(--u))}
+ .bt-c{border-radius:calc(20*var(--u))}
+ .bt-c::before{border-radius:calc(6*var(--u))}
+ .bt-c:is(.t,.b){left:calc((78 + 131*var(--i))*var(--u));width:calc(80*var(--u));height:calc(64*var(--u))}
+ .bt-c.t{top:calc(6*var(--u))}
+ .bt-c.b{top:calc(330*var(--u))}
+ .bt-c:is(.t,.b)::before{left:calc(-6*var(--u));right:calc(-6*var(--u));height:calc(12*var(--u))}
+ .bt-c.t::before{top:calc(-6*var(--u))}
+ .bt-c.b::before{bottom:calc(-6*var(--u))}
+ .bt-c:is(.l,.r){top:calc(158*var(--u));width:calc(64*var(--u));height:calc(84*var(--u))}
+ .bt-c.l{left:calc(6*var(--u))}
+ .bt-c.r{left:calc(690*var(--u))}
+ .bt-c:is(.l,.r)::before{top:calc(-6*var(--u));bottom:calc(-6*var(--u));width:calc(12*var(--u))}
+ .bt-c.l::before{left:calc(-6*var(--u))}
+ .bt-c.r::before{right:calc(-6*var(--u))}
+ .bt-t{left:calc(42*var(--u));top:calc(44*var(--u));width:calc(676*var(--u));height:calc(312*var(--u));border-radius:calc(88*var(--u))}
+ .bt-t::before{inset:calc(8*var(--u));border-radius:calc(80*var(--u))}
+ .bt-ln{display:none}
+ .bt-alt.md{display:block}
+ .bt-p{left:calc((82 + 131*var(--i))*var(--u));top:calc(70*var(--u));width:calc(72*var(--u));height:calc(86*var(--u));border-radius:calc(14*var(--u))}
+ .bt-p img{left:calc(20*var(--u));top:calc(15*var(--u));width:calc(32*var(--u));height:calc(32*var(--u))}
+ .bt-p::before,.bt-p::after{left:calc(19*var(--u))}
+ .bt-p::before{top:calc(59*var(--u));width:calc(34*var(--u))}
+ .bt-p::after{top:calc(68*var(--u));width:calc(20*var(--u))}
+ .bt-plan{left:calc(118*var(--u));top:calc(234*var(--u));width:calc(524*var(--u));height:calc(86*var(--u));padding-inline:calc(24*var(--u));border-radius:calc(20*var(--u))}
+ .bt-g{gap:calc(10*var(--u))}
+ .bt-ic{width:calc(42*var(--u));height:calc(42*var(--u))}
+ .bt-g strong{font-size:calc(21*var(--u))}
+ .bt-g b{font-size:calc(30*var(--u))}
+ .bt-g small{font-size:max(12px,calc(14*var(--u)))}
+}
+
+/* phone: the table stands upright (336 x 522): pitches on the left, the plan on the right */
+@container (max-width:640px){
+ .bt-st{--u:calc(min(100cqw,420px)/336);width:calc(336*var(--u));height:calc(522*var(--u))}
+ .bt-c{border-radius:calc(16*var(--u))}
+ .bt-c::before{border-radius:calc(4*var(--u))}
+ .bt-c:is(.t,.b){top:calc((80 + 77*var(--i))*var(--u));width:calc(44*var(--u));height:calc(54*var(--u))}
+ .bt-c.t{left:calc(4*var(--u))}
+ .bt-c.b{left:calc(288*var(--u))}
+ .bt-c:is(.t,.b)::before{top:calc(-4*var(--u));bottom:calc(-4*var(--u));width:calc(8*var(--u));height:auto}
+ .bt-c.t::before{left:calc(-4*var(--u));right:auto}
+ .bt-c.b::before{right:calc(-4*var(--u));left:auto}
+ .bt-c:is(.l,.r){left:calc(136*var(--u));width:calc(64*var(--u));height:calc(48*var(--u))}
+ .bt-c.l{top:calc(12*var(--u))}
+ .bt-c.r{top:calc(462*var(--u))}
+ .bt-c:is(.l,.r)::before{left:calc(-4*var(--u));right:calc(-4*var(--u));width:auto;height:calc(8*var(--u))}
+ .bt-c.l::before{top:calc(-4*var(--u));bottom:auto}
+ .bt-c.r::before{bottom:calc(-4*var(--u));top:auto}
+ .bt-t{left:calc(26*var(--u));top:calc(40*var(--u));width:calc(284*var(--u));height:calc(442*var(--u));border-radius:calc(60*var(--u))}
+ .bt-t::before{inset:calc(6*var(--u));border-radius:calc(54*var(--u))}
+ .bt-alt.md{display:none}
+ .bt-alt.sm{display:block}
+ .bt-p{left:calc(46*var(--u));top:calc((76 + 77*var(--i))*var(--u));width:calc(54*var(--u));height:calc(62*var(--u));border-radius:calc(12*var(--u))}
+ .bt-p img{left:calc(14*var(--u));top:calc(9*var(--u));width:calc(26*var(--u));height:calc(26*var(--u))}
+ .bt-p::before,.bt-p::after{left:calc(14*var(--u));height:calc(3*var(--u))}
+ .bt-p::before{top:calc(43*var(--u));width:calc(26*var(--u))}
+ .bt-p::after{top:calc(50*var(--u));width:calc(16*var(--u))}
+ .bt-plan{left:calc(148*var(--u));top:calc(107*var(--u));width:calc(142*var(--u));height:calc(308*var(--u));padding:calc(20*var(--u)) 0;flex-direction:column}
+ .bt-g{flex-wrap:wrap;justify-content:center;gap:0 calc(6*var(--u));width:calc(124*var(--u))}
+ .bt-ic{width:calc(40*var(--u));height:calc(40*var(--u));margin:0 calc(40*var(--u)) calc(6*var(--u))}
+ .bt-g strong{font-size:calc(20*var(--u))}
+ .bt-g b{font-size:calc(28*var(--u))}
+ .bt-g small{font-size:max(12px,calc(13*var(--u)))}
+}
+
+/* appears once: chairs pull up to the table, pitches land, lines run to the plan, the plan opens */
+.bt :is(.bt-c,.bt-t,.bt-p,.bt-plan){opacity:0;transition:opacity .5s var(--ease) var(--d,0s),transform .7s var(--ease) var(--d,0s)}
+.bt-t{transform:scale(.97)}
+.bt-c{--d:calc(.25s + var(--i,2)*.06s)}
+.bt-c.t{transform:translateY(-18px)}.bt-c.b{transform:translateY(18px)}.bt-c.l{transform:translateX(-18px)}.bt-c.r{transform:translateX(18px)}
+.bt-p{--d:calc(.5s + var(--i)*.09s);transform:scale(.7)}
+.bt-plan{--d:1.35s;transform:translateY(12px) scale(.97)}
+.bt :is(.bt-ln,.bt-alt){clip-path:inset(-4px -4px 100%);transition:clip-path .7s ease-in-out .95s}
+.bt.in :is(.bt-c,.bt-t,.bt-p,.bt-plan){opacity:1;transform:none}
+.bt.in :is(.bt-ln,.bt-alt){clip-path:inset(-4px)}
+@container (max-width:640px){
+ .bt-c.t{transform:translateX(-12px)}.bt-c.b{transform:translateX(12px)}.bt-c.l{transform:translateY(-12px)}.bt-c.r{transform:translateY(12px)}
+ .bt .bt-alt{clip-path:inset(0 100% 0 0)}
+}
+@media (prefers-reduced-motion:reduce){.bt :is(.bt-c,.bt-t,.bt-p,.bt-plan){opacity:1;transform:none}.bt :is(.bt-ln,.bt-alt){clip-path:none}}
