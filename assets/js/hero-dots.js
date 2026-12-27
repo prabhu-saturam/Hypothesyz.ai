@@ -73,11 +73,9 @@ const go=k=>{
 const settle=()=>{const t=targets[cur];dots.forEach((p,i)=>{const q=t[i];p.x=q.X;p.y=q.Y;p.r=q.r;p.a=q.A;p.c=q.c;p.f=q.far})};
 
 /* ---- draw ---- */
-const pin=([x,y,end],q)=>{if(q<=0)return;const X=ox+x*s,Y=oy+y*s,g=ease(clamp(q*1.6-.6)),r=ease(clamp(q*2));
- ctx.fillStyle=ctx.strokeStyle='#14ccba';ctx.lineWidth=2*Math.max(.7,s);
- ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X,Y+(end-y)*s*g);ctx.stroke();
- ctx.globalAlpha=r;ctx.beginPath();ctx.ellipse(X,Y,13*s*r,6*s*r,0,0,6.2832);ctx.stroke();
- ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(X,Y,5*s*r,0,6.2832);ctx.fill()};
+const pin=([x,y,end],q)=>{if(q<=0)return;const X=ox+x*s,Y=oy+y*s,g=ease(clamp(q*1.6-.6));                 /* only the line: no marker at its foot, it looked like an eye (Prabhu, Dec 27) */
+ ctx.strokeStyle='#14ccba';ctx.lineCap='round';ctx.lineWidth=2*Math.max(.7,s);
+ ctx.globalAlpha=1;ctx.beginPath();ctx.moveTo(X,Y);ctx.lineTo(X,Y+(end-y)*s*g);ctx.stroke()};
 const dot=(x,y,r,a,colour)=>{if(a<.01)return;const X=ox+x*s,Y=oy+y*s;if(X<-4||X>W+4||Y<-4||Y>H+4)return;
  ctx.globalAlpha=a;ctx.fillStyle=colour;ctx.beginPath();ctx.arc(X,Y,Math.max(.6,r*s),0,6.2832);ctx.fill()};
 const draw=()=>{

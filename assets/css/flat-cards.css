@@ -1,0 +1,19 @@
+/* Flat cards (Prabhu, Dec 27): cards have no drop shadow; a clearer border and fill set them apart instead.
+   Pieces that float over or overlap something else keep their shadow. To use it on another page: link this file last and add class="flat" to <html>. */
+.flat{--fc-line:#bcc7dd;--fc-inset:#0018661f}
+.flat[data-theme=dark]{--fc-line:#3b4b6c;--fc-fill:#121a2a;--fc-inset:#86abdc33;--fc-navy:#2b4a8a}
+
+/* white cards */
+.flat :is(.rad:not(.us),.st:not(.next),.out,.pre .search){border:1px solid var(--fc-line);box-shadow:none}
+.flat .pre .search:focus-within{border-color:var(--teal-500);box-shadow:0 0 0 4px rgba(20,204,186,.18)}
+.flat[data-theme=dark] :is(.rad:not(.us),.st:not(.next),.out,.pre .search){background-color:var(--fc-fill)}
+
+/* navy panels stand out by themselves in light; in dark they get a brighter blue edge */
+.flat :is(.rad.us,.rep,.dist,.cov,.bt-t){box-shadow:none}
+.flat .fcard.fbox{box-shadow:none;filter:none}
+.flat[data-theme=dark] :is(.rad.us,.rep,.dist,.cov,.bt-t,.fcard.fbox){box-shadow:inset 0 0 0 1px var(--fc-navy)}
+
+/* How it works: thin edge on the picture card */
+.flat .hiw-card::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--fc-inset);pointer-events:none}
+
+/* source cards on the document (.cc) and labels on the board report (.chp) keep their original look: no rules here (Prabhu, Dec 27) */

@@ -19,13 +19,13 @@ const P3=[...ROWS.flatMap((r,k)=>[...line(k,0,0,r[0]),...line(k,1,0,r[1])]),...R
 const PICS=[P1,P2,P3],RAD=[10,8,10];
 /* icons: [phase, sprite name, centre x, centre y, tile radius, icon size, class] */
 const ICONS=[[0,'doc',170,208,24,20,''],[0,'mic',330,76,24,20,''],[0,'chart',526,148,24,20,''],[0,'news',562,352,24,20,''],
-[1,'mic',366,280,40,36,'mic'],[1,'eye',498,148,28,24,''],[1,'chart',498,412,28,24,''],[1,'flow',234,412,28,24,''],[1,'db',234,148,28,24,''],
+[1,'mic',366,280,40,36,'mic'],[1,'eye',498,148,28,24,'k2'],[1,'chart',498,412,28,24,'k2'],[1,'flow',234,412,28,24,'k2'],[1,'db',234,148,28,24,'k2'],
 [2,'truck',174,74,22,20,'k3'],[2,'store',174,158,22,20,'k3'],[2,'screen',174,242,22,20,'k3'],[2,'chart',174,326,22,20,'k3'],[2,'users',174,410,22,20,'k3'],[2,'bolt',638,74,22,20,'bolt'],[2,'bolt',542,158,22,20,'bolt']];
 
 /* ---- colours come from the CSS variables, so both themes work ---- */
 let C;
 const readColours=()=>{const cs=getComputedStyle(sec),rgb=n=>{let h=cs.getPropertyValue('--hiw-'+n).trim().slice(1);if(h.length===3)h=[...h].map(c=>c+c).join('');return[0,2,4].map(i=>parseInt(h.substr(i,2),16))};
- const three=n=>[1,2,3].map(k=>rgb(n+'-'+k));C={card:three('card'),pub:three('pub'),led:three('led'),line:three('led-line'),on:rgb('no-on'),no:rgb('no')}};
+ const three=n=>[1,2,3].map(k=>rgb(n+'-'+k));C={card:three('card'),pub:three('pub'),led:three('led'),line:three('led-line'),on:rgb('no-on'),no:rgb('no'),mk:rgb('mk'),mkOn:rgb('mk-on'),mi:rgb('mk-icon'),miOn:rgb('mk-icon-on')}};
 const css=(a,b,t)=>`rgb(${a.map((x,i)=>Math.round(mix(x,b[i],t))).join()})`;
 const at=(list,v)=>{const i=Math.min(1,Math.floor(v));return css(list[i],list[i+1],ease(clamp(v-i)))};
 
@@ -65,17 +65,20 @@ const makeScene=card=>{
 };
 
 /* ---- parts of the pinned stage ---- */
-const track=$('.hiw-track'),pin=$('.hiw-pin'),head=$('.hiw-h'),viz=$('.hiw-stage>.hiw-viz'),card=$('.hiw-card',viz),dial=$('.hiw-dial'),disc=$('svg',dial),ticks=$('.hiw-ticks'),nos=$$('.hiw-no'),texts=$$('.hiw-p');
+const track=$('.hiw-track'),pin=$('.hiw-pin'),head=$('.hiw-h'),viz=$('.hiw-stage>.hiw-viz'),card=$('.hiw-card',viz),dial=$('.hiw-dial'),disc=$('svg',dial),ticks=$('.hiw-ticks'),nos=$$('.hiw-no'),marks=$$('.hiw-mk'),texts=$$('.hiw-p');
 const room=matchMedia('(min-height:600px), (max-width:1023px) and (min-height:530px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
-const main=makeScene(card);let stills=null,pinned=null,v=0,grow=0,R=360,hh=0,raf=0,last=0;
+const main=makeScene(card);let stills=null,pinned=null,v=0,grow=0,R=360,drop=0,hh=0,raf=0,last=0;
 
 const renderAll=()=>{main.render(v,grow);
  const side=wide.matches,sign=side?1:-1;
  ticks.setAttribute('transform',`rotate(${-36*v*sign} 460 460)`);
- const off=side?Math.max(56,R*.18):44,cx=side?0:dial.clientWidth/2,cy=side?0:R*-.81+8;
+ const off=side?Math.max(56,R*.18):44,cx=side?0:dial.clientWidth/2,cy=side?0:R*-.81+8+drop;
  nos.forEach((b,k)=>{const th=36*(k-v),near=ease(clamp(1-Math.abs(k-v))),a=rad(side?th:90-th),r=R+off;
   b.style.transform=`translate(-50%,-50%) translate(${(cx+r*Math.cos(a)).toFixed(1)}px,${(cy+r*Math.sin(a)).toFixed(1)}px) rotate(${(th*sign).toFixed(2)}deg) scale(${mix(.667,1,near).toFixed(3)})`;
   const o=clamp(2-Math.abs(k-v));b.style.opacity=o;b.style.visibility=o<.05?'hidden':'visible';b.style.color=css(C.no,C.on,near);
+  /* the phase's icon travels with its number, on the rim; the current one is larger and dark */
+  const m=marks[k];m.style.transform=`translate(-50%,-50%) translate(${(cx+R*Math.cos(a)).toFixed(1)}px,${(cy+R*Math.sin(a)).toFixed(1)}px) scale(${mix(.75,1,near).toFixed(3)})`;
+  const mo=side||drop?o:near;m.style.opacity=mo;m.style.visibility=mo<.05?'hidden':'visible';m.style.background=css(C.mk,C.mkOn,near);m.style.color=css(C.mi,C.miOn,near);
   if(near>.5)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  texts.forEach((t,k)=>{const w=clamp(1-Math.abs(v-k)*1.9);t.style.opacity=w;t.style.transform=`translateY(${((k-v)*56).toFixed(1)}px)`});
 };
@@ -151,7 +154,7 @@ const layout=()=>{
  /* tall desktop windows: heading, card and caption sit in the middle of the space below the site header (Prabhu, Dec 25) */
  const above=head.offsetTop+parseFloat(getComputedStyle(head).paddingTop)-HEADER,below=pin.offsetHeight-(stage.offsetTop+card.offsetTop+card.offsetHeight+capH);
  sec.style.setProperty('--down',wide.matches?Math.max(0,Math.round((below-above)/2))+'px':'0px');
- R=disc.getBoundingClientRect().width*360/920;
+ R=disc.getBoundingClientRect().width*360/920;drop=wide.matches?0:parseFloat(getComputedStyle(dial).getPropertyValue('--drop'))||0;
  sec.style.setProperty('--ov',Math.max(0,parseFloat(card.style.getPropertyValue('--ov'))-(parseFloat(viz.style.paddingLeft)||0))+'px');
  if(!raf){v=from=phase=phaseAt(progress());turn=1;renderAll()}
 };

@@ -1,30 +1,27 @@
 <!DOCTYPE html>
-<html lang="en" data-theme-key="hypothesyz-theme-hero-section">
+<html lang="en" data-theme="dark" data-theme-key="hypothesyz-theme-new-hero">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hypothesyz.ai landing page, dots form each phrase</title>
+<title>Hypothesyz.ai landing page, new hero</title>
 <meta name="claude:search" content="Responsive landing page prototype for Hypothesyz.ai, an AI readiness assessment tool for large enterprises. Scroll through a hero with a company-name search, the boardroom question, stakeholder assessment, the solution, recommendations, report, evidence, peer benchmark, pre-assessment and footer. Clean white, navy and teal SaaS styling with animated diagrams.">
-<!-- Hero: Figma "Hero · Dots form the phrase" (530:899 and the six frames after it), hero-dots.css and hero-dots.js; its classes start with hx-.
-     The header, everything below the hero and the footer are the same as in Landing-Page-New-Hero.html.
-     Opens in the light theme: Figma blue hero in light, near-black hero in dark. This page keeps its own theme choice. -->
-<script>try{if(localStorage.getItem('hypothesyz-theme-hero-section')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=134">
-<link rel="stylesheet" href="assets/css/hero-c.css?v=134">
-<link rel="stylesheet" href="assets/css/hero-c-anime.css?v=134">
-<link rel="stylesheet" href="assets/css/hero-c-anime-plus.css?v=134">
-<link rel="stylesheet" href="assets/css/alternating.css?v=134">
-<link rel="stylesheet" href="assets/css/boardroom-table.css?v=134">
-<link rel="stylesheet" href="assets/css/how-it-works.css?v=134">
-<link rel="stylesheet" href="assets/css/theme-switch.css?v=134">
-<link rel="stylesheet" href="assets/css/theme-dark.css?v=134">
-<link rel="stylesheet" href="assets/css/hero-flow.css?v=134">
-<link rel="stylesheet" href="assets/css/hero-always-dark.css?v=134">
-<link rel="stylesheet" href="assets/css/hero-dots.css?v=134">
+<!-- opens in the dark theme: Figma blue hero in light, near-black hero in dark. This page keeps its own theme choice -->
+<script>try{if(localStorage.getItem('hypothesyz-theme-new-hero')==='light')delete document.documentElement.dataset.theme}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/styles.css?v=165">
+<link rel="stylesheet" href="assets/css/hero-c.css?v=165">
+<link rel="stylesheet" href="assets/css/hero-c-anime.css?v=165">
+<link rel="stylesheet" href="assets/css/hero-c-anime-plus.css?v=165">
+<link rel="stylesheet" href="assets/css/alternating.css?v=165">
+<link rel="stylesheet" href="assets/css/boardroom-table.css?v=165">
+<link rel="stylesheet" href="assets/css/how-it-works.css?v=165">
+<link rel="stylesheet" href="assets/css/theme-switch.css?v=165">
+<link rel="stylesheet" href="assets/css/theme-dark.css?v=165">
+<link rel="stylesheet" href="assets/css/hero-flow.css?v=165">
+<link rel="stylesheet" href="assets/css/hero-always-dark.css?v=165">
 </head>
 <body>
 <a href="#main" class="sr skip">Skip to content</a>
-<script src="assets/js/icons.js?v=134"></script>
+<script src="assets/js/icons.js?v=165"></script>
 
 <!-- ===================== HEADER ===================== -->
 <div id="hdrTheme" data-theme="dark">
@@ -56,42 +53,56 @@
 
 <main id="main">
 <!-- ===================== HERO ===================== -->
-<section class="hx" id="top">
- <canvas class="hx-dots" aria-hidden="true"></canvas>
-
- <div class="hx-stage">
-  <div class="hx-copy">
-   <p class="hx-tag hx-in">AI readiness assessment for large enterprises</p>
-   <h1>
-    <span class="sr">Lead the AI journey with a disruption roadmap, a phased timeline, a defensible budget, ROI-ranked use cases, the right tech stack, vetted tools and a right-sized team.</span>
-    <span class="hx-line hx-in" style="--d:.1s" aria-hidden="true">Lead the AI <br>Journey with</span>
-    <span class="hx-rot hx-in" style="--d:.25s" aria-hidden="true"><span class="hx-on">A Disruption Roadmap</span><span>A Phased Timeline</span><span>A Defensible Budget</span><span>ROI-Ranked Use Cases</span><span>The Right Tech Stack</span><span>Vetted Tools</span><span>A Right-Sized Team</span></span>
-   </h1>
-   <p class="hx-sub hx-in" style="--d:.4s">The whole 9 yards for your Enterprise AI Journey.</p>
-   <form class="hx-search hx-in" style="--d:.55s" novalidate>
-    <img src="assets/img/hero-dots/search.svg" alt="" width="22" height="22">
-    <label class="sr" for="company-name">Your company name</label>
-    <input id="company-name" name="company" placeholder="Your company name" autocomplete="organization">
-    <button class="hx-btn" type="submit">Get Free Assessment<span class="hx-ar"><img src="assets/img/hero-dots/arrow-navy.svg" alt="" width="16" height="16"></span></button>
-   </form>
-   <p class="hx-msg" role="status" aria-live="polite"></p>
-   <ul class="hx-points hx-in" style="--d:.7s">
-    <li><img src="assets/img/hero-dots/check.svg" alt="" width="20" height="20">Public record first</li>
-    <li><img src="assets/img/hero-dots/check.svg" alt="" width="20" height="20">Every number sourced</li>
-    <li><img src="assets/img/hero-dots/check.svg" alt="" width="20" height="20">Days, not months</li>
-   </ul>
+<section data-theme="dark">
+<div class="hero hc hd" id="top">
+ <canvas class="hd-flow" aria-hidden="true"></canvas>
+ <div class="wrap hc-grid">
+ <div class="hc-copy">
+  <p class="tag rv">AI readiness assessment for large enterprises</p>
+  <h1 class="h1 rv" style="--d:.08s">
+   <span class="sr">Lead the AI journey with a disruption roadmap, a phased timeline, a defensible budget, ROI-ranked use cases, the right tech stack, vetted tools and a right-sized team.</span>
+   <span aria-hidden="true">Lead the AI<br class="hc-br"> Journey with</span>
+   <span class="rot" id="rot" aria-hidden="true">
+    <span class="rotc">    <span class="on">A Disruption Roadmap</span><span>A Phased Timeline</span><span>A Defensible Budget</span><span>ROI-Ranked Use Cases</span><span>The Right Tech Stack</span><span>Vetted Tools</span><span>A Right-Sized Team</span></span>
+   </span>
+  </h1>
+  <p class="sub rv" style="--d:.16s">The whole 9 yards for your Enterprise AI Journey.</p>
+  <form class="search rv" style="--d:.24s" data-form>
+   <svg class="i" aria-hidden="true"><use href="#search"/></svg>
+   <label class="sr" for="co1">Your company name</label>
+   <input id="co1" name="company" placeholder="Your company name" autocomplete="organization" required>
+   <button class="btn" type="submit">Get Free Assessment<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></button>
+  </form>
+  <p class="msg" role="status" aria-live="polite"></p>
+  <div class="points rv" style="--d:.32s"><ul><li><img src="assets/img/hero/proof-check.svg" alt="" width="20" height="20">Public record first</li><li><img src="assets/img/hero/proof-check.svg" alt="" width="20" height="20">Every number sourced</li><li><img src="assets/img/hero/proof-check.svg" alt="" width="20" height="20">Days, not months</li></ul></div>
   </div>
-  <!-- the diagram's place on tablet and phone; on desktop it uses the whole stage -->
-  <div class="hx-viz" role="img" aria-label="Illustrative sample: 72% readiness, a quick win that cuts exceptions 25%, and 3 sources behind the AI plan"></div>
-  <p class="hx-note">* Illustrative sample · not real client data</p>
+  <div class="hv" data-play role="img" aria-label="Illustrative sample: 72% readiness, a quick win that cuts exceptions 25%, and 3 sources behind the AI plan">
+   <div class="hv-in">
+   <div class="hv-g" aria-hidden="true"></div>
+   <div class="hv-ai" aria-hidden="true"><svg class="ai-spark" width="24" height="24" viewBox="0 0 37.9119 37.9143" fill="none" aria-hidden="true" focusable="false">
+<g>
+<path class="sp-big" d="M15.052 6.59157C15.5299 5.02151 16.0077 5.02151 16.4856 6.59157C19.4004 16.2474 21.5029 18.3199 31.2987 21.1931C32.8915 21.6642 32.8915 22.1352 31.2987 22.6062C21.5029 25.4794 19.4004 27.5519 16.4856 36.7367C16.0077 38.3068 15.5299 38.3068 15.052 36.7367C12.1372 27.5519 10.0347 25.4794 1.19461 22.6062C-0.398202 22.1352 -0.398202 21.6642 1.19461 21.1931C10.0347 18.3199 12.1372 16.2474 15.052 6.59157Z" fill="url(#aiSpG0)"/>
+<path class="sp-small" d="M30.3061 0.577783C30.5628 -0.192594 30.8196 -0.192594 31.0763 0.577783C32.3279 4.57411 33.3388 5.58523 37.3343 6.83709C38.1045 7.09389 38.1045 7.35068 37.3343 7.60747C33.3388 8.85933 32.3279 9.87045 31.0763 13.8668C30.8196 14.6372 30.5628 14.6372 30.3061 13.8668C29.0545 9.87045 28.0436 8.85933 24.0481 7.60747C23.2779 7.35068 23.2779 7.09389 24.0481 6.83709C28.0436 5.58523 29.0545 4.57411 30.3061 0.577783Z" fill="url(#aiSpG1)"/>
+</g>
+<defs>
+<linearGradient id="aiSpG0" x1="16.2466" y1="5.41402" x2="16.2466" y2="37.9143" gradientUnits="userSpaceOnUse">
+<stop stop-color="#001866"/>
+<stop offset="1" stop-color="#14CCBA"/>
+</linearGradient>
+<linearGradient id="aiSpG1" x1="30.6912" y1="0" x2="30.6912" y2="14.4446" gradientUnits="userSpaceOnUse">
+<stop stop-color="#001866"/>
+<stop offset="1" stop-color="#14CCBA"/>
+</linearGradient>
+</defs>
+</svg><span>AI Plan</span></div>
+   <div class="hv-c c1" aria-hidden="true"><img class="gauge" src="assets/img/hero-c/gauge.svg" alt="" width="72" height="72"><div><b data-count="72" data-suf="%">72%</b><small>Readiness</small></div></div>
+   <div class="hv-c c2" aria-hidden="true"><span class="bdg"><img src="assets/img/hero-c/bolt.svg" alt="" width="24" height="24"></span><div><b data-count="25" data-pre="−" data-suf="%">−25%</b><small>Quick win</small></div></div>
+   <div class="hv-c c3" aria-hidden="true"><span class="av"><span class="t"><img src="assets/img/hero-c/file.svg" alt="" width="24" height="24"></span><span class="n"><img src="assets/img/hero-c/mic.svg" alt="" width="24" height="24"></span><span class="t"><img src="assets/img/hero-c/user.svg" alt="" width="24" height="24"></span></span><div><b data-count="3">3</b><small>Sources</small></div></div>
+   </div>
+  </div>
+  <p class="snote rv" style="--d:.85s">* Illustrative sample · not real client data</p>
  </div>
-
- <div class="hx-cards" aria-hidden="true">
-  <div class="hx-card" data-card="ready"><img class="hx-gauge" src="assets/img/hero-dots/gauge.svg" alt="" width="72" height="72"><div><b>72%</b><small>Readiness</small></div></div>
-  <div class="hx-card hx-mid" data-card="win"><span class="hx-bolt"><img src="assets/img/hero-dots/bolt.svg" alt="" width="24" height="24"></span><div><b>−25%</b><small>Quick win</small></div></div>
-  <div class="hx-card hx-src" data-card="sources"><span class="hx-av"><span><img src="assets/img/hero-dots/file.svg" alt="" width="24" height="24"></span><span><img src="assets/img/hero-dots/mic.svg" alt="" width="24" height="24"></span><span><img src="assets/img/hero-dots/user.svg" alt="" width="24" height="24"></span></span><div><b>3</b><small>Sources</small></div></div>
-  <div class="hx-plan" data-card="plan"><img src="assets/img/hero-dots/ai-plan.svg" alt="" width="24" height="24"><span>AI Plan</span></div>
- </div>
+</div>
 </section>
 
 <!-- ===================== 02 BOARDROOM ===================== -->
@@ -149,7 +160,10 @@
    <div class="wrap hiw-stage">
     <div class="hiw-dial">
      <svg viewBox="0 0 920 920" aria-hidden="true"><circle class="hiw-rim" cx="460" cy="460" r="359"/><circle class="hiw-face" cx="460" cy="460" r="288"/><g class="hiw-ticks"><path class="hiw-tk" transform="translate(108.86 108.21)" d="M8.05075 327.825L0.0697475 327.267M10.5607 303.945L2.63875 302.832M14.7297 280.299L6.90475 278.636M20.5387 257.002L12.8487 254.797M27.9587 234.166L20.4407 231.43M36.9527 211.904L29.6447 208.65M47.4787 190.323L40.4147 186.567M59.4837 169.529L52.6997 165.289M87.6937 130.702L81.5648 125.56M103.76 112.859L98.0047 107.301M121.032 96.179L115.679 90.234M139.425 80.745L134.5 74.441M158.851 66.632L154.377 60M179.213 53.908L175.213 46.98M200.413 42.636L196.906 35.445M222.348 32.87L219.351 25.452M267.992 18.039L266.056 10.277M291.478 13.047L290.089 5.169M315.255 9.705L314.419 1.749M339.208 8.031L338.928 0.0349959M363.218 8.031L363.498 0.0349959M387.171 9.705L388.007 1.749M410.948 13.047L412.337 5.169M434.434 18.039L436.37 10.277M480.078 32.87L483.075 25.452M502.013 42.636L505.52 35.445M523.213 53.908L527.213 46.98M543.575 66.632L548.049 60M563.001 80.745L567.926 74.441M581.394 96.179L586.747 90.234M598.666 112.859L604.421 107.301M614.732 130.702L620.861 125.56M642.942 169.529L649.726 165.289M654.947 190.323L662.011 186.567M665.473 211.904L672.781 208.65M674.467 234.166L681.985 231.43M681.887 257.002L689.577 254.797M687.696 280.299L695.521 278.636M691.865 303.945L699.787 302.832M694.375 327.825L702.356 327.267M694.375 375.817L702.356 376.375M691.865 399.697L699.787 400.81M687.696 423.343L695.521 425.006M681.887 446.64L689.577 448.845M674.467 469.476L681.985 472.212M665.473 491.738L672.781 494.992M654.947 513.319L662.011 517.075M642.942 534.113L649.726 538.353M614.732 572.94L620.861 578.082M598.666 590.783L604.421 596.341M581.394 607.463L586.747 613.408M563.001 622.897L567.926 629.201M543.575 637.01L548.049 643.642M523.213 649.734L527.213 656.662M502.013 661.006L505.52 668.197M480.078 670.772L483.075 678.19M434.434 685.603L436.37 693.365M410.948 690.595L412.337 698.473M387.171 693.937L388.007 701.893M363.218 695.611L363.498 703.607M339.208 695.611L338.928 703.607M315.255 693.937L314.419 701.893M291.478 690.595L290.089 698.473M267.992 685.603L266.056 693.365M222.348 670.772L219.351 678.19M200.413 661.006L196.906 668.197M179.213 649.734L175.213 656.662M158.851 637.01L154.377 643.642M139.425 622.897L134.5 629.201M121.032 607.463L115.679 613.408M103.76 590.783L98.0047 596.341M87.6937 572.94L81.5648 578.082M59.4837 534.113L52.6997 538.353M47.4787 513.319L40.4147 517.075M36.9527 491.738L29.6447 494.992M27.9587 469.476L20.4407 472.212M20.5387 446.64L12.8487 448.845M14.7297 423.343L6.90475 425.006M10.5607 399.697L2.63875 400.81M8.05075 375.817L0.0697475 376.375"/><path class="hiw-tk m" transform="translate(108 124.92)" d="M16 335.081H0M80.17 137.585L67.226 128.181M248.17 15.526L243.226 0.309M455.83 15.526L460.774 0.309M623.83 137.585L636.774 128.181M688 335.081H704M623.83 532.577L636.774 541.981M455.83 654.636L460.774 669.853M248.17 654.636L243.226 669.853M80.17 532.577L67.226 541.981"/></g></svg>
-     <span class="hiw-mk" aria-hidden="true"><img src="assets/img/how/mark.svg" alt="" width="24" height="24"></span>
+     <svg class="hiw-logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.98023e-08 2.85317C2.98023e-08 1.37949 1.37728 0.292214 2.81177 0.633549L6.27784 1.4579V20.5116H9.67481V15.1182C9.67481 14.6072 9.72061 14.1325 9.81192 13.6945C9.9215 13.2383 10.1313 12.8642 10.4417 12.5722C10.7704 12.2802 11.2726 12.1338 11.9482 12.1338C12.6056 12.1338 13.0805 12.2802 13.3727 12.5722C13.6832 12.8459 13.8845 13.2019 13.9758 13.6399C14.0671 14.0778 14.1123 14.5431 14.1123 15.0357V23.9198H2.28285C1.02207 23.9198 2.98023e-08 22.8984 2.98023e-08 21.6383V2.85317Z"/><path d="M22.216 5.25033C23.2443 5.49508 23.9699 6.41357 23.9699 7.46997V21.6376C23.9699 22.8977 22.9478 23.9191 21.6871 23.9191H17.3449V15.0629C17.3449 14.7162 17.3268 14.2962 17.2903 13.8035C17.2537 13.3108 17.1717 12.7994 17.0439 12.2701C16.9161 11.7226 16.7057 11.2208 16.4136 10.7646C16.1214 10.3084 15.7198 9.9433 15.2086 9.6695C14.6973 9.37751 14.0487 9.23117 13.2635 9.23117C12.5512 9.23117 11.9667 9.3408 11.5101 9.55981C11.0535 9.77877 10.6974 10.0342 10.4417 10.3262C10.186 10.6 10.0034 10.8559 9.89382 11.0932C9.80257 11.3303 9.74762 11.4582 9.72945 11.4764H9.67476V2.26596L22.216 5.25033Z"/></svg>
+     <span class="hiw-mk" aria-hidden="true"><svg><use href="#search"/></svg></span>
+     <span class="hiw-mk" aria-hidden="true"><svg><use href="#mic"/></svg></span>
+     <span class="hiw-mk" aria-hidden="true"><svg><use href="#rank"/></svg></span>
      <button class="hiw-no" type="button" aria-label="Phase 1: Pre-assessment">01</button>
      <button class="hiw-no" type="button" aria-label="Phase 2: Assessment">02</button>
      <button class="hiw-no" type="button" aria-label="Phase 3: Post-assessment">03</button>
@@ -214,10 +228,7 @@
    <p class="label rv">The solution</p>
    <h2 class="h2 rv" style="--d:.06s">2-3 year AI strategy. Top to bottom. Completely verticalized for your industry.</h2>
   </div>
-  <div>
-   <div class="casc" id="casc" data-play></div>
-   <p class="cap" style="text-align:right;margin-top:12px;color:var(--navy-800)">Sample roadmap · illustrative retailer</p>
-  </div>
+  <div class="solr" id="casc" data-play></div>
  </div>
 </section>
 
@@ -246,7 +257,7 @@
  <div class="wrap split">
   <div class="rpt" data-play aria-label="The board report includes an executive summary, business, tech and data, roadmap, team and sources cited">
    <div class="pg a"></div><div class="pg b"></div>
-   <div class="cov"><span class="bx"><svg class="i"><use href="#doc"/></svg></span><div><h3>Board<br>report</h3><div class="sk"></div><div class="sk" style="width:168px"></div><div class="sk" style="width:120px"></div></div><span class="roi"><svg class="i"><use href="#rank"/></svg>Ranked by ROI</span></div>
+   <div class="cov"><div><h3>Board<br>report</h3><div class="sk"></div><div class="sk" style="width:168px"></div><div class="sk" style="width:120px"></div></div><span class="roi">Ranked by ROI</span></div>
    <div class="chp L" style="top:18%;--d:.3s"><span><svg class="i"><use href="#doc"/></svg></span>Executive summary</div>
    <div class="chp L" style="top:40.6%;--d:.4s"><span><svg class="i"><use href="#layers"/></svg></span>Business</div>
    <div class="chp L" style="top:63.1%;--d:.5s"><span><svg class="i"><use href="#db"/></svg></span>Tech &amp; data</div>
@@ -289,7 +300,7 @@
 </section>
 
 <!-- ===================== PEER BENCHMARK ===================== -->
-<section class="band peer">
+<section class="band peer" id="peer-benchmark">
  <div class="wrap">
   <div class="copy">
    <p class="label rv">Peer benchmark</p>
@@ -353,26 +364,39 @@
  </div>
 </section>
 <footer class="ft" id="company">
- <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="22 22 24 24" width="24" height="24" aria-hidden="true"><path d="M34 44L34 24M42 32L34 24L26 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  <div class="wrap">
-  <div class="top">
-   <div class="about rv"><svg class="logo" viewBox="0 0 209 49" role="img" aria-label="Hypothesyz.ai"><use href="#logo"/></svg><p>Hypothesyz.ai tells leadership where the business stands on AI, which use cases to fund first, and what it will take to deliver them.</p></div>
-   <div class="rv" style="--d:.08s"><h3>Product</h3><ul><li><a class="tl" href="#assess">Pre-assessment</a></li><li><a class="tl" href="#stakeholders">Assessment</a></li><li><a class="tl" href="#report">Post-assessment report</a></li><li><a class="tl" href="#top">Peer benchmark (coming next)</a></li><li><a class="tl" href="#report">Sample report</a></li></ul></div>
-   <div class="rv" style="--d:.16s"><h3>Company</h3><ul><li><a class="tl" href="#company">Saturam Inc</a></li><li><a class="tl" href="#company">Qualdo</a></li><li><a class="tl" href="#company">Piperr™</a></li><li><a class="tl" href="#company">About us</a></li><li><a class="tl" href="#company">Contact us</a></li><li><a class="tl" href="#assess">Schedule a demo</a></li></ul></div>
-   <div class="rv" style="--d:.24s"><h3>Resources</h3><ul><li><a class="tl" href="#company">Blog</a></li><li><a class="tl" href="#evidence">Evidence and sources</a></li></ul></div>
-   <div class="ct rv" style="--d:.32s"><h3>Contact</h3><p><strong>Saturam Inc</strong></p><p style="margin-top:8px">355 Bryant Street, Unit 403,<br>San Francisco, CA 94107</p><small>Ring us directly</small><strong>+1 510 312 9424</strong><small>Drop a line</small><strong><a href="mailto:getassessment@hypothesyz.ai">getassessment@Hypothesyz.ai</a></strong>
-    <div class="soc"><a href="#company" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><use href="#linkedin"/></svg></a><a href="#company" aria-label="X"><svg viewBox="0 0 24 24"><use href="#x-social"/></svg></a><a href="#company" aria-label="Facebook"><svg viewBox="0 0 24 24"><use href="#facebook"/></svg></a></div>
+  <div class="ft-l">
+   <div class="ft-up">
+    <div class="about rv"><svg class="logo" viewBox="0 0 209 49" role="img" aria-label="Hypothesyz.ai"><use href="#logo"/></svg><p>Hypothesyz.ai tells leadership where the business stands on AI, which use cases to fund first, and what it will take to deliver them.</p></div>
+    <div class="rv" style="--d:.08s"><h3>Product</h3><ul><li><a class="tl" href="#assess">Pre-assessment</a></li><li><a class="tl" href="#stakeholders">Assessment</a></li><li><a class="tl" href="#report">Post-assessment report</a></li><li><a class="tl" href="#peer-benchmark">Peer benchmark</a><span class="tag">Coming next</span></li><li><a class="tl" href="#report">Sample report</a></li></ul></div>
+    <div class="rv" style="--d:.16s"><h3>Resources</h3><ul><li><a class="tl" href="#company">Blog</a></li><li><a class="tl" href="#how-it-works">How it works</a></li><li><a class="tl" href="#evidence">Evidence and sources</a></li></ul></div>
    </div>
+   <div class="ft-ct rv" style="--d:.24s">
+    <p>Ring us directly<a href="tel:+15103129424">+1 510 312 9424</a></p>
+    <p>Drop a line<a href="mailto:getassessment@hypothesyz.ai">getassessment@Hypothesyz.ai</a></p>
+    <div class="soc"><a href="#company" aria-label="LinkedIn"><svg class="in" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 7.5H3.33333V16.6667H6V7.5Z"/><path d="M4.66667 6.25C5.54112 6.25 6.25 5.54112 6.25 4.66667C6.25 3.79222 5.54112 3.08333 4.66667 3.08333C3.79222 3.08333 3.08333 3.79222 3.08333 4.66667C3.08333 5.54112 3.79222 6.25 4.66667 6.25Z"/><path d="M8.33333 7.5H10.9167V8.83333C11.4167 8 12.4167 7.33333 13.75 7.33333C15.9167 7.33333 16.6667 8.75 16.6667 11V16.6667H14V11.5833C14 10.4167 13.6667 9.58333 12.5833 9.58333C11.4167 9.58333 10.9167 10.4167 10.9167 11.6667V16.6667H8.33333V7.5Z"/></svg></a><a href="#company" aria-label="X"><svg class="x" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.16667 3.75L15.8333 16.25M15.8333 3.75L4.16667 16.25"/></svg></a><a href="#company" aria-label="Facebook"><svg class="fb" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M11.25 16.6667V10.8333H13.25L13.5833 8.5H11.25V7.08333C11.25 6.41667 11.5 5.91667 12.4167 5.91667H13.6667V3.83333C13.4167 3.83333 12.6667 3.75 11.8333 3.75C10 3.75 8.83333 4.83333 8.83333 6.83333V8.5H6.83333V10.8333H8.83333V16.6667H11.25Z"/></svg></a></div>
+   </div>
+   <div class="btm"><span>© 2026 Saturam. All rights reserved.</span></div>
   </div>
-  <div class="btm"><span>© 2026 Saturam. All rights reserved.</span><nav aria-label="Legal"><a class="tl" href="#company">Privacy Policy</a><a class="tl" href="#company">Terms and Conditions</a><a class="tl" href="#company">Cookies Policy</a></nav></div>
+  <div class="ft-r">
+   <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="22 22 24 24" width="24" height="24" aria-hidden="true"><path d="M34 44L34 24M42 32L34 24L26 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+   <div class="rv" style="--d:.24s">
+    <h3>Company</h3>
+    <div class="ft-co"><ul><li><a class="tl" href="#company">ROIzer™</a></li><li><a class="tl" href="#company">Qualdo™</a></li><li><a class="tl" href="#company">Piperr™</a></li></ul><ul><li><a class="tl" href="#company">About us</a></li><li><a class="tl" href="#company">Contact us</a></li><li><a class="tl" href="#assess">Schedule a demo</a></li></ul></div>
+    <h3 class="ad">Saturam Inc</h3>
+    <address>355 Bryant Street, Unit 403,<br>San Francisco, CA 94107</address>
+   </div>
+   <nav class="btm" aria-label="Legal"><a class="tl" href="#company">Privacy Policy</a><a class="tl" href="#company">Terms and Conditions</a><a class="tl" href="#company">Cookies Policy</a></nav>
+  </div>
  </div>
 </footer>
 
-<script src="assets/js/hero-dots-data.js?v=134"></script>
-<script src="assets/js/hero-dots.js?v=134"></script>
-<script src="assets/js/main.js?v=134"></script>
-<script src="assets/js/hero-always-dark.js?v=134"></script>
-<script src="assets/js/how-it-works.js?v=134"></script>
-<script src="assets/js/theme-switch.js?v=134"></script>
+<script src="assets/js/vendor/anime.umd.min.js?v=165"></script>
+<script src="assets/js/hero-c-anime-plus-globe-themed.js?v=165"></script>
+<script src="assets/js/hero-flow.js?v=165"></script>
+<script src="assets/js/main.js?v=165"></script>
+<script src="assets/js/hero-always-dark.js?v=165"></script>
+<script src="assets/js/how-it-works.js?v=165"></script>
+<script src="assets/js/theme-switch.js?v=165"></script>
 </body>
 </html>

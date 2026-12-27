@@ -26,7 +26,7 @@
 }
 [data-theme=dark] body{background:var(--bg)}
 /* panels that are already dark in the light theme keep their own colours */
-[data-theme=dark] :is(.b2,.rep,.dist,.rad.us,.cov,.fcard,.lp){--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--teal-100:#e6f8f5;--teal-700:#07766b;--teal-800:#034f47}
+[data-theme=dark] :is(.b2,.rep,.dist,.rad.us,.cov,.fcard){--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--teal-100:#e6f8f5;--teal-700:#07766b;--teal-800:#034f47}
 [data-theme=dark] :is(.b2,.rep,.dist,.rad.us){background:var(--dots),radial-gradient(60% 60% at 50% 50%,#0a2150 0%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised),var(--shadow)}
 /* inside those panels: black tiles with a dark blue edge */
 [data-theme=dark] .b2-p.kept{background:var(--teal-300)}
@@ -89,7 +89,7 @@
 [data-theme=dark] main>.band{background:var(--bg)}
 [data-theme=dark] main>.band:nth-of-type(odd),[data-theme=dark] .fcta{background:var(--bg-2)}
 [data-theme=dark] main:has(>.band:last-of-type:nth-of-type(odd))+.fcta{background:var(--bg)}
-[data-theme=dark] :is(.card:not(.us):not(.next),.lp-card,.wk){background:var(--surface)}
+[data-theme=dark] .card:not(.us):not(.next){background:var(--surface)}
 
 /* consulting gap */
 [data-theme=dark] .rad h3 span,[data-theme=dark] .rad:not(.us) .verdict{color:var(--soft)}
@@ -107,33 +107,21 @@
 /* how it works */
 [data-theme=dark] .hiw{
  --hiw-bg:var(--bg);--hiw-rim:#243049;--hiw-face:#0b101a;--hiw-tick:#3b4b6c;--hiw-tick-major:#cdd5e6;
+ --hiw-logo:#243049;--hiw-mk-on:#173a7c;--hiw-mk:#1a2336;--hiw-mk-icon-on:#14ccba;--hiw-mk-icon:#86abdc;
  --hiw-no-on:#5fdccd;--hiw-no:#86abdc;
  --hiw-card-1:#0f1522;--hiw-card-2:#0a2630;--hiw-card-3:#0a1a3e;
  --hiw-pub-1:#cdd5e6;--hiw-pub-2:#cdd5e6;--hiw-pub-3:#cdd5e6;
  --hiw-led-1:#0f1522;--hiw-led-2:#14ccba;--hiw-led-3:#14ccba;
  --hiw-led-line-1:#5a72a3;--hiw-led-line-2:#14ccba;--hiw-led-line-3:#14ccba;
  --hiw-stat:#182133;--hiw-stat-line:#2c3a57;--hiw-stat-shadow:#0009;
- --hiw-tile:#243049;--hiw-icon:#cdd5e6;--hiw-text:#fff;--hiw-tile-3:#173a7c}
-[data-theme=dark] .hiw-mk{background:#0a1730}
+ --hiw-tile:#243049;--hiw-icon:#cdd5e6;--hiw-text:#fff;--hiw-tile-2:#cdd5e6;--hiw-icon-2:#001866;--hiw-tile-3:#173a7c;--hiw-icon-3:#fff;--hiw-bolt-icon:#001866;--hiw-hub-icon:#001866}
 
-/* stakeholders: four layers, navy to teal */
-[data-theme=dark] .lp-h{color:var(--char)}
-[data-theme=dark] .lp1{background:#173a7c}
-[data-theme=dark] .lp2{background:#122c5a}
-[data-theme=dark] .lp3{background:#0d4553;color:#fff}
-[data-theme=dark] .lp4{background:#0b2f3b;color:#fff}
-[data-theme=dark] :is(.lp1,.lp2) .avt{background:var(--teal-200);color:#034f47}
-[data-theme=dark] .lp-t{background:rgba(4,6,10,.5);color:#fff}
-[data-theme=dark] :is(.lp3,.lp4) .lp-q{color:#c0eee6}
+/* the solution: the diagram column has the section's own background, with a soft blue light behind the diagram (Prabhu, Dec 27) */
+[data-theme=dark] .solr{background:var(--bg)}
+[data-theme=dark] .solr::before{background:radial-gradient(min(50cqw,var(--cx)) 50% at var(--cx) 50%,#0a2150 0,#081733 40%,#060c1a 72%,var(--bg) 100%)}
+/* stakeholders: strands in lighter blues, so they show on the dark card */
+[data-theme=dark] .qs-card{--c0:#9dbce8;--c1:#558bd0;--c3:#8a9cc4;--bd:var(--line-2);--bd2:#3b4b6c;--tile:#0f1522;--ico:#c9d8f2;--ink:#fff;--num:#9dbce8;--box:#14ccba;--box-ink:#000;background:linear-gradient(120.96deg,#0f1522 8.33%,#0d1c27 91.67%)}
 
-/* solution */
-[data-theme=dark] #solution .cap{color:var(--n6)!important}
-[data-theme=dark] .wk .avt{color:var(--soft)}
-[data-theme=dark] .trk[style*="#e1e6f0"]{--lc:var(--line-2)!important}
-[data-theme=dark] .trk i[style*="#001866"]{--c:#9dbce8!important}
-[data-theme=dark] .trk i[style*="#37548f"]{--c:#558bd0!important}
-[data-theme=dark] .trk i[style*="#bcc7dd"]{--c:#3f6ca8!important}
-[data-theme=dark] .trk span i:is(.off,.ds){background:var(--surface)}
 
 /* recommendations */
 [data-theme=dark] :is(.st .n,.cc .n,.min){background:var(--fill)}
@@ -156,10 +144,16 @@
 
 /* ===== Get started and footer ===== */
 [data-theme=dark] .fcard.fbox{background:var(--dots),radial-gradient(744px 246px at 50% 50%,#0e2c66 0%,#0a1b3e 45%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised)}
-[data-theme=dark] .ft{background:linear-gradient(180deg,var(--bg-2) 0%,var(--bg) 100%);border-top-color:var(--line)}
-[data-theme=dark] .ft .btm{border-top-color:var(--line)}
-[data-theme=dark] .ft h3{color:#fff}
-[data-theme=dark] .soc a{background:var(--raised);color:#fff;box-shadow:none}
-[data-theme=dark] .soc a:hover{background:var(--teal-500);color:var(--navy-800)}
+/* footer: both panels use the page's dark colours; the right one is the darker of the two, with the same soft blue light as The solution (Prabhu, Dec 27) */
+[data-theme=dark] .ft-r{background:radial-gradient(50% 50% at 50% 50%,#081733 0,#060c1a 60%,var(--bg) 100%)}
+[data-theme=dark] .ft-r .btm{border-top-color:var(--line)}
+[data-theme=dark] footer.ft{border-top:1px solid var(--line)}      /* Prabhu, Dec 27 */
+@media (min-width:1024px){[data-theme=dark] .ft{background-color:var(--bg)}}
+[data-theme=dark] .ft{--ft-l:var(--bg-2);--ft-ink:#fff}
+[data-theme=dark] .ft .about p{color:var(--n7)}
+[data-theme=dark] .ft-l .btm{border-top-color:var(--line)}
+[data-theme=dark] .ft .tag{background:var(--raised);color:#fff}
+[data-theme=dark] .soc a{background:var(--raised);color:#fff}
+[data-theme=dark] .soc a:hover{background:var(--teal-500);color:#001866}
 [data-theme=dark] .totop{background:#0a1730}
 [data-theme=dark] .totop:hover{background:#12264c}

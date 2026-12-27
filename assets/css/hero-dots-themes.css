@@ -1,0 +1,41 @@
+/* Colours of the dots hero in Hero-Section-Light-Dark.html. Link it after hero-dots.css, which keeps the layout.
+   Light theme: the hero background of Landing-Page.html (hero-c.css, hero-c-anime-plus.css) with dark text and light cards.
+   Dark theme: the Figma blue hero, which Hero-Section.html shows in its light theme,
+   plus a short fade at the bottom into the near-black section below.
+   --dot-main, --dot-teal and --dot-soft are read by hero-dots-themes.js; keep them six-digit hex. */
+
+/* ===== Dark theme: Figma blue ===== */
+.hx{--dot-main:#ffffff;--dot-teal:#14ccba;--dot-soft:#99aac9}
+html[data-theme=dark] .hx{--tag:#000;--card:rgba(2,4,45,.96);--card-line:#303636;--card-shadow:0 16px 32px rgba(0,0,0,.08);--badge:#20345c;--badge-line:#02042f;
+ --glow:linear-gradient(180deg,rgba(4,6,10,0) calc(100% - 160px),#04060a 100%),radial-gradient(circle var(--gr,900px) at var(--gx,74.3%) var(--gy,49.2%),#141662 0%,#03113b 45%,#01030e 100%)}
+html[data-theme=dark] .hx-gauge{content:url(../img/hero-dots/gauge.svg)}
+[data-theme=dark] .hbg{display:none}
+[data-theme=dark] .hdr:not(.stuck) .nav a[aria-current]{background:#1a1f37;box-shadow:inset 0 0 0 1px #2c3655,0 1px 2px rgba(0,0,0,.08)}
+
+/* ===== Light theme ===== */
+html:not([data-theme=dark]) .hx{color-scheme:light;color:var(--ink);--navy-200:#bcc7dd;--tag:var(--teal-50);--card:rgba(255,255,255,.96);--card-line:#e1e6f0;--card-shadow:0 16px 32px rgba(0,0,0,.08);--badge:#dce7fa;--badge-line:#fff;
+ --dot-main:#001866;--dot-teal:#0da092;--dot-soft:#5670a2;
+ --glow:linear-gradient(180deg,rgba(255,255,255,0) calc(100% - 276px),#fff 100%),
+  radial-gradient(650px 760px at 0 0,rgba(255,255,255,.85),rgba(255,255,255,0) 100%),
+  radial-gradient(650px 760px at 100% 0,rgba(255,255,255,.85),rgba(255,255,255,0) 100%),
+  radial-gradient(79.9% 79.9% at 50% 50%,#fff 4%,#fafbff 26%,#eaf3ff 47%,#e3e9fe 64.4%,#c6d0f4 78.4%,#fff 100%)}
+/* the moving glows are softer than on Landing-Page.html, and a white light sits over them behind the diagram, so the dots stand out (Prabhu, Dec 27).
+   Its centre and size, --gx, --gy and --gr, come from hero-dots-themes.js and follow the diagram on every screen size */
+html:not([data-theme=dark]) .hbg i{opacity:.7}
+html:not([data-theme=dark]) .hbg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle calc(var(--gr,900px)*.66) at var(--gx,74.3%) var(--gy,49.2%),#fff 0%,rgba(255,255,255,.94) 45%,rgba(255,255,255,.6) 72%,rgba(255,255,255,0) 100%)}
+html:not([data-theme=dark]) .hx-tag{border-color:rgba(188,199,221,.6);color:var(--navy-800)}
+html:not([data-theme=dark]) :is(.hx-sub,.hx-points){color:var(--n7)}
+html:not([data-theme=dark]) :is(.hx-note,.hx-card small){color:var(--n6)}
+html:not([data-theme=dark]) .hx-msg{color:var(--ink)}
+/* the border is drawn as a shadow, so the field keeps its size in both themes */
+html:not([data-theme=dark]) .hx-search{box-shadow:inset 0 0 0 1px var(--navy-200),0 8px 16px rgba(0,24,102,.08)}
+html:not([data-theme=dark]) .hx-search:focus-within{box-shadow:inset 0 0 0 1px var(--teal-500),0 0 0 4px rgba(20,204,186,.18),0 8px 16px rgba(0,24,102,.08)}
+html:not([data-theme=dark]) .hx-btn{background:var(--navy-800)}
+html:not([data-theme=dark]) .hx-btn:hover{background:var(--navy-700)}
+html:not([data-theme=dark]) .hx-gauge{content:url(../img/hero-c/gauge.svg)}
+html:not([data-theme=dark]) .hx-bolt{background:var(--teal-300)}
+html:not([data-theme=dark]) .hx-av span:first-child{background:var(--teal-100)}
+html:not([data-theme=dark]) .hx-av span:nth-child(1) img{content:url(../img/hero-c/file.svg)}
+html:not([data-theme=dark]) .hx-av span:nth-child(2) img{content:url(../img/hero-c/mic.svg)}
+html:not([data-theme=dark]) .hx-av span:nth-child(3) img{content:url(../img/hero-c/user.svg)}
+html:not([data-theme=dark]) .hx-plan{box-shadow:0 0 0 6px var(--navy-100)}

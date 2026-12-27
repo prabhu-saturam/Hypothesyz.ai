@@ -8,11 +8,15 @@
  --hiw-card-1:#f3f5f9;--hiw-card-2:#e6f8f5;--hiw-card-3:#001866;
  --hiw-pub-1:#001866;--hiw-pub-2:#001866;--hiw-pub-3:#e1e6f0;     /* dots: public record */
  --hiw-led-1:#ffffff;--hiw-led-2:#0da092;--hiw-led-3:#14ccba;     /* dots: gaps, then your leaders */
- --hiw-led-line-1:#778cb6;--hiw-led-line-2:#0da092;--hiw-led-line-3:#14ccba;
- --hiw-tile:#fff;--hiw-icon:#001866;--hiw-text:#001866;
- --hiw-tile-3:#19377a;--hiw-bolt:#fff;--hiw-bolt-icon:#001866;
+ --hiw-led-line-1:#37548f;--hiw-led-line-2:#0da092;--hiw-led-line-3:#14ccba;
+ /* icon circles, light theme: light brand teal with black icons, no border. Dark keeps its own colours (Prabhu, Dec 27) */
+ --hiw-tile:#98e3d7;--hiw-icon:#000;--hiw-text:#001866;
+ --hiw-tile-2:#98e3d7;--hiw-icon-2:#000;
+ --hiw-tile-3:#98e3d7;--hiw-icon-3:#000;--hiw-bolt:#fff;--hiw-bolt-icon:#000;
  --hiw-stat:#fff;--hiw-stat-line:transparent;--hiw-stat-shadow:#0018661f;            /* number card */
- --hiw-hub:#14ccba;--hiw-hub-icon:#001866;
+ --hiw-logo:#d4dbe8;      /* logo in the grey circle (Prabhu, Dec 27) */
+ --hiw-mk-on:#001866;--hiw-mk:#e1e6f0;--hiw-mk-icon-on:#14ccba;--hiw-mk-icon:#37548f;      /* phase icons on the dial: current / other phases */
+ --hiw-hub:#14ccba;--hiw-hub-icon:#000;
 }
 main>.band.hiw{padding-block:0;overflow:clip}
 .hiw-h{justify-items:center;text-align:center}
@@ -29,21 +33,26 @@ main>.band.hiw{padding-block:0;overflow:clip}
 
 /* dial */
 .hiw-dial{position:absolute;pointer-events:none}
-.hiw-dial svg{position:absolute;width:calc(var(--R)*920/360);height:calc(var(--R)*920/360);max-width:none;transform:translate(-50%,-50%)}
+.hiw-dial>svg:not(.hiw-logo){position:absolute;width:calc(var(--R)*920/360);height:calc(var(--R)*920/360);max-width:none;transform:translate(-50%,-50%)}
 .hiw-rim{fill:none;stroke:var(--hiw-rim);stroke-width:2}
 .hiw-face{fill:var(--hiw-face)}
 .hiw-tk{fill:none;stroke:var(--hiw-tick);stroke-width:2}
 .hiw-tk.m{stroke:var(--hiw-tick-major)}
-.hiw-mk{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;display:grid;place-items:center;border-radius:50%;background:#001866;box-shadow:0 0 0 8px var(--hiw-bg)}
+/* one icon per phase on the rim, placed and coloured in how-it-works.js; the logo sits in the grey circle (Prabhu, Dec 27) */
+.hiw-mk{position:absolute;left:0;top:0;width:48px;height:48px;display:grid;place-items:center;border-radius:50%;box-shadow:0 0 0 8px var(--hiw-bg);will-change:transform}
+.hiw-mk svg{position:static;width:24px;height:24px;transform:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.hiw-logo{position:absolute;max-width:none;fill:var(--hiw-logo);transform:translate(-50%,-50%)}
 .hiw-no{position:absolute;left:0;top:0;padding:4px 6px;border:0;background:none;font-size:clamp(28px,2.1vw,36px);line-height:1.222;font-weight:700;letter-spacing:-.6px;color:var(--hiw-no);cursor:pointer;pointer-events:auto;will-change:transform}
 
 /* picture card: how-it-works.js sets its size; --k is its width against the 732px Figma card */
 .hiw-card{position:relative;border-radius:24px;background:var(--hiw-card-1);color:var(--hiw-text)}
 .hiw-card>svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 .hiw-orbit{position:absolute;max-width:none}
+html:not([data-theme=dark]) .hiw-orbit{filter:brightness(.52) saturate(3)}      /* the dashed circle is pale teal: darker on the pale card */
 .hiw-ic{fill:none;stroke:var(--hiw-icon);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .hiw-ic circle.bg{fill:var(--hiw-tile);stroke:none}
-.hiw-ic.k3{stroke:#fff}.hiw-ic.k3 circle.bg{fill:var(--hiw-tile-3)}
+.hiw-ic.k2{stroke:var(--hiw-icon-2)}.hiw-ic.k2 circle.bg{fill:var(--hiw-tile-2)}
+.hiw-ic.k3{stroke:var(--hiw-icon-3)}.hiw-ic.k3 circle.bg{fill:var(--hiw-tile-3)}
 .hiw-ic.mic{stroke:var(--hiw-hub-icon)}.hiw-ic.mic circle.bg{fill:var(--hiw-hub)}
 .hiw-ic.bolt{stroke:var(--hiw-bolt-icon)}.hiw-ic.bolt circle.bg{fill:var(--hiw-bolt)}
 /* number card: one white card on the left edge of the picture card; only its text changes per phase.
@@ -76,13 +85,14 @@ main>.band.hiw{padding-block:0;overflow:clip}
 @media (min-width:1024px){
  .hiw.pinned .hiw-pin{height:100vh;height:100svh;padding-top:calc(96px + clamp(12px,3.4vh,48px))}
  .hiw-h{gap:clamp(12px,2.4vh,24px)}
- .hiw.pinned .hiw-stage{margin-top:clamp(20px,5vh,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;--R:clamp(192px,18.75vw,324px)}
- .hiw.pinned .hiw-copy{align-self:start;align-items:center;padding-left:max(var(--R)*.7,var(--R)*.2833 + 110px);padding-right:var(--ov,48px)}
- /* dial at 90% of the Figma size (Prabhu, Dec 24). Its centre: 232px left of the page grid at 1728px wide, level with the card centre (--cy set in JS) */
- .hiw.pinned .hiw-dial{left:calc(clamp(20px,6.95vw,120px) - var(--R)*.7167);top:var(--cy,50%);width:0;height:0}
- /* large screens (Prabhu, Dec 25): only the right half shows, fading out towards the centre. The fade grows with the window from 1728px, where the centre is still off screen */
- .hiw.pinned .hiw-dial svg{--fade:linear-gradient(90deg,transparent 50%,#000 calc(50% + clamp(0px,50vw - 864px,var(--R)*.6)));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
- .hiw.pinned .hiw-mk{left:var(--R);top:0}
+ .hiw.pinned .hiw-stage{margin-top:clamp(20px,5vh,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch;--R:clamp(105px,19.2vw - 91px,240px)}
+ .hiw.pinned .hiw-copy{align-self:start;align-items:center;padding-left:calc(var(--R)*1.55 - clamp(20px,6.95vw,120px) + clamp(100px,6.4vw,110px));padding-right:var(--ov,48px)}
+ /* the dial's centre is .55 of its radius in from the left edge, so the whole logo sits in the exact centre of the circle with grey on both sides
+    (Prabhu, Dec 27); level with the card centre (--cy set in JS) */
+ .hiw.pinned .hiw-dial{left:calc(var(--R)*.55);top:var(--cy,50%);width:0;height:0}
+ /* large screens (Prabhu, Dec 25): the dial is cut at the same place as on smaller ones (28.5% of the svg), fading out towards the left. The fade grows with the window from 1728px */
+ .hiw.pinned .hiw-dial>svg:not(.hiw-logo){--fade:linear-gradient(90deg,transparent 28.5%,#000 calc(28.5% + clamp(0px,50vw - 864px,var(--R)*.6)));-webkit-mask-image:var(--fade);mask-image:var(--fade)}
+ .hiw-logo{left:0;top:0;width:calc(var(--R)*.64);height:auto}      /* whole logo, 40% of the circle, centred on it (Prabhu, Dec 27) */
  .hiw.pinned .hiw-copy{height:calc(var(--cy,200px)*2)}
 }
 @media (max-width:1023px){
@@ -91,10 +101,11 @@ main>.band.hiw{padding-block:0;overflow:clip}
  .hiw.pinned .hiw-gap{flex:none;height:72px}              /* room for the site header while pinned */
  .hiw.pinned .hiw-stage{display:flex;flex-direction:column;gap:clamp(12px,2.4vh,28px);--R:clamp(214px,60vw,340px)}
  /* the dial hangs from the top: marker at the bottom, phases turn from right to left */
- .hiw.pinned .hiw-dial{position:relative;flex:none;height:calc(var(--R)*.19 + 76px);margin-inline:calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 calc(var(--R)*.19 - 12px));mask-image:linear-gradient(transparent,#000 calc(var(--R)*.19 - 12px))}
- .hiw.pinned .hiw-dial svg{left:50%;top:calc(var(--R)*-.81 + 8px)}
- .hiw.pinned .hiw-mk{left:50%;top:calc(var(--R)*.19 + 8px);width:40px;height:40px;margin:-20px 0 0 -20px;box-shadow:0 0 0 6px var(--hiw-bg)}
- .hiw.pinned .hiw-mk img{width:20px;height:20px}
+ .hiw.pinned .hiw-dial{position:relative;flex:none;height:calc(var(--R)*.19 + 76px + var(--drop,0px));margin-inline:calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 calc(var(--R)*.19 - 12px));mask-image:linear-gradient(transparent,#000 calc(var(--R)*.19 - 12px))}
+ .hiw.pinned .hiw-dial>svg:not(.hiw-logo){left:50%;top:calc(var(--R)*-.81 + 8px + var(--drop,0px))}
+ .hiw-logo{display:none}
+ .hiw-mk{width:40px;height:40px;box-shadow:0 0 0 6px var(--hiw-bg)}
+ .hiw-mk svg{width:20px;height:20px}
  .hiw.pinned .hiw-copy{flex:none;text-align:center}
  .hiw.pinned .hiw-p{gap:8px}
  .hiw-p h3{font-size:clamp(23px,3.4vw,32px)}
@@ -102,6 +113,16 @@ main>.band.hiw{padding-block:0;overflow:clip}
  .hiw.pinned .hiw-viz{flex:1}
  .hiw.pinned .hiw-card{margin-inline:auto}
  .hiw.pinned .hiw-viz .cap{margin-top:8px;text-align:center}
+}
+
+/* tall phones and tablets have room to lower the dial, so the grey circle shows with the logo in it */
+@media (max-width:1023px) and (min-height:760px){
+ .hiw.pinned .hiw-dial{--drop:52px;-webkit-mask-image:linear-gradient(transparent,#000 16px);mask-image:linear-gradient(transparent,#000 16px)}
+ .hiw-logo{display:block;left:50%;top:30px;width:28px;height:28px}
+}
+@media (min-width:640px) and (max-width:1023px) and (min-height:760px){
+ .hiw.pinned .hiw-dial{--drop:88px}      /* the site header is taller here */
+ .hiw-logo{top:62px;width:32px;height:32px}
 }
 
 /* ===== stacked mode: Reduce Motion and very low windows. Three still pictures, no pinning ===== */

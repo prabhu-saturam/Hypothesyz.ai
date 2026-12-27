@@ -1,5 +1,5 @@
-/* Light / dark switch: icon button at the middle of the right edge, stays while scrolling (Prabhu, Dec 23) */
-.theme-sw{position:fixed;z-index:40;top:50%;right:max(4px,calc(min(6.95vw,120px)/2 - 22px));width:44px;height:44px;margin-top:-22px;padding:0;display:grid;place-items:center;border:1px solid var(--navy-200);border-radius:50%;background:#fff;color:var(--navy-800);box-shadow:0 8px 16px rgba(0,24,102,.12);cursor:pointer}
+/* Light / dark switch: icon button at the right edge, 100px above the bottom of the window, stays while scrolling (Prabhu, Dec 27) */
+.theme-sw{position:fixed;z-index:40;bottom:100px;right:max(4px,calc(min(6.95vw,120px)/2 - 22px));width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--navy-200);border-radius:50%;background:#fff;color:var(--navy-800);box-shadow:0 8px 16px rgba(0,24,102,.12);cursor:pointer}
 .theme-sw:hover{background:var(--navy-50)}
 .theme-sw:active{transform:scale(.94)}
 .theme-sw:focus-visible{outline:none;border-radius:50%;box-shadow:var(--ring)}
