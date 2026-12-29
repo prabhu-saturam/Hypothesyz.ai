@@ -40,9 +40,9 @@
 
 /* 1. Same column gap and proportions in every 2-column section */
 @media (min-width:1024px){
- #stakeholders .split,#report .split,#evidence .split{gap:clamp(48px,6.2vw,104px)}
+ #stakeholders .split,#report .split{gap:clamp(48px,6.2vw,104px)}
  /* diagram column is the slightly wider one */
- #report .split,#evidence .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ #report .split{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 }
 
 /* 2. Hero: the teal glow is softer and travels around the globe instead of behind the menu */
@@ -51,20 +51,21 @@
 
 /* 3. Rhythm: no divider lines between sections, white and pale blue take turns; only the footer has a top border (Prabhu, Dec 23) */
 main>.band{border-top:0!important;border-bottom:0!important;background:#fff}
-main>.band:nth-of-type(odd),.fcta{background:var(--navy-50)}
+/* the hero ends in white, so the first section after it is pale blue (Prabhu, Dec 29, when How it works was removed) */
+main>.band:nth-of-type(even),.fcta{background:var(--navy-50)}
 /* when the last section before Get started is pale blue, Get started turns white, so the turns continue whatever sections are added (Prabhu, Dec 24) */
-main:has(>.band:last-of-type:nth-of-type(odd))+.fcta{background:#fff}
+main:has(>.band:last-of-type:nth-of-type(even))+.fcta{background:#fff}
 #report .pg{border-color:var(--navy-200)}
 
 /* 4. Diagrams share one style: 24px panels, 16px tiles, one border, one shadow, one dark dotted surface */
 :root{--shadow:0 16px 32px rgba(0,24,102,.08)}
-.b2,.rep,.dist,.rad,.out,.st,.fcard.fbox{border-radius:24px}
-.cc,.cov,.pg{border-radius:16px}
+.b2,.dist,.rad,.out{border-radius:24px}
+.cov,.pg{border-radius:16px}
 /* card borders are navy-50 (Prabhu, Dec 23) */
-.rad:not(.us),.out,.st:not(.next),.cc{border:1px solid var(--navy-50)}
-.b2,.rep,.dist,.rad,.out,.cc,.cov,.st:not(.next){box-shadow:var(--shadow)}
+.rad:not(.us),.out{border:1px solid var(--navy-50)}
+.b2,.dist,.rad,.out,.cov{box-shadow:var(--shadow)}
 
-.b2,.rep,.dist,.rad.us{border:0;background:var(--dots),radial-gradient(60% 60% at 50% 50%,#001866 0%,#000b3f 100%)}
+.b2,.dist,.rad.us{border:0;background:var(--dots),radial-gradient(60% 60% at 50% 50%,#001866 0%,#000b3f 100%)}
 /* fit: diagrams fill their column, stakeholder labels keep clear of their pills, report labels keep clear of the heading */
 .b2{max-width:none}
 /* report diagram larger, icons only on the chips, title in the vertical middle of the cover (Prabhu, Dec 27).
@@ -85,7 +86,6 @@ main:has(>.band:last-of-type:nth-of-type(odd))+.fcta{background:#fff}
  #report .chp{gap:8px;padding-right:10px;font-size:13px}#report .chp span{flex:none}}
 @media (max-width:389px){#report .chp{gap:6px;padding:8px 8px 8px 6px;font-size:12px}#report .chp span{width:26px;height:26px}}
 @media (max-width:359px){#report .rpt{grid-template-columns:1fr}}
-@media (min-width:1024px) and (max-width:1279px){.claim p{font-size:21px}}
 /* Small laptops: the report diagram stays inside its narrower column, so its labels keep off the heading */
 @media (min-width:1024px) and (max-width:1239px){#report .rpt{transform:scale(.88) translateX(14px)}}
 /* Mouse-scroll cue at the bottom centre of the hero (Prabhu, Dec 23): the wheel travels down inside the mouse; a click goes to the next section. Still with reduced motion. */

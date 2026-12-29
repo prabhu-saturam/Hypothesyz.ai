@@ -5,6 +5,4 @@
 @media (min-width:1024px){
  #stakeholders .split>.copy{order:2}
  #stakeholders .split{grid-template-columns:minmax(0,768fr) minmax(0,616fr)}
- #evidence .split{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
- #evidence .split>.copy{order:-1}
 }

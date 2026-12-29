@@ -26,8 +26,8 @@
 }
 [data-theme=dark] body{background:var(--bg)}
 /* panels that are already dark in the light theme keep their own colours */
-[data-theme=dark] :is(.b2,.rep,.dist,.rad.us,.cov,.fcard){--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--teal-100:#e6f8f5;--teal-700:#07766b;--teal-800:#034f47}
-[data-theme=dark] :is(.b2,.rep,.dist,.rad.us){background:var(--dots),radial-gradient(60% 60% at 50% 50%,#0a2150 0%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised),var(--shadow)}
+[data-theme=dark] :is(.b2,.dist,.rad.us,.cov,.fcard){--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--teal-100:#e6f8f5;--teal-700:#07766b;--teal-800:#034f47}
+[data-theme=dark] :is(.b2,.dist,.rad.us){background:var(--dots),radial-gradient(60% 60% at 50% 50%,#0a2150 0%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised),var(--shadow)}
 /* inside those panels: black tiles with a dark blue edge */
 [data-theme=dark] .b2-p.kept{background:var(--teal-300)}
 [data-theme=dark] .b2-p.park{background:#182640}
@@ -36,8 +36,6 @@
 [data-theme=dark] .b2-qw{background:#0a2630;border-color:#1a5f68}
 [data-theme=dark] .b2-qw b{color:#fff}
 [data-theme=dark] .b2-qw>span:last-child{color:#c4c9d6}
-[data-theme=dark] .rep :is(.sk,.rh i){background:#233250}
-[data-theme=dark] .claim{background:#060a13}
 
 /* ===== Buttons and links: teal button, black text ===== */
 [data-theme=dark] .btn{background:var(--teal-500);border-color:var(--teal-500);color:var(--bg)}
@@ -87,8 +85,8 @@
 
 /* ===== Sections and cards ===== */
 [data-theme=dark] main>.band{background:var(--bg)}
-[data-theme=dark] main>.band:nth-of-type(odd),[data-theme=dark] .fcta{background:var(--bg-2)}
-[data-theme=dark] main:has(>.band:last-of-type:nth-of-type(odd))+.fcta{background:var(--bg)}
+[data-theme=dark] main>.band:nth-of-type(even),[data-theme=dark] .fcta{background:var(--bg-2)}
+[data-theme=dark] main:has(>.band:last-of-type:nth-of-type(even))+.fcta{background:var(--bg)}
 [data-theme=dark] .card:not(.us):not(.next){background:var(--surface)}
 
 /* consulting gap */
@@ -124,9 +122,9 @@
 
 
 /* recommendations */
-[data-theme=dark] :is(.st .n,.cc .n,.min){background:var(--fill)}
-[data-theme=dark] .st.next :is(.n,.pen){background:transparent}
-[data-theme=dark] .ic4 span{color:var(--soft)}
+[data-theme=dark] .min{background:var(--fill)}
+[data-theme=dark] .sign{--so-1:#1a2336;--so-2:#1d3560;--so-3:#1f4a94;--so-4:#07181c;--so-t1:#fff;--so-t4:var(--teal-700);--so-dash:var(--teal-600);--so-a:var(--soft);--so-b:#5670a2;--so-c:#99aac9;--so-ink:#000;--so-pill:var(--tint);--so-pill-t:var(--teal-800);--so-ok1:var(--teal-500);--so-ok1t:#000}
+[data-theme=dark] .so-ok path{stroke:#000}
 
 /* report */
 [data-theme=dark] .cov{background:var(--dots),radial-gradient(50% 50% at 50% 50%,rgba(52,110,200,.38),rgba(52,110,200,0) 100%) #0a1a3e;box-shadow:inset 0 0 0 1px #25407a,var(--shadow)}
@@ -143,7 +141,10 @@
 [data-theme=dark] .dots i.q{background:var(--fill)}
 
 /* ===== Get started and footer ===== */
-[data-theme=dark] .fcard.fbox{background:var(--dots),radial-gradient(744px 246px at 50% 50%,#0e2c66 0%,#0a1b3e 45%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised)}
+/* Get started (Figma 569:51765 is light only, these colours are ours): the page's own dark blues, and the browser window in dark too */
+[data-theme=dark] .fcard.fbox{--c0:#0e2c66;--c1:#0b2150;--c2:#091733;--c3:#080f20;--c4:#070c18;--fd:#070c18}
+[data-theme=dark] .fcard.fbox::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--fc-navy,var(--raised));pointer-events:none}      /* the edge, drawn over the window */
+[data-theme=dark] .fwin{--w-bar:#243049;--w-dt:#4a5c80;--w-ad:#141c2c;--w-cv:#0b101a;--w-k:#34435f;--w-t:#141c2c;--w-tl:#2c3a57;--w-b:#2c3a57;--w-h:#4a5c80;--w-on:#243049;--w-onk:#5a6d94;--w-onb:#3b4b6c;--w-onh:#7d92bb;--w-lg:#fff;background:#ffffff1a}
 /* footer: both panels use the page's dark colours; the right one is the darker of the two, with the same soft blue light as The solution (Prabhu, Dec 27) */
 [data-theme=dark] .ft-r{background:radial-gradient(50% 50% at 50% 50%,#081733 0,#060c1a 60%,var(--bg) 100%)}
 [data-theme=dark] .ft-r .btm{border-top-color:var(--line)}
@@ -157,3 +158,7 @@
 [data-theme=dark] .soc a:hover{background:var(--teal-500);color:#001866}
 [data-theme=dark] .totop{background:#0a1730}
 [data-theme=dark] .totop:hover{background:#12264c}
+
+/* ===== Sourced & scored: the navy source turns pale, the others stay (our colours, Figma has light only) ===== */
+[data-theme=dark] .ev{--sc-f:var(--soft);--sc-c:#3f78c2;--sc-fi:var(--soft);--sc-ii:var(--teal-500);--sc-on-f:#000;--sc-on-c:#000;--sc-on-i:#000;--sc-lens:var(--surface);--sc-ring:var(--soft);--sc-chip:var(--surface);--sc-line:var(--line-2);--sc-mid:var(--amber)}
+[data-theme=dark] .sc-l{filter:none}

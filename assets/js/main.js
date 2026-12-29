@@ -134,8 +134,8 @@ steps.forEach((s,k)=>s.addEventListener('click',e=>{if(mode!=='sticky')return;e.
 if(reduce)hubs.forEach(goHub);
 
 }
-/* ---- evidence markers ---- */
-$$('.mk button').forEach(b=>{const c=$('#c'+b.dataset.c);const on=v=>{b.classList.toggle('hi',v);c.classList.toggle('hi',v)};b.addEventListener('mouseenter',()=>on(true));b.addEventListener('mouseleave',()=>on(false));b.addEventListener('focus',()=>on(true));b.addEventListener('blur',()=>on(false));b.addEventListener('click',()=>{c.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'});on(true)})});
+/* ---- sourced & scored: pointing at a source keeps its dots, the others fade ---- */
+$$('.sc-chip').forEach(b=>{const sc=b.closest('.sc'),on=()=>sc.dataset.hi=b.dataset.src,off=()=>delete sc.dataset.hi;b.addEventListener('mouseenter',on);b.addEventListener('mouseleave',off);b.addEventListener('focus',on);b.addEventListener('blur',off);b.addEventListener('click',on)});
 
 /* ---- peer distribution ---- */
 const plot=$('#plot');
