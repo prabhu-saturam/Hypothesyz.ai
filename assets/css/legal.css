@@ -1,0 +1,24 @@
+/* Privacy policy and License agreement. Link it after pages.css, whose colours (--pg-*) it uses in both themes. No Figma frame: the layout is ours. */
+.lg-hero{padding-block:calc(200*var(--u)) calc(72*var(--u))}
+.lg-hero .sub{max-width:720px;font-size:clamp(17px,calc(20*var(--u)),20px);line-height:1.6;color:var(--pg-text)}
+.lg-date{font-size:16px;line-height:24px;color:var(--pg-text)}
+/* 10 of the 12 columns (24px gutters), in the centre; the hero text starts on the same line */
+:is(.lg-hero .pg-copy,.lg-doc){width:calc(100%*10/12 - 4px);margin-inline:auto}
+.lg-doc{font-size:18px;line-height:1.7;color:var(--pg-text);overflow-wrap:break-word}
+.lg-doc section+section{margin-top:48px;padding-top:48px;border-top:1px solid var(--pg-rule)}
+.lg-doc h2{margin:0 0 16px;font-size:clamp(24px,calc(32*var(--u)),32px);line-height:1.25;letter-spacing:-.017em}
+.lg-doc h3{margin:32px 0 8px;font-size:20px;line-height:28px}
+.lg-doc :is(p,ul)+:is(p,ul){margin-top:16px}
+.lg-doc ul{margin-bottom:0;padding-left:22px}
+.lg-doc li+li{margin-top:10px}
+.lg-doc li::marker{color:var(--pg-label)}
+.lg-doc strong{font-weight:700;color:var(--pg-title)}
+.lg-doc a{color:var(--pg-label);text-underline-offset:4px}
+.lg-doc a:hover{color:var(--pg-title)}
+@media (max-width:1023px){
+ .lg-hero{padding-block:144px 40px}
+ :is(.lg-hero .pg-copy,.lg-doc){width:auto}
+ .lg-doc{font-size:16px}
+}
+@media (max-width:600px){.lg-doc section+section{margin-top:36px;padding-top:36px}}
+@media print{.hdr,.theme-sw,.ft{display:none}:is(.lg-hero .pg-copy,.lg-doc){width:auto}.lg-hero{padding-block:0 24px}}

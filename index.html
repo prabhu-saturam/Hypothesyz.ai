@@ -10,18 +10,18 @@
      Opens in the light theme: background of Landing-Page.html's hero in light, Figma blue hero in dark. 
      Version of index.html in which the rotating phrases of the headline are typed letter by letter: hero-typing.css and hero-typing.js. Everything else is the same. -->
 <script>try{if(localStorage.getItem('hypothesyz-theme-flat-cards')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=209">
+<link rel="stylesheet" href="assets/css/styles.css?v=218">
 <link rel="stylesheet" href="assets/css/hero-c.css?v=209">
 <link rel="stylesheet" href="assets/css/hero-c-anime-plus.css?v=209">
 <link rel="stylesheet" href="assets/css/alternating.css?v=175">
 <link rel="stylesheet" href="assets/css/boardroom-table.css?v=209">
 <link rel="stylesheet" href="assets/css/theme-switch.css?v=175">
-<link rel="stylesheet" href="assets/css/theme-dark.css?v=209">
+<link rel="stylesheet" href="assets/css/theme-dark.css?v=219">
 <link rel="stylesheet" href="assets/css/hero-flow.css?v=209">
 <link rel="stylesheet" href="assets/css/hero-dots.css?v=209">
 <link rel="stylesheet" href="assets/css/hero-dots-themes.css?v=209">
 <link rel="stylesheet" href="assets/css/flat-cards.css?v=209">
-<link rel="stylesheet" href="assets/css/hero-typing.css?v=209">
+<link rel="stylesheet" href="assets/css/hero-typing.css?v=220">
 </head>
 <body>
 <a href="#main" class="sr skip">Skip to content</a>
@@ -39,12 +39,12 @@
    <a href="#company" data-spy="company" data-t="Company">Company</a>
   </nav>
   <span class="sp d" aria-hidden="true"></span>
-  <div class="pill cta"><a class="btn" href="#assess">Get Free Assessment<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a></div>
+  <div class="pill cta"><a class="btn" href="#assess">Get The Free Assessment<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a></div>
   <span class="sp t" aria-hidden="true"></span>
   <button class="pill menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><svg class="i"><use href="#menu"/></svg></button>
   <nav class="mnav" id="mnav" aria-label="Mobile">
    <a href="#top">Product</a><a href="#evidence">Evidence</a><a href="#report">The report</a><a href="#company">Company</a>
-   <a class="btn" href="#assess">Get Free Assessment<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a>
+   <a class="btn" href="#assess">Get The Free Assessment<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a>
   </nav>
  </div>
 </header>
@@ -72,7 +72,7 @@
     <img src="assets/img/hero-dots/search.svg" alt="" width="22" height="22">
     <label class="sr" for="company-name">Your company name</label>
     <input id="company-name" name="company" placeholder="Your company name" autocomplete="organization">
-    <button class="hx-btn" type="submit">Get Free Assessment<span class="hx-ar"><img src="assets/img/hero-dots/arrow-navy.svg" alt="" width="16" height="16"></span></button>
+    <button class="hx-btn" type="submit">Get The Free Assessment<span class="hx-ar"><img src="assets/img/hero-dots/arrow-navy.svg" alt="" width="16" height="16"></span></button>
    </form>
    <p class="hx-msg" role="status" aria-live="polite"></p>
    <ul class="hx-points hx-in" style="--d:.7s">
@@ -265,25 +265,33 @@
 </section>
 
 <!-- ===================== 05 PRE-ASSESSMENT ===================== -->
-<section class="band pre" id="assess" style="border-top:1px solid var(--navy-100)">
+<section class="band pre" id="assess">
  <div class="wrap">
-  <div class="copy">
-   <p class="label rv">Pre-assessment</p>
-   <h2 class="h2 rv" style="--d:.06s">Enter your company name.<br>Get your P&amp;L baseline, tech stack<br>and AI use cases in one minute.</h2>
-   <p class="lead rv" style="--d:.12s">Hypothesyz.ai reads filings, earnings calls and industry data, then shows how complete the picture is with an Assessment Readiness Score.</p>
-  </div>
-  <form class="rv" style="--d:.18s" data-form>
+  <div class="pa-t">
+   <div class="copy">
+    <p class="label rv">Pre-assessment</p>
+    <h2 class="h2">Enter your company name.<br> Get your P&amp;L baseline,<br> tech stack and AI use cases<br> in one minute.</h2>
+    <p class="lead rv" style="--d:.12s">Hypothesyz.ai reads filings, earnings calls and industry data, then shows how complete the picture is with an Assessment Readiness Score.</p>
+   </div>
+   <form class="rv" style="--d:.18s" data-form>
    <label for="co2">Company name</label>
    <div class="search"><svg class="i" aria-hidden="true"><use href="#search"/></svg><input id="co2" name="company" placeholder="e.g. a listed retailer" autocomplete="organization" required><button class="btn" type="submit">Run Our Pre-Assessment<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></button></div>
    <p class="msg" role="status" aria-live="polite"></p>
   </form>
-  <div class="branch" data-play aria-hidden="true"><svg viewBox="0 0 1000 114" preserveAspectRatio="none"><path d="M500 0V57M119 114V67Q119 57 129 57H871Q881 57 881 67V114M373 114V67Q373 57 383 57M627 114V67Q627 57 617 57"/></svg><span class="min"><svg class="i"><use href="#clock"/></svg>≈ 1 min</span></div>
-  <div class="outs" data-play>
-   <div class="card out rv"><div class="tp"><span><svg class="i"><use href="#eye"/></svg></span><b>72%</b></div><div class="gb" role="img" aria-label="72%, the assessment opens at 60%"><i></i><em></em></div><strong>Readiness score</strong></div>
-   <div class="card out rv" style="--d:.08s"><div class="tp"><span><svg class="i"><use href="#chart"/></svg></span><b>6 sources</b></div><div class="bars" aria-hidden="true"><i style="--h:40%;--d:.3s"></i><i style="--h:58%;--d:.36s"></i><i style="--h:50%;--d:.42s"></i><i style="--h:75%;--d:.48s"></i><i style="--h:66%;--d:.54s"></i><i style="--h:100%;--d:.6s"></i></div><strong>P&amp;L baseline</strong></div>
-   <div class="card out rv" style="--d:.16s"><div class="tp"><span><svg class="i"><use href="#server"/></svg></span><b>9 sources</b></div><div class="chips"><span>ERP</span><span>CRM</span><span>Cloud</span></div><strong>Tech stack</strong></div>
-   <div class="card out rv" style="--d:.24s"><div class="tp"><span><svg class="i"><use href="#sparkle"/></svg></span><b>5 found</b></div><div class="dots" role="img" aria-label="5 use cases, 2 are quick wins"><i class="q" style="--d:.4s"><svg class="i"><use href="#bolt"/></svg></i><i class="q" style="--d:.48s"><svg class="i"><use href="#bolt"/></svg></i><i style="--d:.56s"></i><i style="--d:.64s"></i><i style="--d:.72s"></i></div><strong>AI use cases</strong></div>
   </div>
+  <!-- Figma 609:3147: a one-minute stopwatch, its four quarters are what the assessment returns -->
+  <svg class="sw rv" viewBox="12 0 728 744" role="img" aria-label="A stopwatch set to about one minute. Around it, what you get: a readiness score of 72%, a P&amp;L baseline from 6 sources, your tech stack from 9 sources and 5 AI use cases found.">
+    <g aria-hidden="true">
+    <path class="m1" d="M617.775 153.415L599.94 137.356L581.204 158.164L599.04 174.223L617.775 153.415Z M152.06 137.356L134.225 153.415L152.96 174.223L170.796 158.164L152.06 137.356Z M400 44H352V84H400V44Z"/><path class="m3" d="M634.13 141.229L610.35 119.817C607.066 116.86 602.008 117.125 599.051 120.409L591.022 129.326C588.066 132.61 588.331 137.668 591.614 140.625L615.395 162.037C618.678 164.993 623.736 164.728 626.693 161.445L634.722 152.527C637.679 149.244 637.414 144.185 634.13 141.229Z M141.65 119.817L117.87 141.229C114.586 144.185 114.321 149.244 117.277 152.527L125.307 161.445C128.263 164.728 133.322 164.993 136.605 162.037L160.386 140.625C163.669 137.668 163.934 132.61 160.978 129.326L152.948 120.409C149.992 117.125 144.934 116.86 141.65 119.817Z"/><path class="m2" d="M420 8H332C325.373 8 320 13.3726 320 20V40C320 46.6274 325.373 52 332 52H420C426.627 52 432 46.6274 432 40V20C432 13.3726 426.627 8 420 8Z"/><path class="m3" d="M342 20C342 18.8954 341.105 18 340 18C338.895 18 338 18.8954 338 20V40C338 41.1046 338.895 42 340 42C341.105 42 342 41.1046 342 40V20Z M356 20C356 18.8954 355.105 18 354 18C352.895 18 352 18.8954 352 20V40C352 41.1046 352.895 42 354 42C355.105 42 356 41.1046 356 40V20Z M370 20C370 18.8954 369.105 18 368 18C366.895 18 366 18.8954 366 20V40C366 41.1046 366.895 42 368 42C369.105 42 370 41.1046 370 40V20Z M384 20C384 18.8954 383.105 18 382 18C380.895 18 380 18.8954 380 20V40C380 41.1046 380.895 42 382 42C383.105 42 384 41.1046 384 40V20Z M398 20C398 18.8954 397.105 18 396 18C394.895 18 394 18.8954 394 20V40C394 41.1046 394.895 42 396 42C397.105 42 398 41.1046 398 40V20Z M412 20C412 18.8954 411.105 18 410 18C408.895 18 408 18.8954 408 20V40C408 41.1046 408.895 42 410 42C411.105 42 412 41.1046 412 40V20Z"/>
+    <path class="m2 rim" d="M376 732C557.149 732 704 585.149 704 404C704 222.851 557.149 76 376 76C194.851 76 48 222.851 48 404C48 585.149 194.851 732 376 732Z"/><path class="m3" d="M376 716C548.313 716 688 576.313 688 404C688 231.687 548.313 92 376 92C203.687 92 64 231.687 64 404C64 576.313 203.687 716 376 716Z"/><path class="dial" d="M376 704C541.685 704 676 569.685 676 404C676 238.315 541.685 104 376 104C210.315 104 76 238.315 76 404C76 569.685 210.315 704 376 704Z"/><path class="tk" d="M404.85 129.51L406.1 117.58M433.38 134.03L435.88 122.29M461.29 141.51L465 130.1M488.26 151.86L493.14 140.9M538.23 180.71L545.28 171M560.68 198.89L568.71 189.97M581.11 219.32L590.03 211.29M599.29 241.77L609 234.72M628.14 291.74L639.1 286.86M638.49 318.71L649.9 315M645.97 346.62L657.71 344.12M650.49 375.15L662.42 373.9M650.49 432.85L662.42 434.1M645.97 461.38L657.71 463.88M638.49 489.29L649.9 493M628.14 516.26L639.1 521.14M599.29 566.23L609 573.28M581.11 588.68L590.03 596.71M560.68 609.11L568.71 618.03M538.23 627.29L545.28 637M488.26 656.14L493.14 667.1M461.29 666.49L465 677.9M433.38 673.97L435.88 685.71M404.85 678.49L406.1 690.42M347.15 678.49L345.9 690.42M318.62 673.97L316.12 685.71M290.71 666.49L287 677.9M263.74 656.14L258.86 667.1M213.77 627.29L206.72 637M191.32 609.11L183.29 618.03M170.89 588.68L161.97 596.71M152.71 566.23L143 573.28M123.86 516.26L112.9 521.14M113.51 489.29L102.1 493M106.03 461.38L94.29 463.88M101.51 432.85L89.58 434.1M101.51 375.15L89.58 373.9M106.03 346.62L94.29 344.12M113.51 318.71L102.1 315M123.86 291.74L112.9 286.86M152.71 241.77L143 234.72M170.89 219.32L161.97 211.29M191.32 198.89L183.29 189.97M213.77 180.71L206.72 171M263.74 151.86L258.86 140.9M290.71 141.51L287 130.1M318.62 134.03L316.12 122.29M347.15 129.51L345.9 117.58"/><path class="tk five" d="M376 136V116M510 171.91L520 154.58M608.09 270L625.42 260M644 404H664M608.09 538L625.42 548M510 636.09L520 653.42M376 672V692M242 636.09L232 653.42M143.91 538L126.58 548M108 404H88M143.91 270L126.58 260M242 171.91L232 154.58"/>
+    <path class="q1" d="M360 388V164.53C302.007 168.404 247.39 193.192 206.291 234.291C165.192 275.39 140.404 330.007 136.53 388H360Z"/><path class="q2" d="M392 388V164.53C449.993 168.404 504.61 193.192 545.709 234.291C586.808 275.39 611.596 330.007 615.47 388H392Z"/><path class="q3" d="M392 420V643.47C449.993 639.596 504.61 614.808 545.709 573.709C586.808 532.61 611.596 477.993 615.47 420H392Z"/><path class="q4" d="M360 420V643.47C302.007 639.596 247.39 614.808 206.291 573.709C165.192 532.61 140.404 477.993 136.53 420H360Z"/>
+    <path class="hand" d="M376 344V124"/><path class="dial" d="M376 476C415.765 476 448 443.765 448 404C448 364.235 415.765 332 376 332C336.235 332 304 364.235 304 404C304 443.765 336.235 476 376 476Z"/><path class="hub" d="M376 464C409.137 464 436 437.137 436 404C436 370.863 409.137 344 376 344C342.863 344 316 370.863 316 404C316 437.137 342.863 464 376 464Z"/>
+    <g class="q a"><g class="pi"><path class="gt" d="M222 276C222 265.922 226.004 256.256 233.13 249.13C240.256 242.004 249.922 238 260 238C270.078 238 279.744 242.004 286.87 249.13C293.996 256.256 298 265.922 298 276"/><path class="ga" d="M222 276C222 268.789 224.052 261.728 227.916 255.64C231.779 249.552 237.295 244.688 243.82 241.618C250.344 238.548 257.607 237.397 264.761 238.301C271.915 239.204 278.664 242.124 284.22 246.72"/><path class="gm" d="M269.27 247.47L274.21 232.25"/></g><text class="n" x="260" y="312">72%</text><text class="c" x="260" y="337">Readiness score</text></g>
+    <g class="q b"><g class="pi"><path class="br" d="M464 260H456C454.895 260 454 260.895 454 262V278C454 279.105 454.895 280 456 280H464C465.105 280 466 279.105 466 278V262C466 260.895 465.105 260 464 260Z M480 252H472C470.895 252 470 252.895 470 254V278C470 279.105 470.895 280 472 280H480C481.105 280 482 279.105 482 278V254C482 252.895 481.105 252 480 252Z M496 256H488C486.895 256 486 256.895 486 258V278C486 279.105 486.895 280 488 280H496C497.105 280 498 279.105 498 278V258C498 256.895 497.105 256 496 256Z M512 244H504C502.895 244 502 244.895 502 246V278C502 279.105 502.895 280 504 280H512C513.105 280 514 279.105 514 278V246C514 244.895 513.105 244 512 244Z"/><path class="te" d="M528 232H520C518.895 232 518 232.895 518 234V278C518 279.105 518.895 280 520 280H528C529.105 280 530 279.105 530 278V234C530 232.895 529.105 232 528 232Z"/></g><text class="n" x="492" y="312">6 sources</text><text class="c" x="492" y="337">P&amp;L baseline</text></g>
+    <g class="q d"><g class="pi"><path class="wh" d="M528 464H456C453.791 464 452 465.791 452 468V480C452 482.209 453.791 484 456 484H528C530.209 484 532 482.209 532 480V468C532 465.791 530.209 464 528 464Z M528 488H456C453.791 488 452 489.791 452 492V504C452 506.209 453.791 508 456 508H528C530.209 508 532 506.209 532 504V492C532 489.791 530.209 488 528 488Z"/><path class="m1" d="M486 472H462C460.895 472 460 472.895 460 474C460 475.105 460.895 476 462 476H486C487.105 476 488 475.105 488 474C488 472.895 487.105 472 486 472Z M486 496H462C460.895 496 460 496.895 460 498C460 499.105 460.895 500 462 500H486C487.105 500 488 499.105 488 498C488 496.895 487.105 496 486 496Z"/><path class="te" d="M512 478C514.209 478 516 476.209 516 474C516 471.791 514.209 470 512 470C509.791 470 508 471.791 508 474C508 476.209 509.791 478 512 478Z M524 478C526.209 478 528 476.209 528 474C528 471.791 526.209 470 524 470C521.791 470 520 471.791 520 474C520 476.209 521.791 478 524 478Z M512 502C514.209 502 516 500.209 516 498C516 495.791 514.209 494 512 494C509.791 494 508 495.791 508 498C508 500.209 509.791 502 512 502Z M524 502C526.209 502 528 500.209 528 498C528 495.791 526.209 494 524 494C521.791 494 520 495.791 520 498C520 500.209 521.791 502 524 502Z"/></g><text class="n" x="492" y="544">9 sources</text><text class="c" x="492" y="569">Tech stack</text></g>
+    <g class="q e"><g class="pi"><path class="nv" d="M214 500C220.627 500 226 494.627 226 488C226 481.373 220.627 476 214 476C207.373 476 202 481.373 202 488C202 494.627 207.373 500 214 500Z M242 500C248.627 500 254 494.627 254 488C254 481.373 248.627 476 242 476C235.373 476 230 481.373 230 488C230 494.627 235.373 500 242 500Z"/><path class="te" d="M214.8 482L209.6 488.8H214L213.2 494L218.4 487.2H214L214.8 482Z M242.8 482L237.6 488.8H242L241.2 494L246.4 487.2H242L242.8 482Z"/><path class="td" d="M268 496C272.418 496 276 492.418 276 488C276 483.582 272.418 480 268 480C263.582 480 260 483.582 260 488C260 492.418 263.582 496 268 496Z M288 496C292.418 496 296 492.418 296 488C296 483.582 292.418 480 288 480C283.582 480 280 483.582 280 488C280 492.418 283.582 496 288 496Z M308 496C312.418 496 316 492.418 316 488C316 483.582 312.418 480 308 480C303.582 480 300 483.582 300 488C300 492.418 303.582 496 308 496Z"/></g><text class="n" x="260" y="544">5 found</text><text class="c" x="260" y="569">AI use cases</text></g>
+    <text class="n o" x="376" y="400">≈ 1</text><text class="c o" x="376" y="423">min</text>
+    </g></svg>
  </div>
 </section>
 
@@ -295,7 +303,7 @@
   <div class="fcard fbox rv">
    <div class="fhd">
     <p class="label">Get started</p>
-    <h2 class="h2">No consulting army. No lost quarters.<br> No <span class="gs-nw">six-figure</span> fee.<span class="gs-dk"><br> A complete AI roadmap in a few clicks.</span></h2>
+    <h2 class="h2">No consulting army. No lost quarters.<br> No <span class="gs-nw">six-figure</span> fee.<span class="gs-dk"><br> Get a comprehensive roadmap in a few clicks.</span></h2>
    </div>
    <div class="fbtns">
     <a class="btn teal" href="#assess">Start With Your Company Name<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a>
@@ -307,23 +315,16 @@
 </section>
 <footer class="ft" id="company">
  <div class="wrap">
-  <div class="ft-l">
-   <div class="ft-up">
+  <div class="ft-up">
     <div class="about rv"><svg class="logo" viewBox="0 0 209 49" role="img" aria-label="Hypothesyz.ai"><use href="#logo"/></svg><p>Hypothesyz.ai tells leadership where the business stands on AI, which use cases to fund first, and what it will take to deliver them.</p></div>
     <div class="rv" style="--d:.08s"><h3>Product</h3><ul><li><a class="tl" href="#assess">Pre-assessment</a></li><li><a class="tl" href="#stakeholders">Assessment</a></li><li><a class="tl" href="#report">Post-assessment report</a></li><li><a class="tl" href="#peer-benchmark">Peer benchmark</a><span class="tag">Coming next</span></li><li><a class="tl" href="#report">Sample report</a></li></ul></div>
     <div class="rv" style="--d:.16s"><h3>Resources</h3><ul><li><a class="tl" href="#company">Blog</a></li><li><a class="tl" href="#company">How it works</a></li><li><a class="tl" href="#evidence">Evidence and sources</a></li></ul></div>
-   </div>
-   <div class="btm"><span>© 2026 Saturam. All rights reserved.</span></div>
+    <div class="rv" style="--d:.24s"><h3>Company</h3><div class="ft-co"><ul><li><a class="tl" href="#company">ROIzer™</a></li><li><a class="tl" href="#company">Qualdo™</a></li><li><a class="tl" href="#company">Piperr™</a></li></ul><ul><li><a class="tl" href="#company">About us</a></li><li><a class="tl" href="contact-us.html">Contact us</a></li><li><a class="tl" href="schedule-demo.html">Schedule a demo</a></li></ul></div></div>
   </div>
-  <div class="ft-r">
-   <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="22 22 24 24" width="24" height="24" aria-hidden="true"><path d="M34 44L34 24M42 32L34 24L26 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-   <div class="rv" style="--d:.24s">
-    <h3>Company</h3>
-    <div class="ft-co"><ul><li><a class="tl" href="#company">ROIzer™</a></li><li><a class="tl" href="#company">Qualdo™</a></li><li><a class="tl" href="#company">Piperr™</a></li></ul><ul><li><a class="tl" href="#company">About us</a></li><li><a class="tl" href="contact-us.html">Contact us</a></li><li><a class="tl" href="schedule-demo.html">Schedule a demo</a></li></ul></div>
-   </div>
-   <nav class="btm" aria-label="Legal"><a class="tl" href="#company">Privacy Policy</a><a class="tl" href="#company">Terms and Conditions</a><a class="tl" href="#company">Cookies Policy</a></nav>
-  </div>
+  <img class="ft-wm" src="assets/img/footer/wordmark.svg" width="1461" height="265" alt="">
+  <a class="totop" href="#top" aria-label="Back to top"><svg viewBox="22 22 24 24" width="24" height="24" aria-hidden="true"><path d="M34 44L34 24M42 32L34 24L26 32" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
  </div>
+ <div class="btm"><div class="wrap"><span>© 2026 Saturam. All rights reserved.</span><nav aria-label="Legal"><a class="tl" href="privacy-policy.html">Privacy Policy</a><a class="tl" href="legal-agreement.html">License Agreement</a></nav></div></div>
 </footer>
 
 <script src="assets/js/hero-dots-data.js?v=175"></script>

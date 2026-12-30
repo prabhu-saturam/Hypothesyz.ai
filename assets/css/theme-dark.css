@@ -106,7 +106,15 @@
 [data-theme=dark] .fcard.fbox{--c0:#0e2c66;--c1:#0b2150;--c2:#091733;--c3:#080f20;--c4:#070c18;--fd:#070c18}
 [data-theme=dark] .fcard.fbox::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--fc-navy,var(--raised));pointer-events:none}      /* the edge, drawn over the window */
 [data-theme=dark] .fwin{--w-bar:#243049;--w-dt:#4a5c80;--w-ad:#141c2c;--w-cv:#0b101a;--w-k:#34435f;--w-t:#141c2c;--w-tl:#2c3a57;--w-b:#2c3a57;--w-h:#4a5c80;--w-on:#243049;--w-onk:#5a6d94;--w-onb:#3b4b6c;--w-onh:#7d92bb;--w-lg:#fff;background:#ffffff1a}
-/* the footer is the same in both themes, see FOOTER in styles.css (Prabhu's Figma frame 593:57906, Dec 30) */
+/* footer: its own dark colours (Prabhu, Dec 30); layout and sizes are in FOOTER in styles.css, the same in both themes */
+[data-theme=dark] .ft,[data-theme=dark] .ft .btm{background:#080d18}
+[data-theme=dark] .ft{box-shadow:inset 0 1px 0 #1c315a}
+[data-theme=dark] .ft :is(.about p,.tl){color:#bcc7dd}
+[data-theme=dark] .ft .tl:hover{color:#fff}
+[data-theme=dark] .ft .tag{background:#1c315a;color:#e1e6f0}
+[data-theme=dark] .ft-wm{opacity:.55}
+[data-theme=dark] .ft .btm{border-top-color:#1c315a}
+[data-theme=dark] .ft .btm::before{opacity:.7}
 [data-theme=dark] .totop{background:#0a1730}
 [data-theme=dark] .totop:hover{background:#12264c}
 

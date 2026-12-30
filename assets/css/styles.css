@@ -333,42 +333,37 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 .dist .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .dist .k{display:flex;gap:16px}.dist .k span{display:flex;gap:6px;align-items:center}.dist .k i{width:10px;height:10px;border-radius:50%}
 
-/* ===== FOOTER ===== (Figma 593:57906, Dec 30): navy panel left, teal panel right. The same colours and sizes in both themes and on every page.
-   --sp = where the panels meet: 1160 of 1728px; on wider windows both colours run on to the window edges */
-.ft{--sp:min(67.13%,50% + 296px);--pl:clamp(20px,6.95vw,120px);--pm:clamp(32px,3.7vw,64px);position:relative;background:linear-gradient(var(--ft-l),var(--ft-l)) 0 0/var(--sp) 100% no-repeat #14ccba;--ft-l:#050e37;--ft-ink:#fbfbfb;color:#eaeaea}
-.ft .wrap{display:grid;grid-template-columns:67.13% minmax(0,1fr);padding:0}
-.ft-l,.ft-r{display:flex;flex-direction:column;padding-block:80px 24px}
-.ft-l{justify-content:space-between;padding-inline:var(--pl) var(--pm)}
-.ft-r{position:relative;justify-content:space-between;gap:48px;padding-inline:var(--pm) var(--pl);background:#14ccba;color:#000}
-.ft-up{display:grid;grid-template-columns:minmax(0,400px) minmax(217px,max-content) max-content;gap:40px clamp(24px,3.7vw,64px)}
+/* ===== FOOTER ===== (Figma 609:3050, Dec 30): navy, large striped wordmark standing on the bottom bar, dots over it.
+   The same in both themes and on every page. The pictures are in assets/img/footer */
+.ft{position:relative;overflow:hidden;background:#050e37;color:#eaeaea}
+.ft>.wrap{padding-top:80px}
+.ft-up{display:grid;grid-template-columns:minmax(0,560fr) minmax(245px,288fr) minmax(190px,256fr) minmax(240px,384fr)}
 .ft .logo{fill:#fff;display:block;width:209px;height:49px;margin-bottom:-1px}
-.ft .about p{margin-top:24px;font-size:18px;line-height:28px;color:#eaeaea}
+.ft .about p{max-width:min(400px,100% - 32px);margin-top:24px;font-size:18px;line-height:28px;color:#eaeaea}
 .ft .tl{color:#eaeaea}.ft .tl:hover{color:#fff}.ft .tl:active{color:#98e3d7}
-.ft h3{font-size:14px;line-height:20px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--ft-ink);margin-bottom:16px}
+.ft h3{font-size:14px;line-height:20px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#14ccba;margin-bottom:16px}
 .ft ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start}
 .ft li{display:flex;align-items:center;gap:8px;height:32px;font-size:16px;line-height:24px;letter-spacing:-.02em;white-space:nowrap}
-.ft li a,.ft address,.ft-ct p a{position:relative;top:1px}
+.ft li a{position:relative;top:1px}
 .ft .tag{padding:0 8px;border-radius:999px;background:#bcc7dd;color:#001866;font-size:12px;line-height:20px;letter-spacing:0}
-.ft .btm{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;box-sizing:border-box;min-height:68px;padding-top:22px;border-top:1px solid #19377a;font-size:14px;line-height:20px;color:#778cb6}
-.ft-l .btm{margin-top:48px}
-.ft-r h3{color:#001866}
-.ft .ft-r .tl{color:#000;background-image:linear-gradient(#001866,#001866)}
-.ft-r :focus-visible{outline-color:#001866}
 .ft-co{display:flex;justify-content:space-between;gap:24px}
-.ft-r .btm{border-top-color:#0000004d}
-.ft .ft-r .btm .tl{color:#58595a}.ft .ft-r .btm .tl:hover{color:#001866}
-@media (min-width:1024px) and (max-width:1599px){          /* legal links may take two lines: both bottom bars keep one height, so their lines stay level */
- .ft .btm{align-content:flex-start;align-items:flex-start;gap:4px 16px;height:92px;padding-top:28px}
- .totop{--up:92px}
+.ft-wm{display:block;width:98.19%;height:auto;margin:clamp(40px,2.84vw,49px) auto 0}
+.ft .btm{position:relative;background:#050e37;border-top:1px solid #5670a266;font-size:14px;line-height:20px;color:#99aac9}
+.ft .btm::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% + 1px);height:max(172px,9.954vw);background:url(../img/footer/dots.svg) 50% 100%/max(1728px,100%) auto no-repeat;pointer-events:none}
+.ft .btm .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 24px;min-height:99px}
+.ft .btm nav{display:flex;flex-wrap:wrap;gap:0 24px}
+.ft .btm .tl{display:flex;align-items:center;min-height:44px;color:#bcc7dd}.ft .btm .tl:hover{color:#fff}
+@media (max-width:1199px){
+ .ft-up{grid-template-columns:repeat(3,auto);justify-content:space-between;gap:48px 24px}
+ .ft .about{grid-column:1/-1}.ft .about p{max-width:560px}
+ .ft-co{gap:clamp(24px,6vw,64px)}
 }
-@media (max-width:1399px){.ft-up{grid-template-columns:max-content max-content;justify-content:start;column-gap:clamp(32px,8vw,120px)}.ft .about{grid-column:1/-1;width:0;min-width:100%}.ft .about p{max-width:560px}}
-@media (min-width:1024px) and (max-width:1279px){.ft{--sp:62%}.ft .wrap{grid-template-columns:62% minmax(0,1fr)}}
-@media (max-width:1023px){
- .ft{background:var(--ft-l)}
- .ft .wrap{grid-template-columns:minmax(0,1fr)}
- .ft-l,.ft-r{padding-inline:var(--pl)}
- .ft-r{padding-top:56px}
+@media (max-width:767px){
+ .ft>.wrap{padding-top:64px}
+ .ft-up{grid-template-columns:repeat(2,auto);justify-content:start;column-gap:clamp(24px,10vw,72px)}
  .ft-co{justify-content:start;gap:clamp(48px,16vw,160px)}
+ .ft .btm .wrap{padding-block:20px}
+ .ft .btm::before{height:100px}
 }
 @media (max-width:480px){.ft-up{grid-template-columns:minmax(0,1fr)}}
 
@@ -484,5 +479,4 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 @container (max-width:319px){.qs-who{left:10px}.qs-t{font-size:12px}}
 @container (max-width:289px){.qs-who{left:8px}.qs-t{font-size:11px}}
 /* build-in when scrolled into view: pitches pop in, links draw, filter + results follow; halo breathes */
-@media (max-width:1023px){.totop{left:auto;right:var(--pl);top:-28px;bottom:auto}}
 .totop{display:none}   /* Prabhu, Dec 29: no back-to-top arrow. Delete this line to bring it back */

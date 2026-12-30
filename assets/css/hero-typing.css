@@ -67,7 +67,7 @@
 html:not([data-theme=dark]) .pl .glow{filter:drop-shadow(0 0 10px rgba(20,204,186,.6))}
 @media (prefers-reduced-motion:reduce){.pl .d{transition:none}}
 /* light colours of the section */
-html:not([data-theme=dark]) .peer{background:radial-gradient(var(--pw,35.76%) 61.7% at 76.04% 52.34%,#00024c 0%,#03113b 49.65%,#020a25 74.82%,#01030e 100%)}
+html:not([data-theme=dark]) .peer{background:radial-gradient(var(--pw,35.76%) 61.7% at 76.04% 52.34%,#00024c 0%,#03113b 49.65%,#030d31 74.82%,#030826 100%)}
 @media (max-width:1199px){.peer{--pw:420px}}
 html:not([data-theme=dark]) .peer .label{color:#14ccba}
 html:not([data-theme=dark]) .peer .h2{color:#fff}
@@ -77,10 +77,10 @@ html:not([data-theme=dark]) .peer .btn .ar{background:#001866;color:#fff}
 html:not([data-theme=dark]) .peer .btn:hover{background:#e6f8f5}
 html:not([data-theme=dark]) .peer .btn:active{background:#c0eee6}
 html:not([data-theme=dark]) .peer .btn:focus-visible{outline:2px solid #14ccba;outline-offset:3px;box-shadow:none}
-html:not([data-theme=dark]) .peer .dist{background:var(--dots),#070a16;box-shadow:inset 0 0 0 1px #222b3f;color:#98e3d7}
+html:not([data-theme=dark]) .peer .dist{background:var(--dots),#040d27;box-shadow:inset 0 0 0 1px #1e315b;color:#98e3d7}
 
-/* Get started on this page, both themes: Prabhu's Figma frame 593:52761 (Dec 29): two title lines, one button, no browser window */
-.fcta :is(.gs-dk,.btn.white,.fwin){display:none}
+/* Get started on this page, both themes: Prabhu's Figma frame 593:52761 (Dec 29): one button, no browser window. The last title line is shown again since Dec 30 (Prabhu's copy notes) */
+.fcta :is(.btn.white,.fwin){display:none}
 .fcta .fcard.fbox{padding-block:clamp(56px,4.63vw,80px)}
 .gs-nw{white-space:nowrap}
 
@@ -196,3 +196,87 @@ html:not([data-theme=dark]) #boardroom{--bt-plan:#e6f8f5;--bt-num:#000;--bt-txt:
  #boardroom .bt-c.l{top:calc(16*var(--u))}
  #boardroom .bt-c.r{top:calc(458*var(--u))}
 }
+
+/* Pre-assessment (Prabhu, Dec 30): copy and form left, one-minute stopwatch right, Figma 609:3147.
+   1 --u = 1 Figma pixel. Same sizes in both themes; the dark colours are ours, Figma has light only. */
+#assess{--u:calc(min(100vw,1728px)/1728);padding-block:calc(104*var(--u)) calc(112*var(--u));text-align:left}
+html:not([data-theme=dark]) #assess{background:#fff}
+#assess>.wrap{display:grid;grid-template-columns:max(calc(720*var(--u)),470px) minmax(0,calc(728*var(--u)));justify-content:space-between;align-items:center;column-gap:32px}
+#assess .copy{gap:clamp(20px,1.86vw,32px);justify-items:start;max-width:none;margin:0}
+#assess .label{line-height:20px}
+#assess .lead{max-width:680px}
+#assess form{max-width:none;margin:clamp(32px,2.78vw,48px) 0 0}
+#assess .sw{--m1:#99aac9;--m2:#778cb6;--m3:#bcc7dd;--dial:#fff;--five:#001866;--q1:#e1e6f0;--q2:#001866;--q3:#37548f;--on1:#001866;--gt:#fff;--hub:#000b3f;--sh:rgba(0,24,102,.16);
+ /* 80% of the Figma size (Prabhu, Dec 30), but never under 360px, or its labels are too small to read */
+ display:block;width:max(80%,min(100%,360px));height:auto;overflow:visible;margin-inline:auto;position:relative;left:calc(16*var(--u))}
+#assess .pa-t{padding-top:calc(13*var(--u))}
+html:not([data-theme=dark]) #assess .search>.i{color:#99aac9}
+[data-theme=dark] #assess .sw{--m1:#4a6596;--m2:#2f4a7d;--m3:#5d7ab0;--dial:#0f1522;--five:#86abdc;--q1:#24334f;--q2:#12326b;--on1:#fff;--gt:#4a5f88;--hub:#000;--sh:rgba(0,0,0,.45)}
+#assess .m1{fill:var(--m1)}#assess .m2{fill:var(--m2)}#assess .m3{fill:var(--m3)}
+#assess .rim{filter:drop-shadow(0 24px 24px var(--sh))}
+#assess .dial{fill:var(--dial)}#assess .hub{fill:var(--hub)}
+#assess :is(.tk,.hand,.gt,.ga,.gm){fill:none;stroke:#14ccba;stroke-width:4;stroke-linecap:round}
+#assess .five{stroke:var(--five)}
+#assess .hand{stroke-width:8;transform-origin:376px 404px}
+#assess :is(.q1,.q2,.q3,.q4){stroke-width:16;stroke-linejoin:round}
+#assess .q1{fill:var(--q1);stroke:var(--q1)}#assess .q2{fill:var(--q2);stroke:var(--q2)}#assess .q3{fill:var(--q3);stroke:var(--q3)}#assess .q4{fill:#14ccba;stroke:#14ccba}
+#assess :is(.gt,.ga){stroke-width:12}#assess .gt{stroke:var(--gt)}#assess .gm{stroke-width:3;stroke:var(--on1)}
+#assess .br{fill:#778cb6}#assess .te{fill:#14ccba}#assess .wh{fill:#fff}#assess .nv{fill:#001866}#assess .td{fill:#0da092}
+#assess .sw text{fill:#fff;text-anchor:middle;font-family:inherit}
+#assess .n{font-size:28px;font-weight:700;letter-spacing:-.2px}
+#assess .c{font-size:18px;font-weight:600}
+#assess .a text{fill:var(--on1)}#assess .e text{fill:#001866}
+@media (prefers-reduced-motion:no-preference){
+ #assess .sw.in .hand{animation:pa-turn 1.8s cubic-bezier(.45,0,.2,1) .3s backwards}
+ #assess .sw.in .ga{stroke-dasharray:120;animation:pa-draw 1.2s cubic-bezier(.2,.7,.2,1) .5s backwards}
+}
+@keyframes pa-turn{from{transform:rotate(-360deg)}}
+@keyframes pa-draw{from{stroke-dashoffset:120}}
+/* the labels are larger than in Figma, so they stay readable on the smaller watch */
+ #assess .a .pi{transform:translate(-4px,-16px)}#assess .b .pi{transform:translate(-14px,-16px)}
+ #assess :is(.d,.e) .pi{transform:translateY(-14px)}#assess :is(.d,.e) text{transform:translateY(-6px)}
+ #assess .a .c{transform:translate(-9px,3px)}#assess :is(.b .c){transform:translateY(3px)}#assess :is(.d,.e) .c{transform:translateY(-3px)}
+@media (max-width:1439px){#assess .n{font-size:30px}#assess .c{font-size:21px}#assess .o{font-size:28px}#assess .c.o{font-size:19px}}
+@media (max-width:1199px){#assess .search>.i{display:none}}
+@media (max-width:1023px){
+ #assess{padding-block:72px}
+ #assess>.wrap{grid-template-columns:minmax(0,1fr);row-gap:64px}
+ #assess form{margin-bottom:0}
+ #assess .sw{max-width:480px;width:100%;margin:0 auto;left:0}
+ #assess .search>.i{display:block}
+}
+@media (max-width:600px){
+ #assess .h2 br{display:none}
+ /* the watch runs a little wider than the text */
+ #assess .sw{width:calc(100% + 28px);margin-inline:-14px}
+ #assess .n{font-size:32px}#assess .c{font-size:22px}#assess .o{font-size:30px}#assess .c.o{font-size:20px}
+}
+
+/* Recommendations: the stairs at 80% of their size (Prabhu, Dec 30). Text goes down less, so it stays readable; phones keep the full-width steps */
+@media (min-width:601px){
+ .so{width:80%;justify-self:end}
+ .so-b{height:calc(.8*(var(--base) + var(--k)*var(--rise)));gap:8px;padding:clamp(16px,1.3vw,22px) clamp(13px,1.48vw,26px);border-radius:20px 0 0}
+ .s4 .so-b{border-radius:20px 20px 0 0;padding:clamp(14px,1.18vw,20px) clamp(11px,1.36vw,24px)}
+ .so-b b{font-size:clamp(28px,2.04vw,35px)}
+ .so-b strong{font-size:14px;line-height:20px}
+ .so-ok{right:clamp(13px,1.48vw,26px);top:clamp(19px,1.66vw,29px);width:26px;height:26px}
+ .so-pill{font-size:13px;line-height:18px;padding:3px 10px}
+}
+@media (min-width:1024px){.sign>.wrap{min-height:clamp(476px,34.4vw,594px)}}
+@media (min-width:601px) and (max-width:1023px){.so{justify-self:center}.so-ok{width:20px;height:20px;top:22px}}
+
+/* Get started from the updated Figma frame 617:3240 (Prabhu, Dec 30). Light: pale navy card, black title, navy button, and the frame's own larger dots.
+   Dark keeps its colours; sizes are the same in both */
+.fcta .fcard.fbox{gap:40px}
+html:not([data-theme=dark]) .fcta .fcard.fbox{background:radial-gradient(circle,rgba(255,255,255,.16) 3.7px,transparent 4.3px) 5.65px 8.65px/21.1px 21.1px,#e1e6f0}
+html:not([data-theme=dark]) .fbox .label{color:#001866}
+html:not([data-theme=dark]) .fbox .h2{color:#000}
+html:not([data-theme=dark]) .fcta .btn.teal{background:#001866;border-color:#001866;color:#f8fdfc}
+html:not([data-theme=dark]) .fcta .btn.teal .ar{background:#f8fdfc;color:#001866}
+html:not([data-theme=dark]) .fcta .btn.teal:hover{background:#19377a;border-color:#19377a}
+html:not([data-theme=dark]) .fcta .btn.teal:active{background:#000b3f;border-color:#000b3f}
+
+/* Hero subline: bigger and darker (Prabhu, Dec 30). 24px on a 1440px wide screen, near-black in light; dark keeps its light text colour */
+.hx .hx-sub{font-size:max(22px,calc(28.8*var(--u)));line-height:1.4}
+html:not([data-theme=dark]) .hx .hx-sub{color:var(--ink)}
+@media (max-width:1199px){.hx .hx-sub{font-size:clamp(19px,2.8vw,24px)}}
