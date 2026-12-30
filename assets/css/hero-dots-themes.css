@@ -23,7 +23,6 @@ html:not([data-theme=dark]) .hx{color-scheme:light;color:var(--ink);--navy-200:#
    Its centre and size, --gx, --gy and --gr, come from hero-dots-themes.js and follow the diagram on every screen size */
 html:not([data-theme=dark]) .hbg i{opacity:.7}
 html:not([data-theme=dark]) .hbg::after{content:"";position:absolute;inset:0;background:radial-gradient(circle calc(var(--gr,900px)*.66) at var(--gx,74.3%) var(--gy,49.2%),#fff 0%,rgba(255,255,255,.94) 45%,rgba(255,255,255,.6) 72%,rgba(255,255,255,0) 100%)}
-html:not([data-theme=dark]) .hx-tag{border-color:rgba(188,199,221,.6);color:var(--navy-800)}
 html:not([data-theme=dark]) :is(.hx-sub,.hx-points){color:var(--n7)}
 html:not([data-theme=dark]) :is(.hx-note,.hx-card small){color:var(--n6)}
 html:not([data-theme=dark]) .hx-msg{color:var(--ink)}

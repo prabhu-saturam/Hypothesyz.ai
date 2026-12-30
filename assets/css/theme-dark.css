@@ -28,14 +28,6 @@
 /* panels that are already dark in the light theme keep their own colours */
 [data-theme=dark] :is(.b2,.dist,.rad.us,.cov,.fcard){--navy-50:#f3f5f9;--navy-100:#e1e6f0;--navy-200:#bcc7dd;--teal-100:#e6f8f5;--teal-700:#07766b;--teal-800:#034f47}
 [data-theme=dark] :is(.b2,.dist,.rad.us){background:var(--dots),radial-gradient(60% 60% at 50% 50%,#0a2150 0%,#070c18 100%);box-shadow:inset 0 0 0 1px var(--raised),var(--shadow)}
-/* inside those panels: black tiles with a dark blue edge */
-[data-theme=dark] .b2-p.kept{background:var(--teal-300)}
-[data-theme=dark] .b2-p.park{background:#182640}
-[data-theme=dark] :is(.b2-f,.b2-top){background:#060a13}
-[data-theme=dark] .b2-top{border-color:#25407a}
-[data-theme=dark] .b2-qw{background:#0a2630;border-color:#1a5f68}
-[data-theme=dark] .b2-qw b{color:#fff}
-[data-theme=dark] .b2-qw>span:last-child{color:#c4c9d6}
 
 /* ===== Buttons and links: teal button, black text ===== */
 [data-theme=dark] .btn{background:var(--teal-500);border-color:var(--teal-500);color:var(--bg)}
@@ -60,28 +52,13 @@
 [data-theme=dark] .mnav .btn:hover{background:var(--teal-400)}
 
 /* ===== Hero ===== */
-[data-theme=dark] .hero.hc{background:
- linear-gradient(180deg,rgba(4,6,10,0) calc(100% - 276px),var(--bg) 100%),
- radial-gradient(650px 760px at 0 0,rgba(4,6,10,.8),rgba(4,6,10,0) 100%),
- radial-gradient(650px 760px at 100% 0,rgba(4,6,10,.8),rgba(4,6,10,0) 100%),
- radial-gradient(79.9% 79.9% at 50% 50%,#05080e 4%,#060b15 47%,#08152e 72%,var(--bg) 100%)}
 [data-theme=dark] .hbg .g1{background:radial-gradient(closest-side,rgba(20,204,186,.17),rgba(20,204,186,0))}
 [data-theme=dark] .hbg .g2{background:radial-gradient(closest-side,rgba(20,78,170,.34),rgba(20,78,170,0))}
 [data-theme=dark] .hbg .g3{background:radial-gradient(closest-side,rgba(20,78,170,.26),rgba(20,78,170,0))}
 /* small screens: the glows cover more of the hero, so they are softer */
 @media (max-width:1023px){[data-theme=dark] .hbg{opacity:.7}}
-[data-theme=dark] .hv::before{background:radial-gradient(closest-side,rgba(4,6,10,.7) 0%,rgba(4,6,10,.62) 55%,rgba(4,6,10,.3) 78%,rgba(4,6,10,0) 100%)}
-[data-theme=dark] .hc .tag{background:var(--tint);border-color:rgba(105,216,200,.35);color:#c0eee6}
 [data-theme=dark] .search{background:var(--surface);box-shadow:0 8px 16px rgba(0,0,0,.35)}
 [data-theme=dark] .search:focus-within{box-shadow:0 0 0 4px rgba(20,204,186,.25),0 8px 16px rgba(0,0,0,.35)}
-[data-theme=dark] .hv-ai{background:radial-gradient(closest-side,rgba(15,21,34,.86),rgba(15,21,34,.97))}
-[data-theme=dark] .ai-spark :is(#aiSpG0,#aiSpG1) stop:first-child{stop-color:#fff}
-[data-theme=dark] .hv-c{background:rgba(15,21,34,.96);box-shadow:0 0 0 1px var(--navy-200),0 16px 32px rgba(0,0,0,.45)}
-[data-theme=dark] .hv-c .av span{box-shadow:0 0 0 3px var(--surface)}
-[data-theme=dark] .hv-c .av .t{background:#c0eee6}
-/* readiness ring: same drawing as hero-c/gauge.svg with a dark track */
-[data-theme=dark] .hv-c .gauge{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%23243049' stroke-width='4.16'/%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%2314CCBA' stroke-width='4.16' stroke-linecap='round' pathLength='100' stroke-dasharray='72 100' transform='rotate(-90 36 36)'/%3E%3Ccircle cx='21.94' cy='55.35' r='8' fill='%2314CCBA'/%3E%3Ccircle cx='21.94' cy='55.35' r='6' fill='%230f1522'/%3E%3Ccircle cx='21.94' cy='55.35' r='3' fill='%2314CCBA'/%3E%3C/svg%3E")}
-[data-theme=dark] .ms-m{background:rgba(4,6,10,.6)}
 
 /* ===== Sections and cards ===== */
 [data-theme=dark] main>.band{background:var(--bg)}
@@ -102,18 +79,6 @@
  --bt-pitch:#1c2f56;--bt-line:#5a72a3;--bt-link:#5a72a3;
  --bt-plan:#060a13;--bt-plan-edge:#25407a;--bt-num:#fff;--bt-txt:#c4c9d6;--bt-mark:#173a7c}
 
-/* how it works */
-[data-theme=dark] .hiw{
- --hiw-bg:var(--bg);--hiw-rim:#243049;--hiw-face:#0b101a;--hiw-tick:#3b4b6c;--hiw-tick-major:#cdd5e6;
- --hiw-logo:#243049;--hiw-mk-on:#173a7c;--hiw-mk:#1a2336;--hiw-mk-icon-on:#14ccba;--hiw-mk-icon:#86abdc;
- --hiw-no-on:#5fdccd;--hiw-no:#86abdc;
- --hiw-card-1:#0f1522;--hiw-card-2:#0a2630;--hiw-card-3:#0a1a3e;
- --hiw-pub-1:#cdd5e6;--hiw-pub-2:#cdd5e6;--hiw-pub-3:#cdd5e6;
- --hiw-led-1:#0f1522;--hiw-led-2:#14ccba;--hiw-led-3:#14ccba;
- --hiw-led-line-1:#5a72a3;--hiw-led-line-2:#14ccba;--hiw-led-line-3:#14ccba;
- --hiw-stat:#182133;--hiw-stat-line:#2c3a57;--hiw-stat-shadow:#0009;
- --hiw-tile:#243049;--hiw-icon:#cdd5e6;--hiw-text:#fff;--hiw-tile-2:#cdd5e6;--hiw-icon-2:#001866;--hiw-tile-3:#173a7c;--hiw-icon-3:#fff;--hiw-bolt-icon:#001866;--hiw-hub-icon:#001866}
-
 /* the solution: the diagram column has the section's own background, with a soft blue light behind the diagram (Prabhu, Dec 27) */
 [data-theme=dark] .solr{background:var(--bg)}
 [data-theme=dark] .solr::before{background:radial-gradient(min(50cqw,var(--cx)) 50% at var(--cx) 50%,#0a2150 0,#081733 40%,#060c1a 72%,var(--bg) 100%)}
@@ -125,10 +90,6 @@
 [data-theme=dark] .min{background:var(--fill)}
 [data-theme=dark] .sign{--so-1:#1a2336;--so-2:#1d3560;--so-3:#1f4a94;--so-4:#07181c;--so-t1:#fff;--so-t4:var(--teal-700);--so-dash:var(--teal-600);--so-a:var(--soft);--so-b:#5670a2;--so-c:#99aac9;--so-ink:#000;--so-pill:var(--tint);--so-pill-t:var(--teal-800);--so-ok1:var(--teal-500);--so-ok1t:#000}
 [data-theme=dark] .so-ok path{stroke:#000}
-
-/* report */
-[data-theme=dark] .cov{background:var(--dots),radial-gradient(50% 50% at 50% 50%,rgba(52,110,200,.38),rgba(52,110,200,0) 100%) #0a1a3e;box-shadow:inset 0 0 0 1px #25407a,var(--shadow)}
-[data-theme=dark] .chp{background:rgba(26,35,54,.82)}
 
 /* pre-assessment */
 [data-theme=dark] .pre form label{color:#fff}
@@ -145,17 +106,7 @@
 [data-theme=dark] .fcard.fbox{--c0:#0e2c66;--c1:#0b2150;--c2:#091733;--c3:#080f20;--c4:#070c18;--fd:#070c18}
 [data-theme=dark] .fcard.fbox::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--fc-navy,var(--raised));pointer-events:none}      /* the edge, drawn over the window */
 [data-theme=dark] .fwin{--w-bar:#243049;--w-dt:#4a5c80;--w-ad:#141c2c;--w-cv:#0b101a;--w-k:#34435f;--w-t:#141c2c;--w-tl:#2c3a57;--w-b:#2c3a57;--w-h:#4a5c80;--w-on:#243049;--w-onk:#5a6d94;--w-onb:#3b4b6c;--w-onh:#7d92bb;--w-lg:#fff;background:#ffffff1a}
-/* footer: both panels use the page's dark colours; the right one is the darker of the two, with the same soft blue light as The solution (Prabhu, Dec 27) */
-[data-theme=dark] .ft-r{background:radial-gradient(50% 50% at 50% 50%,#081733 0,#060c1a 60%,var(--bg) 100%)}
-[data-theme=dark] .ft-r .btm{border-top-color:var(--line)}
-[data-theme=dark] footer.ft{border-top:1px solid var(--line)}      /* Prabhu, Dec 27 */
-@media (min-width:1024px){[data-theme=dark] .ft{background-color:var(--bg)}}
-[data-theme=dark] .ft{--ft-l:var(--bg-2);--ft-ink:#fff}
-[data-theme=dark] .ft .about p{color:var(--n7)}
-[data-theme=dark] .ft-l .btm{border-top-color:var(--line)}
-[data-theme=dark] .ft .tag{background:var(--raised);color:#fff}
-[data-theme=dark] .soc a{background:var(--raised);color:#fff}
-[data-theme=dark] .soc a:hover{background:var(--teal-500);color:#001866}
+/* the footer is the same in both themes, see FOOTER in styles.css (Prabhu's Figma frame 593:57906, Dec 30) */
 [data-theme=dark] .totop{background:#0a1730}
 [data-theme=dark] .totop:hover{background:#12264c}
 

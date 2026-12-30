@@ -50,7 +50,6 @@
 .bt-g strong{font-size:max(15px,calc(24*var(--u)));line-height:1.334;font-weight:700;letter-spacing:-.2px}
 .bt-g b{font-size:max(22px,calc(36*var(--u)));line-height:1.222;font-weight:700;letter-spacing:-.6px;font-variant-numeric:tabular-nums}
 .bt-g small{font-size:max(12px,calc(14*var(--u)));line-height:1.43;font-weight:600;color:var(--bt-txt)}
-#boardroom .cap{margin-top:12px;font-size:14px;line-height:20px;text-align:center}
 
 /* small laptops: the plan card is a little wider, because its text stops shrinking */
 @container (max-width:1180px){.bt-plan{left:calc(334*var(--u));width:calc(820*var(--u));padding-inline:calc(28*var(--u))}}

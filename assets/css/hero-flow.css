@@ -6,54 +6,6 @@
 @media (min-width:1024px){:root{--k:.84}@supports (width:calc(1px*tan(atan2(1px,1px)))){:root{--k:min(1,tan(atan2(100vw,1728px)))}}}
 .hd :is(.tag,.btn,.points),.hdr .btn{font-family:Figtree,"Plus Jakarta Sans",system-ui,sans-serif}
 
-/* ===== Background and dots ===== */
-.hero.hd{--flow-dot:#778cb6;--flow-teal:#0da092;--flow-alpha:.6;
- background:radial-gradient(circle var(--gr,900px) at var(--gx,74%) var(--gy,468px),#cfdff7 0%,#e7f0fc 45%,#fff 100%)}
-.hd-flow{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
-.hd-flow.on{opacity:1}
-.hd .hv::before{display:none}
-
-/* ===== Layout ===== */
-@media (min-width:1024px){
- .hero.hd{padding:max(128px,calc(164px*var(--k))) 0 calc(148px*var(--k))}
- .hd .hc-grid{grid-template-columns:minmax(0,1fr) calc(648px*var(--k));column-gap:calc(40px*var(--k));row-gap:0;padding-top:0}
- .hd .hv{--s:var(--k);height:calc(640px*var(--k))}
- .hd .h1{margin-top:0;font-size:calc(72px*var(--k));line-height:calc(88/72);letter-spacing:calc(-1px*var(--k))}
- .hd .rot{height:calc(104em/72);margin-top:calc(8em/72);font-size:1em}
- .hd .rot .rotc>span{top:0;line-height:calc(88/72)}
- .hd .sub{margin-top:calc(48px*var(--k))}
- .hd .hc-copy{grid-column:1;grid-row:1}.hd .hv{grid-column:2;grid-row:1}
- .hd .snote{grid-column:2;grid-row:1;align-self:end;justify-self:end}
-}
-/* globe at its Figma size (366px sphere); the motion is the current globe's */
-.hv.ax .hv-g,.hd .hv.ax .hv-g{--gs:1}
-.hd .tag{display:block;width:fit-content;padding:3px 11px;line-height:20px}
-.hd .sub{font-size:20px;line-height:32px}
-.hd .search{height:64px;max-width:538px;padding:6px 7px 6px 20px;gap:8px;border-width:0}
-.hd .search:focus-within{box-shadow:0 0 0 2px var(--teal-500),0 0 0 6px rgba(20,204,186,.25),0 8px 16px rgba(0,24,102,.08)}
-.hd .search>svg{width:22px;height:22px}
-.hd .search input{font-weight:600}
-.hd .search .btn{height:52px;min-height:52px;padding:0 8px 0 24px;border:0}
-.hd .msg:empty{display:none}
-.hd .points{margin-top:24px}
-.hd .hv-c :is(b,small){white-space:nowrap}
-.hd .hv-c.c2{text-align:center}
-@media (max-width:1023px){
- .hero.hd{padding-bottom:40px}
- .hd .tag{margin-inline:auto}
- .hd .h1{margin-top:12px}.hd .hc-br{display:inline}
- .hd .sub{text-wrap:balance}
- .hd .hv{margin-top:32px}
- .hd .hc-grid{row-gap:8px}
-}
-@media (max-width:767px){
- .hd .search{height:auto;padding:8px}
- .hd .search input{height:44px}
- .hd .sub{font-size:18px;line-height:28px}
-}
-/* small phones: the three points stay readable under each other */
-@media (max-width:600px){.hd .points{gap:10px 20px}}
-
 /* ===== Header (Figma 521:15224) ===== */
 @media (min-width:1440px){.hdr .nav a{padding:0 20px}}
 .hdr .cta .btn{border:0;min-height:48px;padding:8px 8px 8px 24px}
@@ -63,33 +15,9 @@
 /* ===== Dark theme: layout and details from Figma, background colours from the page's own dark theme (Prabhu, Dec 25):
    near-black --bg, --bg-2 and the dark blues of theme-dark.css instead of the Figma blue ===== */
 [data-theme=dark]{--globe-left:#14ccba;--globe-mid:#99aac9;--globe-right:#ffffff;--globe-far:#5670a2;--globe-link:#14ccba;--globe-node:#04060a}   /* six digits: the globe script reads them as #rrggbb */
-[data-theme=dark] .hero.hd{--flow-dot:#99aac9;--flow-teal:#14ccba;--flow-alpha:.42;
- background:linear-gradient(180deg,rgba(4,6,10,0) calc(100% - 240px),var(--bg) 100%),
-  radial-gradient(circle var(--gr,900px) at var(--gx,74%) var(--gy,468px),#0a1a3e 0%,#08152e 26%,var(--bg-2) 62%,var(--bg) 100%)}
-[data-theme=dark] .g3d-ring{stroke:#98e3d7;stroke-opacity:.9}
 [data-theme=dark] .hdr:not(.stuck) .nav a:not([aria-current]){color:#bcc7dd}
 [data-theme=dark] .hdr:not(.stuck) .nav a:hover{color:#fff}
 [data-theme=dark] .hdr:not(.stuck) .nav a[aria-current]{background:var(--raised);box-shadow:inset 0 0 0 1px var(--line),0 1px 2px rgba(0,0,0,.08)}
 [data-theme=dark] .hdr .cta .btn{background:#fff;border-color:#fff;color:#000}
 [data-theme=dark] .hdr .cta .btn .ar{background:#001866;color:#fff}
 [data-theme=dark] .hdr .cta .btn:hover{background:#e1e6f0;border-color:#e1e6f0}
-[data-theme=dark] .hd .tag{background:var(--bg);border-color:rgba(188,199,221,.2);color:#7f9f9c}
-[data-theme=dark] .hd :is(.sub,.points,.snote){color:#bcc7dd}
-[data-theme=dark] .hd .search{background:#fff;box-shadow:0 8px 16px rgba(0,24,102,.08)}
-[data-theme=dark] .hd .search:focus-within{box-shadow:0 0 0 2px var(--teal-500),0 0 0 6px rgba(20,204,186,.3)}
-[data-theme=dark] .hd .search input{color:#18181a;color-scheme:light}
-[data-theme=dark] .hd .search input::placeholder{color:#58595a}
-[data-theme=dark] .hd .search>svg{color:#bcc7dd}
-[data-theme=dark] .hd .search .btn{background:#000b3f;color:#fff}
-[data-theme=dark] .hd .search .btn .ar{background:#fff;color:#001866}
-[data-theme=dark] .hd .search .btn:hover{background:#19377a}
-[data-theme=dark] .hd .hv-ai{background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,.96));color:#000;box-shadow:none}
-[data-theme=dark] .hd .ai-spark :is(#aiSpG0,#aiSpG1) stop:first-child{stop-color:#001866}
-[data-theme=dark] .hd .hv-c{background:rgba(15,21,34,.96);box-shadow:inset 0 0 0 1px var(--line-2),0 16px 32px rgba(0,0,0,.45)}
-[data-theme=dark] .hd .hv-c b{color:#fff}
-[data-theme=dark] .hd .hv-c small{color:#bcbcbc}
-[data-theme=dark] .hd .hv-c .av span{background:#243049;box-shadow:inset 0 0 0 2px var(--surface)}
-[data-theme=dark] .hd .hv-c .gauge{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72' fill='none'%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%23243049' stroke-width='4.16'/%3E%3Ccircle cx='36' cy='36' r='23.92' stroke='%2314CCBA' stroke-width='4.16' stroke-linecap='round' pathLength='100' stroke-dasharray='72 100' transform='rotate(-90 36 36)'/%3E%3Ccircle cx='21' cy='54' r='9' fill='%2314CCBA'/%3E%3Ccircle cx='21' cy='54' r='7.6' fill='%23fff'/%3E%3Ccircle cx='21' cy='54' r='3' fill='%2314CCBA'/%3E%3C/svg%3E")}
-[data-theme=dark] .hd .av span:nth-child(1) img{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke='%2398e3d7'%3E%3Cpath d='M6 3H13.8L18.6 7.8V21H6V3Z' stroke-linejoin='round'/%3E%3Cpath d='M13.8 3V7.8H18.6' stroke-linejoin='round'/%3E%3Cpath d='M9 12.6H15M9 16.2H15' stroke-linecap='round'/%3E%3C/svg%3E")}
-[data-theme=dark] .hd .av span:nth-child(2) img{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke='%2379a0e6'%3E%3Cpath d='M12 3C13.6569 3 15 4.34315 15 6V10.8C15 12.4569 13.6569 13.8 12 13.8C10.3431 13.8 9 12.4569 9 10.8V6C9 4.34315 10.3431 3 12 3Z'/%3E%3Cpath d='M5.4 11.4C5.4 15 8.4 18 12 18M12 18C15.6 18 18.6 15 18.6 11.4M12 18V21' stroke-linecap='round'/%3E%3C/svg%3E")}
-[data-theme=dark] .hd .av span:nth-child(3) img{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke-width='2' stroke='%2398e3d7'%3E%3Cpath d='M15.84 8.4C15.84 10.5208 14.1208 12.24 12 12.24C9.87923 12.24 8.16 10.5208 8.16 8.4C8.16 6.27923 9.87923 4.56 12 4.56C14.1208 4.56 15.84 6.27923 15.84 8.4Z'/%3E%3Cpath d='M4.8 20.4C5.76 16.8 8.64 15 12 15C15.36 15 18.24 16.8 19.2 20.4' stroke-linecap='round'/%3E%3C/svg%3E")}

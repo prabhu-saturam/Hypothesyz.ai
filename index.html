@@ -3,28 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hypothesyz.ai landing page, dots hero, cards without shadows</title>
+<title>Hypothesyz.ai landing page, typewriter headline</title>
 <meta name="claude:search" content="Responsive landing page prototype for Hypothesyz.ai, an AI readiness assessment tool for large enterprises. Scroll through a hero with a company-name search, the boardroom question, stakeholder assessment, the solution, recommendations, report, evidence, peer benchmark, pre-assessment and footer. Clean white, navy and teal SaaS styling with animated diagrams.">
 <!-- Hero: Figma "Hero · Dots form the phrase" (530:899 and the six frames after it), hero-dots.css (layout), hero-dots-themes.css (colours) and hero-dots-themes.js; its classes start with hx-.
      The header, everything below the hero and the footer are the same as in Landing-Page-New-Hero.html.
-     Opens in the light theme: background of Landing-Page.html's hero in light, Figma blue hero in dark. This page keeps its own theme choice. -->
+     Opens in the light theme: background of Landing-Page.html's hero in light, Figma blue hero in dark. 
+     Version of index.html in which the rotating phrases of the headline are typed letter by letter: hero-typing.css and hero-typing.js. Everything else is the same. -->
 <script>try{if(localStorage.getItem('hypothesyz-theme-flat-cards')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
-<link rel="stylesheet" href="assets/css/styles.css?v=175">
-<link rel="stylesheet" href="assets/css/hero-c.css?v=175">
-<link rel="stylesheet" href="assets/css/hero-c-anime.css?v=175">
-<link rel="stylesheet" href="assets/css/hero-c-anime-plus.css?v=175">
+<link rel="stylesheet" href="assets/css/styles.css?v=209">
+<link rel="stylesheet" href="assets/css/hero-c.css?v=209">
+<link rel="stylesheet" href="assets/css/hero-c-anime-plus.css?v=209">
 <link rel="stylesheet" href="assets/css/alternating.css?v=175">
-<link rel="stylesheet" href="assets/css/boardroom-table.css?v=175">
+<link rel="stylesheet" href="assets/css/boardroom-table.css?v=209">
 <link rel="stylesheet" href="assets/css/theme-switch.css?v=175">
-<link rel="stylesheet" href="assets/css/theme-dark.css?v=175">
-<link rel="stylesheet" href="assets/css/hero-flow.css?v=175">
-<link rel="stylesheet" href="assets/css/hero-dots.css?v=175">
-<link rel="stylesheet" href="assets/css/hero-dots-themes.css?v=175">
-<link rel="stylesheet" href="assets/css/flat-cards.css?v=175">
+<link rel="stylesheet" href="assets/css/theme-dark.css?v=209">
+<link rel="stylesheet" href="assets/css/hero-flow.css?v=209">
+<link rel="stylesheet" href="assets/css/hero-dots.css?v=209">
+<link rel="stylesheet" href="assets/css/hero-dots-themes.css?v=209">
+<link rel="stylesheet" href="assets/css/flat-cards.css?v=209">
+<link rel="stylesheet" href="assets/css/hero-typing.css?v=209">
 </head>
 <body>
 <a href="#main" class="sr skip">Skip to content</a>
-<script src="assets/js/icons.js?v=175"></script>
+<script src="assets/js/icons.js?v=209"></script>
 
 <!-- ===================== HEADER ===================== -->
 <header class="hdr" id="hdr">
@@ -32,10 +33,10 @@
   <a class="pill brand" href="#top" aria-label="Hypothesyz.ai home"><svg class="logo" viewBox="0 0 209 49" aria-hidden="true"><use href="#logo"/></svg></a>
   <span class="sp" aria-hidden="true"></span>
   <nav class="pill nav" aria-label="Main">
-   <a href="#top" data-spy="top" aria-current="page">Product</a>
-   <a href="#evidence" data-spy="evidence">Evidence</a>
-   <a href="#report" data-spy="report">The report</a>
-   <a href="#company" data-spy="company">Company</a>
+   <a href="#top" data-spy="top" data-t="Product" aria-current="page">Product</a>
+   <a href="#evidence" data-spy="evidence" data-t="Evidence">Evidence</a>
+   <a href="#report" data-spy="report" data-t="The report">The report</a>
+   <a href="#company" data-spy="company" data-t="Company">Company</a>
   </nav>
   <span class="sp d" aria-hidden="true"></span>
   <div class="pill cta"><a class="btn" href="#assess">Get Free Assessment<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a></div>
@@ -60,7 +61,7 @@
 
  <div class="hx-stage">
   <div class="hx-copy">
-   <p class="hx-tag hx-in">AI readiness assessment for large enterprises</p>
+   <p class="label hx-eye hx-in">AI readiness assessment for large enterprises</p>
    <h1>
     <span class="sr">Lead the AI journey with a disruption roadmap, a phased timeline, a defensible budget, ROI-ranked use cases, the right tech stack, vetted tools and a right-sized team.</span>
     <span class="hx-line hx-in" style="--d:.1s" aria-hidden="true">Lead the AI <br>Journey with</span>
@@ -82,7 +83,6 @@
   </div>
   <!-- the diagram's place on tablet and phone; on desktop it uses the whole stage -->
   <div class="hx-viz" role="img" aria-label="Illustrative sample: 72% readiness, a quick win that cuts exceptions 25%, and 3 sources behind the AI plan"></div>
-  <p class="hx-note">* Illustrative sample · not real client data</p>
  </div>
 
  <div class="hx-cards" aria-hidden="true">
@@ -119,7 +119,6 @@
      </div>
    </div>
   </div>
-  <p class="cap">Sample ranking · illustrative retailer</p>
  </div>
 </section>
 
@@ -132,7 +131,7 @@
    <p class="lead rv" style="--d:.12s">A consulting firm takes months and a large fee. A general AI chatbot only knows the web. Hypothesyz.ai reads the public record first, then adds what only your own leaders know.</p>
   </div>
   <div class="gap3" data-play id="gap3"></div>
-  <p class="cap" style="margin-top:16px">Illustrative comparison · bigger shape is better</p>
+  <p class="cap" style="margin-top:16px">Bigger shape is better</p>
  </div>
 </section>
 
@@ -193,15 +192,18 @@
 <!-- ===================== POST-ASSESSMENT REPORT ===================== -->
 <section class="band" id="report">
  <div class="wrap split">
-  <div class="rpt" data-play aria-label="The board report includes an executive summary, business, tech and data, roadmap, team and sources cited">
-   <div class="pg a"></div><div class="pg b"></div>
-   <div class="cov"><div><h3>Board<br>report</h3><div class="sk"></div><div class="sk" style="width:168px"></div><div class="sk" style="width:120px"></div></div><span class="roi">Ranked by ROI</span></div>
-   <div class="chp L" style="top:18%;--d:.3s"><span><svg class="i"><use href="#doc"/></svg></span>Executive summary</div>
-   <div class="chp L" style="top:40.6%;--d:.4s"><span><svg class="i"><use href="#layers"/></svg></span>Business</div>
-   <div class="chp L" style="top:63.1%;--d:.5s"><span><svg class="i"><use href="#db"/></svg></span>Tech &amp; data</div>
-   <div class="chp R" style="top:18%;--d:.35s"><span><svg class="i"><use href="#map"/></svg></span>Roadmap</div>
-   <div class="chp R" style="top:40.6%;--d:.45s"><span><svg class="i"><use href="#users"/></svg></span>Team</div>
-   <div class="chp R" style="top:63.1%;--d:.55s"><span><svg class="i"><use href="#link"/></svg></span>Sources cited</div>
+  <div class="rb-w">
+  <div class="rb" data-play role="img" aria-label="The board report, a bound book with loose papers behind it. It includes an executive summary, business, tech and data, roadmap, team and sources cited, with use cases ranked by ROI">
+   <div class="rb-p a"></div><div class="rb-p b"></div>
+   <div class="rb-bk"></div><i class="rb-pg" style="--w:361;--h:477"></i><i class="rb-pg" style="--w:356;--h:472"></i><i class="rb-pg" style="--w:352;--h:468"></i><i class="rb-pg" style="--w:347;--h:463"></i><i class="rb-pg" style="--w:343;--h:459"></i><i class="rb-pg" style="--w:338;--h:454"></i><i class="rb-rib"></i>
+   <div class="rb-cv"><h3>Board<br>report</h3><i style="--w:200"></i><i style="--w:168"></i><i style="--w:120"></i><b>Ranked by ROI</b></div>
+   <div class="rb-c L" style="--x:145;--y:87;--d:.3s"><span><svg class="i"><use href="#doc"/></svg></span>Executive summary</div>
+   <div class="rb-c L" style="--x:143;--y:195;--d:.4s"><span><svg class="i"><use href="#layers"/></svg></span>Business</div>
+   <div class="rb-c L" style="--x:143;--y:303;--d:.5s"><span><svg class="i"><use href="#db"/></svg></span>Tech &amp; data</div>
+   <div class="rb-c R" style="--x:379;--y:87;--d:.35s"><span><svg class="i"><use href="#map"/></svg></span>Roadmap</div>
+   <div class="rb-c R" style="--x:379;--y:195;--d:.45s"><span><svg class="i"><use href="#users"/></svg></span>Team</div>
+   <div class="rb-c R" style="--x:379;--y:303;--d:.55s"><span><svg class="i"><use href="#link"/></svg></span>Sources cited</div>
+  </div>
   </div>
   <div class="copy">
    <p class="label rv">Post-assessment report</p>
@@ -257,9 +259,8 @@
   </div>
   <div class="dist rv" data-play role="img" aria-label="Sample distribution of AI Maturity across anonymized peers. Your company sits at level 3.1 of 5, with about four in ten peers ahead.">
    <div class="row"><span>AI Maturity level</span><span class="k"><span><i style="background:#778cb6"></i>Peers behind</span><span><i style="background:#98e3d7"></i>Peers ahead</span></span></div>
-   <svg id="plot" aria-hidden="true"></svg>
+   <svg class="pl" aria-hidden="true"></svg>
   </div>
-  <p class="cap" style="margin-top:12px">Illustrative preview</p>
  </div>
 </section>
 
@@ -294,7 +295,7 @@
   <div class="fcard fbox rv">
    <div class="fhd">
     <p class="label">Get started</p>
-    <h2 class="h2">No consulting army. No lost quarters.<br> No six-figure fee.<br> A complete AI roadmap in a few clicks.</h2>
+    <h2 class="h2">No consulting army. No lost quarters.<br> No <span class="gs-nw">six-figure</span> fee.<span class="gs-dk"><br> A complete AI roadmap in a few clicks.</span></h2>
    </div>
    <div class="fbtns">
     <a class="btn teal" href="#assess">Start With Your Company Name<span class="ar"><svg class="i"><use href="#arrow"/></svg></span></a>
@@ -310,12 +311,7 @@
    <div class="ft-up">
     <div class="about rv"><svg class="logo" viewBox="0 0 209 49" role="img" aria-label="Hypothesyz.ai"><use href="#logo"/></svg><p>Hypothesyz.ai tells leadership where the business stands on AI, which use cases to fund first, and what it will take to deliver them.</p></div>
     <div class="rv" style="--d:.08s"><h3>Product</h3><ul><li><a class="tl" href="#assess">Pre-assessment</a></li><li><a class="tl" href="#stakeholders">Assessment</a></li><li><a class="tl" href="#report">Post-assessment report</a></li><li><a class="tl" href="#peer-benchmark">Peer benchmark</a><span class="tag">Coming next</span></li><li><a class="tl" href="#report">Sample report</a></li></ul></div>
-    <div class="rv" style="--d:.16s"><h3>Resources</h3><ul><li><a class="tl" href="#company">Blog</a></li><li><a class="tl" href="#evidence">Evidence and sources</a></li></ul></div>
-   </div>
-   <div class="ft-ct rv" style="--d:.24s">
-    <p>Ring us directly<a href="tel:+15103129424">+1 510 312 9424</a></p>
-    <p>Drop a line<a href="mailto:getassessment@hypothesyz.ai">getassessment@Hypothesyz.ai</a></p>
-    <div class="soc"><a href="#company" aria-label="LinkedIn"><svg class="in" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M6 7.5H3.33333V16.6667H6V7.5Z"/><path d="M4.66667 6.25C5.54112 6.25 6.25 5.54112 6.25 4.66667C6.25 3.79222 5.54112 3.08333 4.66667 3.08333C3.79222 3.08333 3.08333 3.79222 3.08333 4.66667C3.08333 5.54112 3.79222 6.25 4.66667 6.25Z"/><path d="M8.33333 7.5H10.9167V8.83333C11.4167 8 12.4167 7.33333 13.75 7.33333C15.9167 7.33333 16.6667 8.75 16.6667 11V16.6667H14V11.5833C14 10.4167 13.6667 9.58333 12.5833 9.58333C11.4167 9.58333 10.9167 10.4167 10.9167 11.6667V16.6667H8.33333V7.5Z"/></svg></a><a href="#company" aria-label="X"><svg class="x" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M4.16667 3.75L15.8333 16.25M15.8333 3.75L4.16667 16.25"/></svg></a><a href="#company" aria-label="Facebook"><svg class="fb" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M11.25 16.6667V10.8333H13.25L13.5833 8.5H11.25V7.08333C11.25 6.41667 11.5 5.91667 12.4167 5.91667H13.6667V3.83333C13.4167 3.83333 12.6667 3.75 11.8333 3.75C10 3.75 8.83333 4.83333 8.83333 6.83333V8.5H6.83333V10.8333H8.83333V16.6667H11.25Z"/></svg></a></div>
+    <div class="rv" style="--d:.16s"><h3>Resources</h3><ul><li><a class="tl" href="#company">Blog</a></li><li><a class="tl" href="#company">How it works</a></li><li><a class="tl" href="#evidence">Evidence and sources</a></li></ul></div>
    </div>
    <div class="btm"><span>© 2026 Saturam. All rights reserved.</span></div>
   </div>
@@ -324,8 +320,6 @@
    <div class="rv" style="--d:.24s">
     <h3>Company</h3>
     <div class="ft-co"><ul><li><a class="tl" href="#company">ROIzer™</a></li><li><a class="tl" href="#company">Qualdo™</a></li><li><a class="tl" href="#company">Piperr™</a></li></ul><ul><li><a class="tl" href="#company">About us</a></li><li><a class="tl" href="contact-us.html">Contact us</a></li><li><a class="tl" href="schedule-demo.html">Schedule a demo</a></li></ul></div>
-    <h3 class="ad">Saturam Inc</h3>
-    <address>355 Bryant Street, Unit 403,<br>San Francisco, CA 94107</address>
    </div>
    <nav class="btm" aria-label="Legal"><a class="tl" href="#company">Privacy Policy</a><a class="tl" href="#company">Terms and Conditions</a><a class="tl" href="#company">Cookies Policy</a></nav>
   </div>
@@ -334,7 +328,10 @@
 
 <script src="assets/js/hero-dots-data.js?v=175"></script>
 <script src="assets/js/hero-dots-themes.js?v=175"></script>
-<script src="assets/js/main.js?v=175"></script>
+<script src="assets/js/hero-typing.js?v=176"></script>
+<script src="assets/js/main.js?v=209"></script>
+<script src="assets/js/solution-industries.js?v=185"></script>
+<script src="assets/js/peer-light.js?v=209"></script>
 <script src="assets/js/theme-switch.js?v=175"></script>
 </body>
 </html>

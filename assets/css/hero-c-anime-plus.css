@@ -1,6 +1,4 @@
 /* Hero version C, anime.js plus: overlay that holds the card-to-globe link lines */
-.hv-ai .ai-spark{display:block;width:24px;height:24px;overflow:visible}
-.ai-spark path{transform-box:fill-box;transform-origin:50% 50%}
 /* site header: no white holder behind logo, nav and CTA at the top (Prabhu, Dec 18); the white bar after scrolling stays so text never runs under it */
 .hdr .wrap::before{display:none}
 .hdr .wrap{filter:none}
@@ -8,20 +6,12 @@
 /* tablet + phone header (Prabhu, Dec 18): CTA sits right next to the burger, burger is a bordered circle */
 @media (max-width:1023px){.hdr .sp.t{display:none!important}.hdr .wrap>.cta{margin-right:12px}.hdr .wrap>.menu-btn,.hdr.stuck .wrap>.menu-btn{width:48px;height:48px;border:1px solid var(--navy-200);border-radius:50%;background:transparent;color:var(--navy-800)}.hdr .wrap>.menu-btn:hover{background:var(--navy-50)}}
 @media (max-width:600px){.hdr .wrap>.cta{margin-right:0}
- .hdr .wrap>.brand,.hdr.stuck .wrap>.brand{padding-left:0}}   /* logo starts at the left edge of the page grid (Prabhu, Dec 24) */
-.hv-links{position:absolute;left:0;top:0;width:648px;height:612px;overflow:visible;pointer-events:none;z-index:1}
+ .hdr .wrap>.brand,.hdr.stuck .wrap>.brand{padding-left:0}}
 /* Get started: no globe behind the box (Prabhu, Dec 18) */
-.fcta .fglobe{display:none}
 .fcta{padding-bottom:clamp(72px,7.4vw,128px)}
-/* AI Plan pill: back-to-top style ring (6px navy-100) + one teal pulse every 6s (Prabhu, Dec 18) */
-.hv-ai{box-shadow:0 0 0 6px var(--navy-100)}
-.hv-ai::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 6px rgba(20,204,186,.35);pointer-events:none;opacity:0;animation:aiRing 6s ease-out 1.5s infinite}
-@keyframes aiRing{0%{transform:scale(1);opacity:.9}40%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
-@media (prefers-reduced-motion:reduce){.hv-ai::before{animation:none}}
 /* Pre-assessment: bottom border like its top border (Prabhu, Dec 18) */
 .band.pre{border-bottom:1px solid var(--navy-100)}
 /* Hero background animation (Prabhu, Dec 23): three large blue and teal glows travel across the hero. Transform only; hidden with reduced motion, which leaves the still background. */
-.hero.hc{isolation:isolate}
 .hbg{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(#000 calc(100% - 200px),transparent);mask-image:linear-gradient(#000 calc(100% - 200px),transparent)}
 .hbg i{position:absolute;display:block;will-change:transform}
 .hbg .g1,.hbg .g2,.hbg .g3{width:max(46vw,420px);aspect-ratio:1;border-radius:50%}
@@ -32,9 +22,6 @@
 @keyframes hbg2{to{transform:translate3d(-38vw,16vh,0) scale(1.1)}}
 @keyframes hbg3{from{transform:translate3d(-26vw,0,0)}to{transform:translate3d(34vw,-12vh,0) scale(1.15)}}
 @media (prefers-reduced-motion:reduce){.hbg{display:none}}
-/* behind the globe the moving colour is kept subtle (Prabhu, Dec 23): a soft white veil between the background and the globe */
-.hv::before{content:"";position:absolute;z-index:-1;left:50%;top:49.7%;width:142%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.78) 0%,rgba(255,255,255,.74) 55%,rgba(255,255,255,.4) 78%,rgba(255,255,255,0) 100%);pointer-events:none}
-@media (prefers-reduced-motion:reduce){.hv::before{display:none}}
 
 /* ===== Design pass (Prabhu, Dec 23): shared by the anime plus and alternating pages ===== */
 
@@ -55,53 +42,15 @@ main>.band{border-top:0!important;border-bottom:0!important;background:#fff}
 main>.band:nth-of-type(even),.fcta{background:var(--navy-50)}
 /* when the last section before Get started is pale blue, Get started turns white, so the turns continue whatever sections are added (Prabhu, Dec 24) */
 main:has(>.band:last-of-type:nth-of-type(even))+.fcta{background:#fff}
-#report .pg{border-color:var(--navy-200)}
 
 /* 4. Diagrams share one style: 24px panels, 16px tiles, one border, one shadow, one dark dotted surface */
 :root{--shadow:0 16px 32px rgba(0,24,102,.08)}
 .b2,.dist,.rad,.out{border-radius:24px}
-.cov,.pg{border-radius:16px}
 /* card borders are navy-50 (Prabhu, Dec 23) */
 .rad:not(.us),.out{border:1px solid var(--navy-50)}
 .b2,.dist,.rad,.out,.cov{box-shadow:var(--shadow)}
 
 .b2,.dist,.rad.us{border:0;background:var(--dots),radial-gradient(60% 60% at 50% 50%,#001866 0%,#000b3f 100%)}
-/* fit: diagrams fill their column, stakeholder labels keep clear of their pills, report labels keep clear of the heading */
-.b2{max-width:none}
-/* report diagram larger, icons only on the chips, title in the vertical middle of the cover (Prabhu, Dec 27).
-   It is scaled to fill its column at each screen size; the left chips are longer than the right ones, so it sits 14px to the right */
-#report .cov{align-content:center}
-#report .cov .roi{position:absolute;left:50%;bottom:28px;translate:-50% 0;padding:6px 16px;white-space:nowrap}
-@media (min-width:601px){
- #report .rpt{transform:scale(1.2) translateX(14px)}
- #report .chp{gap:8px;padding:7px 16px 7px 7px;font-size:13px}
- #report .chp span{width:28px;height:28px}
- #report .chp.L{right:calc(50% + 116px)}#report .chp.R{left:calc(50% + 114px)}
-}
-@media (min-width:601px) and (max-width:767px){#report .rpt{transform:scale(.95) translateX(14px)}}
-@media (min-width:1240px) and (max-width:1439px){#report .rpt{transform:scale(1.02) translateX(14px)}}
-@media (min-width:1440px) and (max-width:1599px){#report .rpt{transform:scale(1.14) translateX(14px)}}
-@media (min-width:1600px){#report .rpt{transform:scale(1.25) translateX(14px)}}
-@media (max-width:600px){#report .rpt{padding-top:424px;grid-template-columns:auto auto}#report .rpt :is(.pg,.cov){top:200px;width:min(300px,100% - 24px);height:384px}
- #report .chp{gap:8px;padding-right:10px;font-size:13px}#report .chp span{flex:none}}
-@media (max-width:389px){#report .chp{gap:6px;padding:8px 8px 8px 6px;font-size:12px}#report .chp span{width:26px;height:26px}}
-@media (max-width:359px){#report .rpt{grid-template-columns:1fr}}
-/* Small laptops: the report diagram stays inside its narrower column, so its labels keep off the heading */
-@media (min-width:1024px) and (max-width:1239px){#report .rpt{transform:scale(.88) translateX(14px)}}
-/* Mouse-scroll cue at the bottom centre of the hero (Prabhu, Dec 23): the wheel travels down inside the mouse; a click goes to the next section. Still with reduced motion. */
-@media (max-width:1023px){.hero.hc{padding-bottom:104px}}
-.mscroll{position:absolute;left:50%;bottom:24px;translate:-50% 0;display:grid;place-items:center;width:48px;height:56px;border-radius:24px;z-index:2}
-.ms-m{position:relative;display:block;width:28px;height:46px;border:2px solid #8c8e93;border-radius:14px;background:rgba(255,255,255,.7);transition:border-color .2s}
-.mscroll:hover .ms-m{border-color:var(--n6)}
-/* grey; fades out once the visitor scrolls and back in at the top (class set in hero-c-anime-plus-globe.js) */
-.mscroll{transition:opacity .45s ease,visibility 0s}
-.mscroll.gone{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s .45s}
-.ms-m i{position:absolute;left:50%;top:7px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:#8c8e93;animation:msWheel 1.8s cubic-bezier(.4,0,.2,1) infinite}
-@keyframes msWheel{0%{transform:translateY(-3px);opacity:0}20%{opacity:1}60%{opacity:1}85%,100%{transform:translateY(18px);opacity:0}}
-/* desktop: sits at the bottom of the first screen when the hero is taller than the window, so it is seen before scrolling */
-@media (min-width:1024px){.mscroll{bottom:auto;top:min(100% - 80px,max(100svh - 72px,600px))}}
-/* phone: company name box has the same 8px space on all sides of its button (Prabhu, Dec 23) */
-@media (max-width:767px){.hc .search{padding:8px}}
 /* phone: pre-assessment company name box grows with its button and matches the hero box (Prabhu, Dec 23) */
 @media (max-width:600px){.pre .search{height:auto;gap:10px;padding:8px}}
 /* pre-assessment text box: same focus ring as the hero one, around the whole box (Prabhu, Dec 24) */

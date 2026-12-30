@@ -1,0 +1,198 @@
+/* Typewriter version of the hero headline (index-typing-hero.html; Prabhu, Dec 29). Used with hero-typing.js; link it last.
+   The phrases of the page stay in the HTML and keep driving the dots; they are hidden and one typed line is shown instead. */
+.hx-rot.hx-typing{overflow:visible}      /* the caret may stand just past the longest phrase */
+.hx-typing>span{visibility:hidden!important;transition:none!important}
+.hx-type{position:absolute;left:0;top:0;font-style:normal;white-space:nowrap}
+.hx-type b{font-weight:inherit}
+.hx-type s{visibility:hidden;text-decoration:none}      /* letters still to come: they hold the place, so centred text does not move on phones */
+.hx-caret{position:relative}
+.hx-caret::after{content:"";position:absolute;left:.05em;top:.14em;width:.055em;min-width:2px;height:.98em;border-radius:1px;background:var(--navy-800)}
+[data-theme=dark] .hx-caret::after{background:currentColor}      /* navy would not show on the dark hero: teal like the text */
+.hx-type.rest .hx-caret::after{animation:hxCaret 1.06s step-end infinite}
+@keyframes hxCaret{50%{opacity:0}}
+@media (max-width:1199px){.hx-type{left:50%;margin-inline-end:-50%;transform:translateX(-50%)}}
+
+/* Menu of this page: the active item is bold, without a background (Prabhu, Dec 29).
+   ::after holds the width of the bold text, so the other items do not move when the active one changes */
+.nav a[aria-current]{font-weight:700;color:var(--ink)}
+/* no background in any state: also not while pointing at an item, pressing it, or while the page scrolls to its section */
+.nav a,.mnav a:not(.btn){background:none!important;box-shadow:none!important}
+.nav a[data-t]{display:inline-grid;justify-items:center}
+.nav a[data-t]::after{content:attr(data-t);content:attr(data-t)/"";height:0;overflow:hidden;visibility:hidden;font-weight:700}
+
+/* The consulting gap on this page: box titles without the icon, in black (white in dark). Prabhu, Dec 29 */
+.rad h3{min-height:32px;color:var(--ink)}
+.rad h3 span{display:none}
+
+/* The solution on this page: rotating business categories in the centre, see solution-industries.js (Prabhu, Dec 29) */
+.sr-turns :is(.sr-store,.sr-core){display:none}
+.sr-mid{position:absolute;left:calc((416 - var(--ox))*var(--u));top:calc((336 - var(--oy))*var(--u));width:calc(126*var(--u));height:calc(126*var(--u));transform:translate(-50%,-50%);border-radius:50%;overflow:hidden;color:#18181a}
+.sr-mid>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(4*var(--u));opacity:0;transform:translateY(60%)}
+.sr-mid>.on{opacity:1;transform:none;transition:opacity .45s ease,transform .6s var(--ease)}
+.sr-mid>.gone{transform:translateY(-60%);transition:opacity .3s ease,transform .6s var(--ease)}
+.sr-mid svg{flex:none;width:calc(28*var(--u));height:calc(28*var(--u));fill:none;stroke:#001866;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.sr-mid b{font-weight:600;font-size:min(max(9px,14*var(--u)),var(--fit)*var(--u));--fit:17;line-height:1.25;text-align:center;white-space:nowrap}
+.sr-mid .long b{--fit:15}      /* Manufacturing: a little smaller on phones, so that it stays inside the circle */
+
+/* Recommendations on this page: colours of Prabhu's updated Figma frame 569:51999 (Dec 29). Dark is our adaptation, Figma has light only */
+.sign{--so-1:#c9dcff;--so-2:#5073b8}
+[data-theme=dark] .sign{--so-1:#1c2c4a;--so-2:#2c487c;--so-3:#3d60a6}
+.s1 .so-a .b{fill:#4972c2}
+
+/* Peer benchmark on this page: Prabhu's Figma frame 593:52263 (Dec 29). Sizes and spacing are the same in both themes, so nothing moves when
+   the theme is switched (Prabhu, Dec 29); only the colours differ. The chart is svg.pl, drawn by peer-light.js */
+.peer.band .copy{gap:clamp(20px,1.86vw,32px);max-width:1072px}
+.peer.band .label{line-height:20px;letter-spacing:1.2px}
+.peer.band .h2{line-height:1.143}
+.peer.band .btn{gap:8px;margin-top:0;padding:8px 8px 8px 24px;border:0}
+.peer.band .btn .ar svg{width:16px;height:16px;stroke-width:1.75}
+.peer.band .dist{--px:clamp(17px,1.86vw,32px);margin-top:clamp(48px,4.63vw,80px);padding:41px var(--px) 17px;border-radius:clamp(24px,1.86vw,32px);line-height:20px}
+.peer.band .dist .k{gap:20px}
+.peer.band .dist .k span{gap:8px}
+.peer.band .dist .k>:first-child i{background:var(--pb)!important}      /* same colour as the dots it explains */
+.pl{display:block;width:100%;height:212px;overflow:visible}
+@media (min-width:1200px){.peer.band .dist .row{position:absolute;inset:41px var(--px) auto}}
+@media (max-width:1199px){.peer.band .dist{padding-top:25px}.pl{margin-top:36px}}
+/* chart colours: light, then dark (the colours dark had before) */
+.peer{--pb:#37548f;--pbo:1;--pao:1;--pax:#69d8c8;--ptk:#98e3d7;--prg:#034f47;--pah:#e6f8f5}
+[data-theme=dark] .peer{--pb:#778cb6;--pbo:.55;--pao:.9;--pax:#99aac980;--ptk:#99aac9;--prg:#001866;--pah:#98e3d7}
+.pl .d{fill:#98e3d7;opacity:0;transform:translateY(12px);transition:opacity .4s var(--dl),transform .5s var(--ease) var(--dl)}
+.pl .d.b{fill:var(--pb)}
+.dist.in .pl .d{opacity:var(--pao);transform:none}
+.dist.in .pl .d.b{opacity:var(--pbo)}
+.pl .ax{fill:var(--pax)}.pl .tk{fill:var(--ptk)}.pl .rg{stroke:var(--prg)}
+.pl text{font:600 14px "Plus Jakarta Sans",sans-serif;fill:#98e3d7}
+.pl .you{fill:#001866}.pl .ah{fill:var(--pah)}.pl .ar{stroke:var(--pah)}
+.pl .ln{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.44}
+html:not([data-theme=dark]) .pl .glow{filter:drop-shadow(0 0 10px rgba(20,204,186,.6))}
+@media (prefers-reduced-motion:reduce){.pl .d{transition:none}}
+/* light colours of the section */
+html:not([data-theme=dark]) .peer{background:radial-gradient(var(--pw,35.76%) 61.7% at 76.04% 52.34%,#00024c 0%,#03113b 49.65%,#020a25 74.82%,#01030e 100%)}
+@media (max-width:1199px){.peer{--pw:420px}}
+html:not([data-theme=dark]) .peer .label{color:#14ccba}
+html:not([data-theme=dark]) .peer .h2{color:#fff}
+html:not([data-theme=dark]) .peer .lead{color:#bcc7dd}
+html:not([data-theme=dark]) .peer .btn{background:#fff;color:#001866}
+html:not([data-theme=dark]) .peer .btn .ar{background:#001866;color:#fff}
+html:not([data-theme=dark]) .peer .btn:hover{background:#e6f8f5}
+html:not([data-theme=dark]) .peer .btn:active{background:#c0eee6}
+html:not([data-theme=dark]) .peer .btn:focus-visible{outline:2px solid #14ccba;outline-offset:3px;box-shadow:none}
+html:not([data-theme=dark]) .peer .dist{background:var(--dots),#070a16;box-shadow:inset 0 0 0 1px #222b3f;color:#98e3d7}
+
+/* Get started on this page, both themes: Prabhu's Figma frame 593:52761 (Dec 29): two title lines, one button, no browser window */
+.fcta :is(.gs-dk,.btn.white,.fwin){display:none}
+.fcta .fcard.fbox{padding-block:clamp(56px,4.63vw,80px)}
+.gs-nw{white-space:nowrap}
+
+/* The solution on this page has no caption below the diagram: room under the lowest label where the caption used to be */
+@media (max-width:1199px){.solr:has(.sr-turns){padding-bottom:20px}}
+
+
+/* Post-assessment report on this page: the report as a book, Prabhu's Figma frame 593:52829 (Dec 29). 1 --u = 1 Figma pixel; same sizes in both themes.
+   --ox moves the whole picture sideways. The book has the same colours in both themes */
+#report .copy{gap:clamp(24px,1.86vw,32px)}#report .label{line-height:20px}#report .copy .btn{margin-top:0}
+#report .rb{--u:min(1px,100cqw/732);--ox:0;--pp:#fff;--ppl:#e1e6f0;--pb:#bcc7dd;--p1:#fff;--p2:#f3f5f9;--bk:#000b3f;--cv:#001866;--gl:#fff3;--ge:#0003;--sh:0,23,102;--chip:#ffffffe6;
+ position:relative;height:calc(480*var(--u));isolation:isolate}
+#report .split>:first-child{min-width:0}
+.rb>*{position:absolute;box-sizing:border-box}
+.rb-p,.rb-bk,.rb-pg,.rb-rib,.rb-cv{left:calc((var(--l) + var(--ox))*var(--u))}
+/* loose papers */
+.rb-p{--l:84.7;top:calc(7.6*var(--u));width:calc(340.7*var(--u));height:calc(454.3*var(--u));border:1px solid var(--pb);border-radius:calc(6*var(--u));box-shadow:0 8px 24px rgba(var(--sh),.08);background:var(--pp);rotate:-8deg;transition:rotate .9s var(--ease),translate .9s var(--ease)}
+.rb-p.b{--l:91.5;top:calc(3*var(--u));rotate:-4deg}
+.rb-p::before{content:"";position:absolute;left:calc(19*var(--u));top:calc(27*var(--u));width:calc(260*var(--u));height:calc(346*var(--u));background:repeating-linear-gradient(var(--ppl) 0 calc(6*var(--u)),transparent 0 calc(20*var(--u)))}
+/* back cover, pages, ribbon */
+.rb-bk{--l:95.93;top:calc(3*var(--u));width:calc(375*var(--u));height:calc(484*var(--u));border-radius:calc(6*var(--u)) calc(12*var(--u)) calc(12*var(--u)) calc(6*var(--u));background:var(--bk);box-shadow:0 24px 40px rgba(var(--sh),.18)}
+.rb-pg{--l:102.93;top:calc(3*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));border:1px solid var(--pb);border-radius:0 calc(8*var(--u)) calc(8*var(--u)) calc(4*var(--u));background:var(--p1)}
+.rb-pg:nth-of-type(even){background:var(--p2)}
+.rb-rib{--l:159.93;top:calc(446*var(--u));width:calc(20*var(--u));height:calc(59*var(--u));background:#14ccba;clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%);transform-origin:top;transition:transform .7s var(--ease) .25s}
+/* front cover with its spine */
+.rb-cv{--l:95.93;top:calc(-2*var(--u));width:calc(341*var(--u));height:calc(455*var(--u));padding:calc(112*var(--u)) 0 0 calc(56.07*var(--u));overflow:hidden;border-radius:calc(6*var(--u)) calc(12*var(--u)) calc(12*var(--u)) calc(6*var(--u));color:#fff;box-shadow:3px 3px 8px rgba(var(--sh),.25);
+ background:linear-gradient(90deg,var(--bk) calc(28*var(--u)),#ffffff24 0 calc(30*var(--u)),transparent 0),radial-gradient(50% 50% at 50% 50%,var(--gl),var(--ge)),var(--dots),var(--cv)}
+.rb-cv h3{margin:0 0 calc(12*var(--u));font-size:calc(56*var(--u));line-height:calc(68*var(--u));font-weight:800;letter-spacing:calc(-1.2*var(--u));color:#fff}
+.rb-cv i{display:block;width:calc(var(--w)*var(--u));height:calc(6*var(--u));margin-bottom:calc(8*var(--u));border-radius:calc(3*var(--u));background:#ffffff33}
+.rb-cv b{position:absolute;left:calc(56.07*var(--u));top:calc(322*var(--u));padding:calc(6*var(--u)) calc(14*var(--u)) calc(6*var(--u)) calc(10*var(--u));border-radius:99px;background:#14ccba;color:#001866;font-size:max(12px,14*var(--u));line-height:max(16px,20*var(--u));font-weight:600;white-space:nowrap}
+/* labels */
+.rb-c{top:calc(var(--y)*var(--u) + 25*var(--u));display:flex;align-items:center;gap:max(8px,10*var(--u));padding:max(6px,8*var(--u)) max(14px,18*var(--u)) max(6px,8*var(--u)) max(6px,8*var(--u));border:1px solid var(--navy-100);margin-top:calc(-1*max(20px,25*var(--u)));border-radius:99px;background:var(--chip);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);box-shadow:0 16px 32px rgba(var(--sh),.08);color:var(--char);font-size:max(13px,14*var(--u));line-height:20px;font-weight:600;white-space:nowrap;opacity:0;scale:.85;transition:opacity .5s var(--d),scale .6s cubic-bezier(.3,1.5,.5,1) var(--d)}
+.rb-c.L{right:calc(100% - (var(--x) + var(--ox))*var(--u))}
+.rb-c.R{left:calc((var(--x) + var(--ox))*var(--u))}
+.rb-c span{display:grid;place-items:center;flex:none;width:max(28px,32*var(--u));height:max(28px,32*var(--u));border-radius:50%;background:var(--teal-100);color:var(--teal-800)}
+.rb-c svg{width:16px;height:16px}
+.rb.in .rb-c{opacity:1;scale:1}
+.rb:not(.in) .rb-p{rotate:0deg;translate:calc(16*var(--u)) 0}
+.rb:not(.in) .rb-rib{transform:scaleY(.2)}
+@media (prefers-reduced-motion:reduce){.rb *{transition:none!important}}
+#report .split>.rb-w{container-type:inline-size}
+@media (min-width:1024px){#report .split{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}}
+/* narrow desktop: the book moves right a little, because the labels keep a readable size */
+@media (min-width:1024px) and (max-width:1439px){#report .split{gap:40px}#report .rb{--u:min(1px,100cqw/600);--ox:20}}
+@media (min-width:1024px) and (max-width:1199px){#report .rb{--u:min(1px,100cqw/630);--ox:46}}
+/* beside the text: 40px further right than in Figma (Prabhu, Dec 29); less on small desktops, where the text is close */
+@media (min-width:1024px){#report .rb{translate:min(40px,12px + (100vw - 1024px)*.16) 0}}
+/* tablet: centred above the text */
+@media (max-width:1023px){#report .rb{--u:min(1px,100cqw/660);--ox:78;width:calc(660*var(--u));margin-inline:auto}#report .rb-w{padding-block:16px 24px}}
+/* phone: the book on top, the labels in two columns below */
+@media (max-width:600px){
+ #report .rb{--u:min(1px,100cqw/500);--ox:-28;display:grid;grid-template-columns:auto auto;justify-content:center;gap:10px;width:100%;height:auto;padding-top:calc(535*var(--u))}
+ #report .rb-w{padding-block:8px 0}
+ .rb .rb-c{position:static;margin:0;padding-right:12px}
+}
+@media (max-width:389px){.rb .rb-c{gap:6px;padding-right:9px;font-size:12px}.rb .rb-c span{width:26px;height:26px}}
+@media (max-width:359px){#report .rb{grid-template-columns:auto}}
+/* dark theme: the book keeps its light Figma colours, only the six labels are dark (Prabhu, Dec 29) */
+[data-theme=dark] #report .rb-c{--chip:rgba(26,35,54,.9);--sh:0,0,0;background:var(--chip)}
+
+/* one dot pattern for the whole page, both themes: 1px dots, 10px apart, 7% white (Prabhu, Dec 29).
+   Used by the consulting gap card, the report cover, Peer benchmark and Get started; never scaled with a picture */
+:root:root{--dots:radial-gradient(circle at 50% 50%,rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/10px 10px}
+.fcta .fcard.fbox{background:var(--dots),radial-gradient(50% 50% at 50% 50%,var(--c0) 0%,var(--c1) 27.6%,var(--c2) 55.3%,var(--c3) 77.6%,var(--c4) 100%)}
+
+/* hero eyebrow: .label, like the eyebrows of the other sections (Prabhu, Dec 29); 24px above the headline as there.
+   The negative margin gives the extra height back, so the headline stays where it was */
+.hx-eye{margin:-18.4px 0 24px;line-height:1.6;text-wrap:balance}
+@media (max-width:1199px){.hx-eye{margin:-4.4px 0 10px}}
+
+/* hero button: on hover the whole circle moves, like .btn .ar on the other buttons (Prabhu, Dec 29) */
+.hx-btn .hx-ar{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+.hx-btn:hover .hx-ar{transform:translateX(3px)}
+.hx-btn:hover .hx-ar img{translate:none}
+@media (prefers-reduced-motion:reduce){.hx-btn .hx-ar{transition:none}}
+
+/* Get started and the Peer benchmark diagram, dark: border a little less bright than the shared card blue (Prabhu, Dec 29) */
+[data-theme=dark] :is(.fcta .fcard.fbox,.peer .dist){--fc-navy:#1c315a}
+
+/* report book, dark: front cover in navy 900 instead of navy 800 (Prabhu, Dec 29) */
+[data-theme=dark] #report .rb-cv{--cv:var(--navy-900);--gl:#4972c259}      /* blue glow: a white one turns grey-violet on navy 900 */
+
+/* report labels, dark: black icon circles (Prabhu, Dec 29) */
+[data-theme=dark] #report .rb-c span{background:#000}
+/* light: navy 100 circles with teal 800 icons, and the three right-hand labels have the icon at the end, as in the updated Figma frame 593:52829
+   (Prabhu, Dec 30). The circle colour is light only, the icon place is for both themes. On phones the labels are a list, so there the icon stays in front */
+html:not([data-theme=dark]) #report .rb-c span{background:var(--navy-100);color:var(--teal-800)}
+@media (min-width:601px){#report .rb-c.R{flex-direction:row-reverse;padding-inline:max(14px,18*var(--u)) max(6px,8*var(--u))}}
+
+/* The boardroom question on this page = Prabhu's updated Figma frame 605:1621 (Dec 30): square pitches with the icon in the middle and no text lines,
+   chairs 10px closer to the table, pale teal plan card with black text. Dark keeps its own plan colours; same sizes in both themes */
+html:not([data-theme=dark]) #boardroom{--bt-plan:#e6f8f5;--bt-num:#000;--bt-txt:#000}
+#boardroom .bt-p{top:calc(112*var(--u));height:calc(88*var(--u))}
+#boardroom .bt-p::before,#boardroom .bt-p::after{content:none}
+#boardroom .bt-p img{inset:0;margin:auto}
+#boardroom .bt-c.t{top:calc(18*var(--u))}
+#boardroom .bt-c.b{top:calc(374*var(--u))}
+#boardroom .bt-c.l{left:calc(82*var(--u))}
+#boardroom .bt-c.r{left:calc(1318*var(--u))}
+@container (max-width:880px){
+ #boardroom .bt-p{top:calc(84*var(--u));height:calc(72*var(--u))}
+ #boardroom .bt-c.t{top:calc(12*var(--u))}
+ #boardroom .bt-c.b{top:calc(324*var(--u))}
+ #boardroom .bt-c.l{left:calc(12*var(--u))}
+ #boardroom .bt-c.r{left:calc(684*var(--u))}
+}
+@container (max-width:640px){
+ #boardroom .bt-p{top:calc((80 + 77*var(--i))*var(--u));height:calc(54*var(--u))}
+ #boardroom .bt-c:is(.t,.b){top:calc((80 + 77*var(--i))*var(--u))}
+ #boardroom .bt-c.t{left:calc(8*var(--u))}
+ #boardroom .bt-c.b{left:calc(284*var(--u))}
+ #boardroom .bt-c:is(.l,.r){left:calc(136*var(--u))}
+ #boardroom .bt-c.l{top:calc(16*var(--u))}
+ #boardroom .bt-c.r{top:calc(458*var(--u))}
+}

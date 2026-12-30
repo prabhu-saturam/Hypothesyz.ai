@@ -14,7 +14,4 @@
 /* the boardroom table has no outer edge in dark (Prabhu, Dec 29) */
 .flat[data-theme=dark] :is(.rad.us,.dist,.cov){box-shadow:inset 0 0 0 1px var(--fc-navy)}
 
-/* How it works: thin edge on the picture card */
-.flat .hiw-card::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--fc-inset);pointer-events:none}
-
 /* labels on the board report (.chp) keep their original look: no rules here (Prabhu, Dec 27) */
